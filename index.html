@@ -283,7 +283,7 @@ const $=id=>document.getElementById(id);
 const main=$('main'),meta=$('meta');
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const rid=()=>Math.random().toString(36).slice(2,10);
-let S,hist=[],sound=true,ac=null,room=null,roomTried=false,player=!!JOIN,online=new Set();
+let nConn=0,S,hist=[],sound=true,ac=null,room=null,roomTried=false,player=!!JOIN,online=new Set();
 const fresh=()=>({phase:'setup',mode:'local',nt:3,names:DEF.slice(),n:20,teams:[],order:[],qi:0,hints:0,buzz:null,locked:[],rev:false,won:null,pteams:{},res:{},gid:'',qStart:0,dur:DUR,hintShown:false,kicked:[],pack:'ord',perm:[0,1,2,3],hide:[]});
 const save=()=>store.set('ordnodder',JSON.stringify(S));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -325,7 +325,12 @@ const pod=(list,me,kick)=>`<div class="pod">${standings(list).map(t=>`<div class
 function render(){
   if(player)return renderPlayer();
   save();
-  const f={setup,play,end,lobby,pq,prev}[S.phase]||setup;f();
+  const f={setup,play,end,lobby,pq,prev}[S.phase]||setup;
+  try{f()}catch(e){
+    console.error(e);meta.textContent='Noget gik galt';
+    main.innerHTML='<section class="tag"><h2 class="clue s">Ups – siden kunne ikke vises</h2><p class="sub">Tryk for at starte forfra. Holdene skal måske scanne QR-koden igen.</p><div class="row" style="margin-top:16px"><button class="b1 big" id="reset">Start forfra</button></div></section>';
+    $('reset').onclick=()=>{S=fresh();render()};return;
+  }
   bc();
 }
 
@@ -667,7 +672,6 @@ const PEER_OPTS=window.PEER_OPTS||{config:{iceServers:[
   {urls:'stun:stun.cloudflare.com:3478'},
   {urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}
 ]}};
-let nConn=0;
 function hostRoom(){return new Promise(res=>{
   const conns=new Set();let pf=null,done=false;
   const fire=(joined,left)=>{nConn=conns.size;pf&&pf({peers:[...conns].map(c=>({presence:c.pr||{}})),joined,left,updated:[]})};
