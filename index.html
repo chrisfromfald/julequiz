@@ -247,11 +247,32 @@ const KQ=[
 ["Kollegieliv","Hvad kalder man det, når man lejer sit værelse ud, mens man selv er ude at rejse?",["Fremleje","Forpagtning","Overdragelse","Bytteleje"],"Fremleje kræver typisk, at kollegiet eller udlejeren siger god for det."],
 ["Kollegieliv","Hvad er det klassiske problem i et fælleskøkken?",["Andres mad forsvinder fra køleskabet","Der er for mange rene tallerkener","Opvaskemaskinen tømmer sig selv","Alle laver mad på forskellige tidspunkter"],"Navnelapper på mælken er en ældgammel kollegietradition."]
 ];
-const Q=[...WQ,...YQ,...SQ,...KQ],isMC=q=>Array.isArray(q[2]);
-const W2=WQ.length+YQ.length,PACKS={ord:[0,WQ.length],aar:[WQ.length,W2],solv:[W2,W2+SQ.length],koll:[W2+SQ.length,Q.length],mix:[0,Q.length]};
+// Jul: [kategori, spørgsmål, [rigtigt svar, forkert, forkert, forkert], forklaring]
+const JQ=[
+["Jul","Hvad får den, der finder den hele mandel i risalamanden?",["Mandelgaven","Det sidste stykke steg","Lov til at åbne første gave","En ekstra portion"],"Og det gælder om at gemme mandlen længe, så de andre bliver ved med at spise."],
+["Jul","Hvad sætter man traditionelt op på loftet til nissen juleaften?",["Risengrød med en smørklat","Æbleskiver","Et glas gløgg","Brunkager"],"Glemmer man grøden, laver nissen ballade resten af året."],
+["Jul","Hvor bor julemanden ifølge danske børn?",["I Grønland","I Lapland","På Nordpolen","I Tyskland"],"I Danmark bor julemanden i Grønland – i Finland siger de Lapland."],
+["Jul","Hvad hedder julemandens rensdyr med den røde mule?",["Rudolf","Rasmus","Rollo","Rune"],"Rudolf med den røde tud lyser vejen for slæden."],
+["Jul","Hvor mange lys er der i en adventskrans?",["4","5","7","24"],"Et lys for hver af de fire søndage i advent."],
+["Jul","Hvilken dag er det Lucia-dag?",["13. december","1. december","6. december","21. december"],"Luciaoptoget går med lys i håret og 'Santa Lucia'."],
+["Jul","Hvad kalder man dagen den 23. december?",["Lillejuleaften","Juleaftensdag","Nissedag","Forjul"],"Mange laver risalamande eller pynter juletræ lillejuleaften."],
+["Jul","Hvilket land har vi juletræstraditionen fra?",["Tyskland","Sverige","England","Norge"],"Juletræet kom til Danmark fra Tyskland i 1800-tallet."],
+["Jul","Hvilken kendt dansker har lavet det ældste bevarede flettede julehjerte?",["H.C. Andersen","Karen Blixen","N.F.S. Grundtvig","Søren Kierkegaard"],"H.C. Andersens julehjerte fra 1860 er det ældste, man kender."],
+["Jul","Julemærket blev opfundet i Danmark. Hvornår kom det første?",["1904","1854","1954","1984"],"Postmanden Einar Holbøll fik ideen – pengene går til børn, der har det svært."],
+["Jul","Hvem skrev 'Højt fra træets grønne top'?",["Peter Faber","H.C. Andersen","B.S. Ingemann","Kim Larsen"],"Peter Faber skrev også 'Sikken voldsom trængsel og alarm'."],
+["Jul","Hvilken sang slutter juletræsdansen, når alle løber rundt i hele huset?",["Nu er det jul igen","Glade jul","Et barn er født i Betlehem","Dejlig er jorden"],"'Nu er det jul igen' – gerne ud i køkkenet og op ad trappen."],
+["Jul","Hvilke julesmåkager bliver friturestegt?",["Klejner","Vaniljekranse","Brunkager","Pebernødder"],"Klejner koges i fedt – resten bages i ovnen."],
+["Jul","Hvad kalder man den sprøde skorpe på flæskestegen?",["Svær","Skind","Fedt","Skorpe-kant"],"Det store spørgsmål hvert år: Bliver sværen sprød?"],
+["Jul","Hvem stod bag 'The Julekalender' fra 1991, hvor nisserne taler dansk-engelsk?",["De Nattergale","Gasolin'","Shu-bi-dua","Bamses Venner"],"De Nattergale lavede både serien og musikken – og den genudsendes stadig."],
+["Jul","Hvilken gruppe sang 'Last Christmas'?",["Wham!","ABBA","Queen","Take That"],"George Michael og Andrew Ridgeley udgav den i 1984."],
+["Jul","Hvem synger 'All I Want for Christmas Is You'?",["Mariah Carey","Whitney Houston","Celine Dion","Madonna"],"Sangen kom i 1994 og er en af verdens mest spillede julesange."],
+["Jul","Hvornår tænder man det første lys i adventskransen?",["Første søndag i advent","1. december","Mortensaften","Lucia-dag"],"Første søndag i advent er fjerde søndag før jul."]
+];
+const Q=[...WQ,...YQ,...SQ,...KQ,...JQ],isMC=q=>Array.isArray(q[2]);
+const W2=WQ.length+YQ.length,PACKS={ord:[0,WQ.length],aar:[WQ.length,W2],solv:[W2,W2+SQ.length],koll:[W2+SQ.length,W2+SQ.length+KQ.length],jul:[W2+SQ.length+KQ.length,Q.length],mix:[0,Q.length]};
 const pool=()=>{const [a,b]=PACKS[S.pack]||PACKS.ord;return Q.map((_,i)=>i).slice(a,b)};
 const LET=['A','B','C','D'];
-const NOTES={aar:'Året 2026: politik, Grønland, sport og kultur med svarmulighederne A–D.',solv:'Sølvbryllup: bryllupsdage, traditioner og bryllupsåret 2001 med svarmulighederne A–D.',koll:'Kollegieliv: tour de chambre, gangfester, russer og julefester på gangen med svarmulighederne A–D.',mix:'Blandet: alle pakker i tilfældig rækkefølge.'};
+const NOTES={aar:'Året 2026: politik, Grønland, sport og kultur med svarmulighederne A–D.',solv:'Sølvbryllup: bryllupsdage, traditioner og bryllupsåret 2001 med svarmulighederne A–D.',koll:'Kollegieliv: tour de chambre, gangfester, russer og julefester på gangen med svarmulighederne A–D.',jul:'Jul: risalamande, nisser, julesange og juletraditioner med svarmulighederne A–D.',mix:'Blandet: alle pakker i tilfældig rækkefølge.'};
 let HOST_ID='';
 const playUrl=()=>location.origin+location.pathname+'?spil='+encodeURIComponent(HOST_ID);
 const JOIN=new URLSearchParams(location.search).get('spil');
@@ -314,7 +335,7 @@ function setup(){
   <span class="chip">Sådan spiller I</span>
   <h2 class="clue s">Gæt det sjove ord bag ledetråden</h2>
   <div class="ex">Ledetråd: <i>Honningproducentens arbejde</i> &nbsp;→&nbsp; svar: <b>Bierhverv</b> <span class="split">(bi + erhverv)</span></div>
-  <div class="field"><label>Spørgsmål</label><div class="seg" role="group">${[['ord','Ordnødder ('+WQ.length+')'],['aar','Året 2026 ('+YQ.length+')'],['solv','Sølvbryllup ('+SQ.length+')'],['koll','Kollegieliv ('+KQ.length+')'],['mix','Blandet ('+Q.length+')']].map(([k,t])=>`<button data-pack="${k}" aria-pressed="${S.pack===k}">${t}</button>`).join('')}</div>
+  <div class="field"><label>Spørgsmål</label><div class="seg" role="group">${[['ord','Ordnødder ('+WQ.length+')'],['aar','Året 2026 ('+YQ.length+')'],['solv','Sølvbryllup ('+SQ.length+')'],['koll','Kollegieliv ('+KQ.length+')'],['jul','Jul ('+JQ.length+')'],['mix','Blandet ('+Q.length+')']].map(([k,t])=>`<button data-pack="${k}" aria-pressed="${S.pack===k}">${t}</button>`).join('')}</div>
     ${NOTES[S.pack]?'<p class="note">'+NOTES[S.pack]+'</p>':''}</div>
   <div class="field"><label>Spilleform</label><div class="seg" role="group">
     <button data-mode="local" aria-pressed="${!ph}">Én skærm med buzzere</button>
