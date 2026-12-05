@@ -591,6 +591,7 @@ function renderPlayer(){
     return;
   }
   if(!room)h=`<section class="tag"><h2 class="clue s">${roomTried?'Ingen forbindelse':'Forbinder…'}</h2><p class="sub">${roomTried?'Tjek internetforbindelsen og scan QR-koden igen.':'Et øjeblik.'}</p></section>`;
+  else if(P.net!=='ok'&&(!d||d.p==='lobby'))h=`<section class="tag"><span class="chip">Ikke forbundet endnu</span><h2 class="clue s">Hej ${esc(P.name)}!</h2><p class="sub">Jeres hold er ikke nået frem til quizmasteren endnu. Telefonen prøver igen af sig selv.</p><p class="big-msg" style="font-size:20px">${esc(NET[P.net]||'Forbinder…')}</p></section>${tools}`;
   else if(!d||d.p==='lobby')h=`<section class="tag"><span class="chip">I er med</span><h2 class="clue s">Hej ${esc(P.name)}!</h2><p class="sub">Venter på at quizmasteren starter. Hold telefonen klar.</p>
     ${d&&d.sc?`<div class="plist">${d.sc.map(t=>`<span class="pt ${t.t===P.tid?'done':''}">${esc(t.n)}</span>`).join('')}</div>`:''}</section>${tools}`;
   else if(d.p==='pq'){
@@ -614,7 +615,7 @@ function renderPlayer(){
     h=`<section class="tag"><span class="chip">Glædelig jul</span><h2 class="clue">${w.some(t=>t.t===P.tid)?'I vandt!':esc(w.map(t=>t.n).join(' og '))+' vinder'}</h2>
       ${pod(d.sc.map(t=>({id:t.t,name:t.n,score:t.s})),P.tid)}</section>${tools}`;
   }else h=`<section class="tag"><h2 class="clue s">Venter på quizmasteren…</h2></section>${tools}`;
-  if(P.net&&(P.net!=='ok'||!d))h+=`<p class="mute" style="font-size:15px">${esc(NET[P.net]||'')}</p>`;
+  if(P.net&&P.net!=='ok'&&d&&d.p!=='lobby')h+=`<p class="mute" style="font-size:15px">${esc(NET[P.net]||'')}</p>`;
   if(P.net==='nohost')h+=HOSTLINK;
   main.innerHTML=h;
   const af=$('af');
