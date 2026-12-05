@@ -228,10 +228,28 @@ const SQ=[
 ["Året 2001","Hvilket produkt lancerede Apple i 2001?",["iPod","iPhone","iPad","Apple Watch"],"iPod'en kom i oktober 2001 – '1.000 sange i lommen'."],
 ["Året 2001","Hvilken film fik premiere i 2001?",["Harry Potter og De Vises Sten","Titanic","Frost","Avatar"],"Den første Harry Potter-film kom i 2001."]
 ];
-const Q=[...WQ,...YQ,...SQ],isMC=q=>Array.isArray(q[2]);
-const W2=WQ.length+YQ.length,PACKS={ord:[0,WQ.length],aar:[WQ.length,W2],solv:[W2,Q.length],mix:[0,Q.length]};
+// Kollegieliv: [kategori, spørgsmål, [rigtigt svar, forkert, forkert, forkert], forklaring]
+const KQ=[
+["Kollegieliv","Hvad er en tour de chambre?",["En fest, hvor man går fra værelse til værelse","Et cykelløb rundt om kollegiet","En rengøringsrunde på gangen","Når man bytter værelse for en uge"],"På hvert værelse venter en ny drink, snack eller et nyt tema – 'chambre' er fransk for værelse."],
+["Kollegieliv","Hvad er en gangfest?",["En fest for dem, der bor på samme gang","En fest, hvor man kun må gå – ikke danse","En fest i kollegiets kælder","En fest, der varer en hel uge"],"Gangen er kollegiets lille landsby – og gangfesten er dens byfest."],
+["Kollegieliv","Hvad kalder man de valgte beboere, der tager sig af kollegiets fælles sager?",["Beboerrådet","Byrådet","Menighedsrådet","Folketinget"],"Mange kollegier har et beboerråd eller kollegieråd, som beboerne selv vælger."],
+["Kollegieliv","Ordet kollegium kommer fra latin. Hvad betyder det?",["Et fællesskab af kolleger","Et lille værelse","Et sted at sove","Et hus med mange døre"],"Latin 'collegium' betyder fællesskab eller sammenslutning – af 'collega', en kollega."],
+["Kollegieliv","Regensen i København er et af Danmarks ældste kollegier. Hvilken konge grundlagde det i 1623?",["Christian 4.","Frederik 2.","Christian 7.","Frederik 9."],"Christian 4. grundlagde Regensen over for Rundetårn, som han også byggede."],
+["Kollegieliv","Hvad kalder man en helt ny studerende?",["En rus","En kandidat","En tutor","En senior"],"Russerne bliver taget imod af tutorer – gerne med rustur."],
+["Kollegieliv","Hvad er en tutor?",["En ældre studerende, der hjælper de nye","En underviser i matematik","En type kollegieværelse","En studenterfest"],"Tutorerne viser russerne rundt og arrangerer rusturen."],
+["Kollegieliv","Mange lægestuderende har taget vagter gennem FADL. Hvad står FADL for?",["Foreningen af Danske Lægestuderende","Fælles Akutte Danske Læger","Forbundet af Danske Lægesekretærer","Frivillig Akut Døgn-Lægevagt"],"FADL er lægestuderendes forening og har også et vagtbureau."],
+["Kollegieliv","Hvad står KBU for, som nyuddannede læger starter med?",["Klinisk basisuddannelse","Kirurgisk begynderuddannelse","Kandidat-bachelor-uddannelse","Kort behandlingsundervisning"],"KBU er det første år som læge efter kandidaten."],
+["Kollegieliv","Hvilken festleg spiller man med en bordtennisbold og en masse plastikkrus?",["Beerpong","Flaskehalsen","Kongespil","Sjavs"],"Man prøver at kaste bolden ned i modstandernes krus – og så må de drikke."],
+["Kollegieliv","Hvor holdes den store studenterbegivenhed Kapsejladsen hvert forår?",["Aarhus Universitet","Københavns Universitet","Syddansk Universitet","Aalborg Universitet"],"Studerende padler hjemmebyggede både over søen i Universitetsparken – med øl undervejs."],
+["Kollegieliv","Hvornår er det J-dag, hvor julebryggen kommer?",["Første fredag i november","1. december","Lillejuleaften","Første søndag i advent"],"Klokken 20.59 kommer julebryggen ud – og så er julefrokostsæsonen i gang."],
+["Kollegieliv","Hvad kalder man det, når man lejer sit værelse ud, mens man selv er ude at rejse?",["Fremleje","Forpagtning","Overdragelse","Bytteleje"],"Fremleje kræver typisk, at kollegiet eller udlejeren siger god for det."],
+["Kollegieliv","Hvad er det klassiske problem i et fælleskøkken?",["Andres mad forsvinder fra køleskabet","Der er for mange rene tallerkener","Opvaskemaskinen tømmer sig selv","Alle laver mad på forskellige tidspunkter"],"Navnelapper på mælken er en ældgammel kollegietradition."]
+];
+const Q=[...WQ,...YQ,...SQ,...KQ],isMC=q=>Array.isArray(q[2]);
+const W2=WQ.length+YQ.length,PACKS={ord:[0,WQ.length],aar:[WQ.length,W2],solv:[W2,W2+SQ.length],koll:[W2+SQ.length,Q.length],mix:[0,Q.length]};
 const pool=()=>{const [a,b]=PACKS[S.pack]||PACKS.ord;return Q.map((_,i)=>i).slice(a,b)};
 const LET=['A','B','C','D'];
+const NOTES={aar:'Året 2026: politik, Grønland, sport og kultur med svarmulighederne A–D.',solv:'Sølvbryllup: bryllupsdage, traditioner og bryllupsåret 2001 med svarmulighederne A–D.',koll:'Kollegieliv: tour de chambre, gangfester, russer og hospitalsliv med svarmulighederne A–D.',mix:'Blandet: alle pakker i tilfældig rækkefølge.'};
 let HOST_ID='';
 const playUrl=()=>location.origin+location.pathname+'?spil='+encodeURIComponent(HOST_ID);
 const JOIN=new URLSearchParams(location.search).get('spil');
@@ -293,8 +311,8 @@ function setup(){
   <span class="chip">Sådan spiller I</span>
   <h2 class="clue s">Gæt det sjove ord bag ledetråden</h2>
   <div class="ex">Ledetråd: <i>Honningproducentens arbejde</i> &nbsp;→&nbsp; svar: <b>Bierhverv</b> <span class="split">(bi + erhverv)</span></div>
-  <div class="field"><label>Spørgsmål</label><div class="seg" role="group">${[['ord','Ordnødder ('+WQ.length+')'],['aar','Året 2026 ('+YQ.length+')'],['solv','Sølvbryllup ('+SQ.length+')'],['mix','Blandet ('+Q.length+')']].map(([k,t])=>`<button data-pack="${k}" aria-pressed="${S.pack===k}">${t}</button>`).join('')}</div>
-    ${{aar:'Året 2026: politik, Grønland, sport og kultur med svarmulighederne A–D.',solv:'Sølvbryllup: bryllupsdage, traditioner og bryllupsåret 2001 med svarmulighederne A–D.',mix:'Blandet: ordnødder, året 2026 og sølvbryllup i tilfældig rækkefølge.'}[S.pack]?'<p class="note">'+{aar:'Året 2026: politik, Grønland, sport og kultur med svarmulighederne A–D.',solv:'Sølvbryllup: bryllupsdage, traditioner og bryllupsåret 2001 med svarmulighederne A–D.',mix:'Blandet: ordnødder, året 2026 og sølvbryllup i tilfældig rækkefølge.'}[S.pack]+'</p>':''}</div>
+  <div class="field"><label>Spørgsmål</label><div class="seg" role="group">${[['ord','Ordnødder ('+WQ.length+')'],['aar','Året 2026 ('+YQ.length+')'],['solv','Sølvbryllup ('+SQ.length+')'],['koll','Kollegieliv ('+KQ.length+')'],['mix','Blandet ('+Q.length+')']].map(([k,t])=>`<button data-pack="${k}" aria-pressed="${S.pack===k}">${t}</button>`).join('')}</div>
+    ${NOTES[S.pack]?'<p class="note">'+NOTES[S.pack]+'</p>':''}</div>
   <div class="field"><label>Spilleform</label><div class="seg" role="group">
     <button data-mode="local" aria-pressed="${!ph}">Én skærm med buzzere</button>
     <button data-mode="phone" aria-pressed="${ph}">Holdene svarer på telefonen</button></div>

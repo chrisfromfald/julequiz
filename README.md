@@ -2,7 +2,7 @@
 
 Til Kollegiebanden fra Hvidovre Hospitals Kollegium.
 
-Julequiz med ordnødder – ord med dobbelt betydning, fx *honningproducentens arbejde* = **bierhverv** – samt året 2026 og sølvbryllup.
+Julequiz med ordnødder – ord med dobbelt betydning, fx *honningproducentens arbejde* = **bierhverv** – samt året 2026, sølvbryllup og kollegieliv.
 
 Spil den her: https://chrisfromfald.github.io/julequiz/
 
