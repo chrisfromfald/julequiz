@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julens Ordnødder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a festive living-room game show for all ages
+   IDEA a gift tag hanging under the tree: each clue is written on a tag, teams buzz with big ornaments or answer from their phones
+   PICTURE the large paper gift tag with the clue, letter hint, QR code and the reveal, over falling snow
+   COLOUR spruce night ground, paper tag, nisse red, gold, ice blue (one team colour each)
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT laptop: slim header, tag centred, teams below, host buttons under that; phone: same order stacked */
+:root{color-scheme:dark;--bg:#0c2a20;--bg2:#103629;--ink:#f6f1e7;--paper:#fffaf0;--pink:#1d1a16;--red:#d42a35;--gold:#f2b632;--ice:#5cc6ec;--mute:#b9c9bf;--green:#0f6b4e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#17483a 0%,var(--bg) 60%,#081d16 100%) fixed;color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#app{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:16px max(16px,4vw) 40px;display:grid;gap:18px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+h1{font:800 clamp(26px,4vw,38px)/1.05 "Baloo 2",sans-serif;margin:0;letter-spacing:-.02em}
+h1 span{color:var(--gold)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mute);font-weight:700}
+.tag{position:relative;background:var(--paper);color:var(--pink);border-radius:22px;padding:44px clamp(20px,4vw,56px) 34px;box-shadow:0 2px 0 #d9cfbc,0 18px 40px -18px #000a;margin-top:26px}
+.tag::before{content:"";position:absolute;left:50%;top:14px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--bg);box-shadow:inset 0 2px 0 #0006}
+.tag::after{content:"";position:absolute;left:50%;top:-30px;width:3px;height:52px;margin-left:-1.5px;background:linear-gradient(var(--gold),#b8861d);border-radius:2px;z-index:-1}
+.chip{display:inline-block;background:var(--red);color:#fff;font-weight:800;border-radius:999px;padding:3px 14px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.clue{font:800 clamp(30px,5.2vw,52px)/1.08 "Baloo 2",sans-serif;letter-spacing:-.02em;margin:18px 0 6px;text-wrap:balance}
+.clue.s{font-size:clamp(28px,4.4vw,44px)}
+.sub{color:#5b544a;margin:0}
+.hint{font:800 clamp(22px,3.6vw,34px)/1.2 "Baloo 2",sans-serif;letter-spacing:.18em;color:var(--green);margin:14px 0 0;overflow-wrap:anywhere}
+.hint i{letter-spacing:0;font-size:.6em;color:#5b544a;font-style:normal}
+.ans{margin-top:18px;border-top:2px dashed #d8cdb8;padding-top:16px}
+.ans b{display:block;font:800 clamp(38px,7vw,68px)/1 "Baloo 2",sans-serif;color:var(--red);letter-spacing:-.02em;overflow-wrap:anywhere}
+.ans p{margin:8px 0 0;font-size:18px}
+.split{color:var(--green);font-weight:800}
+.cd{font:800 clamp(40px,7vw,64px)/1 "Baloo 2",sans-serif;color:var(--red);font-variant-numeric:tabular-nums}
+.teams{display:grid;gap:14px}
+.team{--c:var(--red);position:relative;border-radius:20px;background:var(--bg2);border:2px solid color-mix(in srgb,var(--c) 55%,transparent);padding:14px;display:grid;gap:10px;transition:transform .15s}
+.team.on{background:color-mix(in srgb,var(--c) 30%,var(--bg2));border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 40%,transparent),0 0 40px color-mix(in srgb,var(--c) 50%,transparent)}
+.team.out{opacity:.45}
+.tname{font:800 21px/1.1 "Baloo 2",sans-serif;overflow-wrap:anywhere}
+.score{font:800 clamp(40px,6vw,58px)/1 "Baloo 2",sans-serif;color:var(--c);font-variant-numeric:tabular-nums}
+.adj{display:flex;gap:6px}
+.adj button{width:36px;height:36px;min-height:0;padding:0;border-radius:50%;font-size:20px;background:#ffffff14;color:var(--ink);border:1px solid #ffffff30}
+.buzz{background:var(--c);color:#101010;font:800 22px/1 "Baloo 2",sans-serif;border:0;border-radius:16px;min-height:64px;padding:10px;box-shadow:inset 0 -6px 0 #0003,inset 0 3px 0 #fff6}
+.buzz:active{transform:translateY(3px);box-shadow:inset 0 -2px 0 #0003}
+.buzz small{display:block;font:700 13px Nunito,sans-serif;opacity:.75;margin-top:4px}
+.buzz:disabled{filter:grayscale(.7);opacity:.6;cursor:default}
+button{font:800 17px Nunito,sans-serif;cursor:pointer;min-height:44px;border-radius:12px;padding:8px 18px;border:2px solid transparent}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.b1{background:var(--gold);color:#1d1a16}
+.b2{background:transparent;color:var(--ink);border-color:#ffffff55}
+.tag .b2{color:var(--pink);border-color:#1d1a1640}
+.big{font-size:20px;padding:12px 28px}
+.ok{background:#1e9e5a;color:#fff}
+.no{background:var(--red);color:#fff}
+.host{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.now{font:800 22px "Baloo 2",sans-serif;width:100%;text-align:center}
+.small{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.small button{font-size:15px;min-height:40px;padding:6px 14px}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid #1d1a1630;border-radius:14px;overflow:hidden}
+.seg button{border-radius:0;border:0;background:transparent;color:var(--pink)}
+.seg button[aria-pressed=true]{background:var(--pink);color:var(--paper)}
+label{font-weight:800}
+.field{display:grid;gap:6px;margin-top:16px}
+.note{font-size:14px;color:#5b544a;margin:0}
+.names{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.names div{display:flex;align-items:center;gap:8px}
+.dot{flex:none;width:18px;height:18px;border-radius:50%}
+input[type=text]{font:700 18px Nunito,sans-serif;width:100%;padding:12px 14px;border-radius:12px;border:2px solid #1d1a1640;background:#fff;color:var(--pink)}
+.ex{background:#f1e8d6;border-radius:14px;padding:12px 16px;margin:14px 0 0}
+.ex b{color:var(--red)}
+.rules{margin:14px 0 0;padding-left:20px}
+.rules li{margin:4px 0}
+.lobby{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:start}
+.qr{background:#fff;border-radius:16px;padding:10px;box-shadow:0 0 0 2px #1d1a1620}
+.qr svg{display:block;width:100%;height:auto}
+.link{font-size:14px;overflow-wrap:anywhere;color:#5b544a;margin:8px 0 0}
+.plist{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pt{background:#f1e8d6;border-radius:999px;padding:6px 14px;font-weight:800;overflow-wrap:anywhere}
+.pt.done{background:#1e9e5a;color:#fff}
+.pt.off{opacity:.5}
+.pod{display:grid;gap:8px;margin-top:16px}
+.pod div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 16px;border-radius:12px;background:#f1e8d6;font:800 22px "Baloo 2",sans-serif}
+.pod div:first-child{background:var(--gold);font-size:28px}
+.pod div.me{outline:3px solid var(--green)}
+.pod span{overflow-wrap:anywhere}
+.pod span:last-child{white-space:nowrap}
+.res{display:grid;gap:8px;margin-top:16px}
+.res div{display:grid;grid-template-columns:2em minmax(0,1.2fr) minmax(0,1fr) auto auto auto;gap:10px;align-items:center;background:#f1e8d6;border-radius:12px;padding:6px 6px 6px 14px}
+.res b{font-family:"Baloo 2",sans-serif;font-size:20px;overflow-wrap:anywhere}
+.res em{font-style:normal;overflow-wrap:anywhere}
+.res .tm{white-space:nowrap;color:#5b544a;font-variant-numeric:tabular-nums}
+.res .p{font:800 20px "Baloo 2",sans-serif;white-space:nowrap;min-width:3.2em;text-align:right}
+.res button{min-height:40px;padding:4px 12px;font-size:15px}
+.big-msg{font:800 clamp(24px,4vw,34px)/1.15 "Baloo 2",sans-serif;margin:16px 0 0}
+details{margin-top:16px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.recap{display:grid;gap:4px;font-size:15px}
+.recap p{margin:0}
+.recap b{color:var(--red)}
+.mute{color:var(--mute);font-size:14px;text-align:center;margin:0}
+@media(max-width:700px){.lobby{grid-template-columns:minmax(0,1fr)}.qr{max-width:280px;margin:0 auto}.res div{grid-template-columns:2em minmax(0,1fr) auto;padding:8px 10px}.res em{grid-column:2/4}.res .tm{grid-column:2}}
+@media(max-width:600px){.tag{padding:40px 18px 26px}.team{padding:10px}.tname{font-size:17px}.buzz{font-size:18px;min-height:56px}.adj button{width:32px;height:32px}}
+@media(prefers-reduced-motion:reduce){.team{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="app">
+<header><h1>Julens <span>Ordnødder</span></h1><div class="meta" id="meta">Find ordet med dobbelt betydning</div></header>
+<main id="main" aria-live="polite"></main>
+</div>
+<script src="qrcode.js"></script>
+<script src="peerjs.min.js"></script>
+<script>
+{
+// [kategori, ledetråd, svar med | ved sammensætningen, forklaring]
+const Q=[
+["Dyr","En gris på en pind","Pind|svin","Pind + svin – men det er et pigget dyr, ikke grillmad."],
+["Dyr","En rose til en hval","Hval|ros","Hval + ros – et stort havdyr med lange stødtænder."],
+["Dyr","En mand lavet af vand","Vand|mand","Vand + mand – den gennemsigtige, der brænder om sommeren."],
+["Dyr","En orm der er god til matematik","Regn|orm","Regne + orm – den kryber frem, når det regner."],
+["Dyr","En høne der hedder Marie","Marie|høne","Marie + høne – den lille røde bille med prikker."],
+["Dyr","Når to ører skændes","Øren|tvist","Øren + tvist (strid) – et lille insekt med tang bagpå."],
+["Dyr","En gris fra den røde planet","Mar|svin","Mars + svin – både et kæledyr og en lille hval."],
+["Dyr","Et horn man spiller på med næsen","Næse|horn","Næse + horn – det store grå dyr på savannen."],
+["Dyr","En fugl der kun kommer om sommeren","Sommer|fugl","Sommer + fugl – men den er et insekt."],
+["Dyr","En smed der laver guldsmykker – og kan flyve","Guld|smed","Guld + smed – et insekt med glasvinger."],
+["Dyr","En kendis der bor i havet","Sø|stjerne","Sø + stjerne – med fem arme på havbunden."],
+["Dyr","Et dyr der går meget op i hygiejne","Rens|dyr","Rens + dyr – julemandens trækdyr."],
+["Dyr","En hest der bor i floden","Flod|hest","Flod + hest – Afrikas tunge vandelsker."],
+["Dyr","En kats arm eller ben","Katte|lem","Katte + lem – den lille dør, katten går igennem."],
+["Dyr","Et dyr der skal bruge rigtig mange julesokker","Tusind|ben","Tusind + ben – selvom de sjældent har så mange."],
+["Dyr","En orm der elsker at læse","Bog|orm","Bog + orm – en person, der altid har næsen i en bog."],
+["Dyr","Styrken i en stald fuld af heste","Heste|kræfter","Heste + kræfter – motorens styrke måles i dem."],
+["Jul","Skiver skåret af et æble","Æble|skiver","Æble + skiver – runde kugler, der sjældent har æble i."],
+["Jul","Nødder krydret med peber","Peber|nødder","Peber + nødder – småkager uden nødder."],
+["Jul","Kål der har været på solferie","Brun|kål","Brun + kål – sødlig, karamelliseret kål til julebordet."],
+["Jul","Kål der skammer sig","Rød|kål","Rød + kål – den der rødmer ved siden af flæskestegen."],
+["Jul","Kål der er misundelig","Grøn|kål","Grøn (af misundelse) + kål – stuvet til hamburgerryggen."],
+["Jul","En nisse der endnu ikke har lært at gå","Kravle|nisse","Kravle + nisse – den der klatrer på lampen og reolen."],
+["Jul","Hår fra en engel","Engle|hår","Engle + hår – det glimtende pynt på juletræet."],
+["Jul","Et skud affyret af en stjerne","Stjerne|skud","Stjerne + skud – både et lysglimt på himlen og smørrebrød med fiskefilet."],
+["Jul","En kendis der kun er berømt i december","Jule|stjerne","Jule + stjerne – den røde potteplante."],
+["Jul","Skindet på julegåsen","Gåse|hud","Gåse + hud – det man får, når man fryser eller bliver rørt."],
+["Jul","En gave der er alt for kort","Gave|kort","Gave + kort – den nemme gave i konvolut."],
+["Jul","Når december går alt for hurtigt","Jule|kort","Jul + kort – det man sender til familien."],
+["Jul","Mænd der bygger med træ – og dukker op dagen efter julefrokosten","Tømmer|mænd","Tømmer + mænd – ondt i hovedet dagen derpå."],
+["Jul","En ugle fyldt med nytårskrudt","Krudt|ugle","Krudt + ugle – et barn med masser af energi."],
+["Jul","En terning man ikke kan spille med i varmen","Is|terning","Is + terning – den der klirrer i glasset."],
+["Hverdag","Regnvejr i lommen","Lomme|regner","Lomme + regn(er) – den lille maskine, der regner for dig."],
+["Hverdag","Når man kigger langt væk","Fjern|syn","Fjern + syn – kassen i stuen med julekalenderen."],
+["Hverdag","En der har ondt i hånden","Hånd|værker","Hånd + værk (smerte) – tømrer, murer eller elektriker."],
+["Hverdag","En musiknode man spiller med foden","Fod|note","Fod + note – den lille tekst nederst på siden."],
+["Hverdag","En spand til mælk – der vokser i græsplænen","Mælke|bøtte","Mælke + bøtte – den gule blomst, der bliver til en fnugkugle."],
+["Hverdag","Tandlægens værste patient på savannen","Løve|tand","Løve + tand – samme gule blomst som mælkebøtten."],
+["Hverdag","Et blik med øjet","Øje|blik","Øje + blik – et kort øjeblik."],
+["Hverdag","En dag kun for mænd","Man|dag","Mand + dag – ugens første dag."],
+["Hverdag","Et tårn til en fyr","Fyr|tårn","Fyr + tårn – lyset der viser skibene vej."],
+["Hverdag","Druer i blæsevejr","Vin|druer","Vind + druer – frugten man laver vin af."],
+["Hverdag","Et våben der kun virker i dårligt vejr","Regn|bue","Regn + bue – farverne på himlen efter en byge."],
+["Hverdag","Et blad der kun holder en uge","Uge|blad","Uge + blad – bladet med kryds og tværs."],
+["Hverdag","Penge der kun holder én dag","Dag|penge","Dag + penge – støtte, når man er ledig."],
+["Hverdag","Et smykke der dingler fra øret","Øre|hænger","Øre + hænger – en sang, der ikke vil ud af hovedet."],
+["Hverdag","En sjæl der står i flammer","Ild|sjæl","Ild + sjæl – den, der altid trækker læsset i foreningen."],
+["Hverdag","En rod der er gul","Gule|rod","Gul + rod – selvom de som regel er orange."]
+];
+let HOST_ID='';
+const playUrl=()=>location.origin+location.pathname+'?spil='+encodeURIComponent(HOST_ID);
+const JOIN=new URLSearchParams(location.search).get('spil');
+const COL=['#ff5a5f','#f2b632','#5cc6ec'],DEF=['Nisserne','Rensdyrene','Englene'],KEYS=['A','L','M'],SPEED=[5,3,2],DUR=30;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const main=$('main'),meta=$('meta');
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const rid=()=>Math.random().toString(36).slice(2,10);
+let S,hist=[],sound=true,ac=null,room=null,roomTried=false,player=!!JOIN,online=new Set();
+const fresh=()=>({phase:'setup',mode:'local',nt:3,names:DEF.slice(),n:20,teams:[],order:[],qi:0,hints:0,buzz:null,locked:[],rev:false,won:null,pteams:{},res:{},gid:'',qStart:0,dur:DUR,hintShown:false});
+const save=()=>store.set('ordnodder',JSON.stringify(S));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const word=q=>q[2].replace('|','');
+const pts=()=>Math.max(1,3-S.hints);
+const norm=s=>String(s).toLowerCase().replace(/aa/g,'å').replace(/[^a-zæøåéü]/g,'');
+function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+const check=(t,q)=>{const a=norm(t),w=norm(word(q));return a===w||(w.length>=6&&lev(a,w)<=1)};
+
+function tone(f,d,t=0,type='triangle',v=.22){
+  if(!sound)return;
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;
+  o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+d);
+  o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d+.05)}catch(e){}
+}
+const sBuzz=()=>{tone(660,.15);tone(990,.3,.12)};
+const sRight=()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.35,i*.09,'sine'));
+const sWrong=()=>{tone(220,.25,0,'sawtooth',.12);tone(165,.4,.2,'sawtooth',.12)};
+const sEnd=()=>[0,4,7,12].forEach((s,i)=>tone(523*2**(s/12),.5,i*.15,'sine'));
+
+function hintText(q,level){
+  const [a,b]=q[2].split('|'),w=word(q);
+  if(level>=2)return esc(a.toUpperCase())+' + '+'_ '.repeat(b.length).trim();
+  return esc(w[0].toUpperCase())+' '+'_ '.repeat(w.length-1).trim()+' <i>('+w.length+' bogstaver)</i>';
+}
+function qrSvg(t){
+  if(typeof qrcode!=='function')return '';
+  const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleCount();let d='';
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
+  return `<svg viewBox="-2 -2 ${n+4} ${n+4}" shape-rendering="crispEdges" role="img" aria-label="QR-kode til spillet"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path d="${d}" fill="#111"/></svg>`;
+}
+const standings=list=>list.slice().sort((x,y)=>y.score-x.score);
+const pod=(list,me)=>`<div class="pod">${standings(list).map(t=>`<div class="${t.id&&t.id===me?'me':''}"><span>${esc(t.name)}</span><span>${t.score} point</span></div>`).join('')}</div>`;
+
+/* ---------------- quizmaster ---------------- */
+function render(){
+  if(player)return renderPlayer();
+  save();
+  const f={setup,play,end,lobby,pq,prev}[S.phase]||setup;f();
+  bc();
+}
+
+function setup(){
+  meta.textContent='Find ordet med dobbelt betydning';
+  const nb=[12,20,30,Q.length],ph=S.mode==='phone';
+  main.innerHTML=`<section class="tag">
+  <span class="chip">Sådan spiller I</span>
+  <h2 class="clue s">Gæt det sjove ord bag ledetråden</h2>
+  <div class="ex">Ledetråd: <i>Honningproducentens arbejde</i> &nbsp;→&nbsp; svar: <b>Bierhverv</b> <span class="split">(bi + erhverv)</span></div>
+  <div class="field"><label>Spilleform</label><div class="seg" role="group">
+    <button data-mode="local" aria-pressed="${!ph}">Én skærm med buzzere</button>
+    <button data-mode="phone" aria-pressed="${ph}">Holdene svarer på telefonen</button></div>
+    ${ph&&!room?`<p class="note">${roomTried?'Kunne ikke forbinde til spil-serveren. Tjek internetforbindelsen og genindlæs siden.':'Forbinder…'}</p>`:''}
+  </div>
+  ${ph?`<ol class="rules">
+   <li>Hvert hold scanner QR-koden med én telefon og skriver sit eget holdnavn.</li>
+   <li>Ledetråden står på storskærmen og på telefonerne. Skriv svaret og tryk Send.</li>
+   <li>Hurtigste rigtige svar får 5 point, nr. 2 får 3, nr. 3 får 2, og alle andre rigtige svar får 1 point.</li>
+   <li>Der er ${DUR} sekunder pr. spørgsmål. Halvvejs kommer et hint.</li>
+  </ol>`:`<ol class="rules">
+   <li>Quizmasteren læser ledetråden højt.</li>
+   <li>Det hold, der buzzer først (knappen eller tasten), må svare.</li>
+   <li>Rigtigt svar giver 3 point. Hvert hint koster 1 point.</li>
+   <li>Forkert svar: holdet er ude af den runde, og de andre kan buzze.</li>
+  </ol>
+  <div class="field"><label>Antal hold</label><div class="seg" role="group">${[2,3].map(n=>`<button data-nt="${n}" aria-pressed="${S.nt===n}">${n} hold</button>`).join('')}</div></div>
+  <div class="field"><label>Holdnavne</label><div class="names">${S.names.slice(0,S.nt).map((n,i)=>`<div><span class="dot" style="background:${COL[i]}"></span><input type="text" id="tn${i}" maxlength="24" value="${esc(n)}" aria-label="Navn på hold ${i+1}"></div>`).join('')}</div></div>`}
+  <div class="field"><label>Antal spørgsmål</label><div class="seg" role="group">${nb.map(n=>`<button data-n="${n}" aria-pressed="${S.n===n}">${n===Q.length?'Alle '+n:n}</button>`).join('')}</div></div>
+  <div class="row" style="margin-top:22px"><button class="b1 big" id="start" ${ph&&!room?'disabled':''}>${ph?'Åbn for holdene':'Start quizzen'}</button></div>
+  </section>`;
+  main.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{keepNames();S.mode=b.dataset.mode;render()});
+  main.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>{keepNames();S.nt=+b.dataset.nt;render()});
+  main.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{keepNames();S.n=+b.dataset.n;render()});
+  $('start').onclick=()=>{keepNames();if(ph){S.phase='lobby';S.gid='';tone(523,.2);render()}else start()};
+}
+function keepNames(){for(let i=0;i<S.nt;i++){const el=$('tn'+i);if(el)S.names[i]=el.value.trim()||DEF[i]}}
+
+// ----- én skærm
+function start(){
+  S.teams=Array.from({length:S.nt},(_,i)=>({name:S.names[i],score:0}));
+  S.order=shuffle(Q.map((_,i)=>i)).slice(0,S.n);
+  Object.assign(S,{phase:'play',qi:0,hints:0,buzz:null,locked:[],rev:false,won:null});hist=[];
+  tone(523,.2);render();
+}
+function snap(){hist.push(JSON.stringify(S));if(hist.length>40)hist.shift()}
+function buzz(i){
+  if(S.phase!=='play'||S.rev||S.buzz!==null||S.locked.includes(i)||i>=S.nt)return;
+  snap();S.buzz=i;sBuzz();render();
+}
+function right(){if(S.buzz===null)return;snap();S.teams[S.buzz].score+=pts();S.won=S.buzz;S.rev=true;sRight();render()}
+function wrong(){
+  if(S.buzz===null)return;snap();S.locked.push(S.buzz);S.buzz=null;sWrong();
+  if(S.locked.length>=S.nt)S.rev=true;render();
+}
+function hint(){if(S.rev||S.hints>=2)return;snap();S.hints++;tone(440,.15,0,'sine');render()}
+function reveal(){if(S.rev)return;snap();S.rev=true;S.buzz=null;render()}
+function next(){
+  snap();S.qi++;Object.assign(S,{hints:0,buzz:null,locked:[],rev:false,won:null});
+  if(S.qi>=S.order.length){S.phase='end';sEnd()}
+  render();
+}
+function undo(){if(hist.length){S=JSON.parse(hist.pop());render()}}
+
+function play(){
+  const q=Q[S.order[S.qi]];
+  meta.textContent=`Spørgsmål ${S.qi+1} af ${S.order.length}`;
+  let host;
+  if(S.rev)host=`<div class="now">${S.won!==null?esc(S.teams[S.won].name)+' får '+pts()+' point':'Ingen point i denne runde'}</div>
+    <button class="b1" id="next">${S.qi+1<S.order.length?'Næste spørgsmål →':'Se vinderen →'}</button>`;
+  else if(S.buzz!==null)host=`<div class="now" style="color:${COL[S.buzz]}">${esc(S.teams[S.buzz].name)} svarer!</div>
+    <button class="ok" id="right">Rigtigt (+${pts()})</button><button class="no" id="wrong">Forkert</button>`;
+  else host=`<button class="b2" id="hint" ${S.hints>=2?'disabled':''}>${S.hints===0?'Hint: første bogstav (−1 point)':S.hints===1?'Hint: første del af ordet (−1 point)':'Ikke flere hints'}</button>
+    <button class="b2" id="reveal">Vis svaret</button>`;
+  main.innerHTML=`<section class="tag">
+    <div class="row between"><span class="chip">${q[0]}</span><span class="sub" style="font-weight:800">Værdi: ${pts()} point</span></div>
+    <h2 class="clue">${esc(q[1])}</h2>
+    ${S.hints&&!S.rev?`<p class="hint">${hintText(q,S.hints)}</p>`:''}
+    ${S.rev?answerBox(q):`<p class="sub" style="margin-top:10px">Hvilket ord betyder både det her – og noget helt andet?</p>`}
+  </section>
+  <section class="teams" style="grid-template-columns:repeat(${S.nt},minmax(0,1fr))">
+    ${S.teams.map((t,i)=>`<div class="team ${S.buzz===i?'on':''} ${S.locked.includes(i)&&!S.rev?'out':''}" style="--c:${COL[i]}">
+      <div class="row between"><span class="tname">${esc(t.name)}</span><span class="adj"><button data-adj="${i}" data-d="-1" aria-label="Træk et point fra ${esc(t.name)}">−</button><button data-adj="${i}" data-d="1" aria-label="Giv ${esc(t.name)} et point">+</button></span></div>
+      <div class="score">${t.score}</div>
+      <button class="buzz" data-buzz="${i}" ${S.rev||S.buzz!==null||S.locked.includes(i)?'disabled':''}>BUZZ<small>tast ${KEYS[i]}</small></button>
+    </div>`).join('')}
+  </section>
+  <section class="host">${host}</section>
+  <div class="small"><button class="b2" id="undo" ${hist.length?'':'disabled'}>Fortryd</button><button class="b2" id="snd">Lyd: ${sound?'til':'fra'}</button><button class="b2" id="quit">Afslut spillet</button></div>
+  <p class="mute">Taster: ${KEYS.slice(0,S.nt).join(' / ')} buzz · R rigtigt · F forkert · H hint · S vis svar · Enter næste</p>`;
+  bind();
+}
+const answerBox=q=>`<div class="ans"><b>${esc(word(q))}</b><p>${esc(q[3])}</p></div>`;
+function bind(){
+  const on=(id,f)=>{const el=$(id);if(el)el.onclick=f};
+  on('next',next);on('right',right);on('wrong',wrong);on('hint',hint);on('reveal',reveal);on('undo',undo);
+  on('snd',()=>{sound=!sound;render()});
+  on('quit',()=>{snap();S.phase='end';render()});
+  on('pnext',pNext);on('preveal',pReveal);on('pmore',()=>{S.dur+=15;render()});
+  main.querySelectorAll('[data-buzz]').forEach(b=>b.onclick=()=>buzz(+b.dataset.buzz));
+  main.querySelectorAll('[data-adj]').forEach(b=>b.onclick=()=>{snap();const t=S.teams[+b.dataset.adj];t.score=Math.max(0,t.score+ +b.dataset.d);render()});
+  main.querySelectorAll('[data-tog]').forEach(b=>b.onclick=()=>{const r=S.res[S.qi][+b.dataset.tog];r.ok=!r.ok;render()});
+}
+
+// ----- telefoner
+const left=()=>Math.max(0,Math.ceil((S.qStart+S.dur*1000-Date.now())/1000));
+function scored(list){const m=new Map();(list||[]).filter(r=>r.ok).sort((a,b)=>a.at-b.at).forEach((r,i)=>m.set(r.tid,SPEED[i]??1));return m}
+function totals(){const t={};for(const id in S.pteams)t[id]=0;for(const k in S.res)scored(S.res[k]).forEach((p,id)=>t[id]=(t[id]||0)+p);return t}
+const pList=()=>{const t=totals();return Object.entries(S.pteams).map(([id,v])=>({id,name:v.name,score:t[id]||0}))};
+const answered=()=>new Set((S.res[S.qi]||[]).map(r=>r.tid));
+function pBegin(){S.order=shuffle(Q.map((_,i)=>i)).slice(0,S.n);S.gid=rid();S.res={};S.qi=0;pAsk()}
+function pAsk(){Object.assign(S,{phase:'pq',qStart:Date.now(),dur:DUR,hintShown:false});S.res[S.qi]=[];tone(523,.2);render()}
+function pReveal(){if(S.phase!=='pq')return;S.phase='prev';(S.res[S.qi].some(r=>r.ok)?sRight:sWrong)();render()}
+function pNext(){S.qi++;if(S.qi>=S.order.length){S.phase='end';sEnd();render()}else pAsk()}
+
+function lobby(){
+  meta.textContent='Holdene melder sig';
+  const ids=Object.keys(S.pteams);
+  main.innerHTML=`<section class="tag"><div class="lobby">
+    <div><div class="qr">${qrSvg(playUrl())||'<p style="padding:20px">QR-koden kunne ikke tegnes – brug linket nedenfor.</p>'}</div>
+      <p class="link">${esc(playUrl())}</p><div class="row" style="margin-top:8px"><button class="b2" id="copy">Kopiér link</button></div></div>
+    <div><span class="chip">Scan og vær med</span>
+      <h2 class="clue s">Ét hold = én telefon</h2>
+      <p class="sub">Scan koden, skriv jeres holdnavn og vent. Ingen login – telefonerne skal bare have internet. Hold denne side åben under hele spillet.</p>
+      <p class="big-msg">${ids.length?ids.length+(ids.length===1?' hold er klar':' hold er klar'):'Venter på det første hold…'}</p>
+      <div class="plist">${ids.map(id=>`<span class="pt ${online.has(id)?'':'off'}">${esc(S.pteams[id].name)}</span>`).join('')}</div>
+      <div class="row" style="margin-top:22px"><button class="b1 big" id="go" ${ids.length?'':'disabled'}>Start quizzen</button><button class="b2" id="back">Tilbage</button></div>
+    </div></div></section>`;
+  $('go').onclick=pBegin;
+  $('back').onclick=()=>{S.phase='setup';render()};
+  $('copy').onclick=e=>{navigator.clipboard?.writeText(playUrl()).then(()=>{e.target.textContent='Kopieret'},()=>{e.target.textContent='Kunne ikke kopiere'})};
+}
+function pq(){
+  const q=Q[S.order[S.qi]],done=answered(),ids=Object.keys(S.pteams);
+  meta.textContent=`Spørgsmål ${S.qi+1} af ${S.order.length}`;
+  main.innerHTML=`<section class="tag">
+    <div class="row between"><span class="chip">${q[0]}</span><span class="cd" id="cd">${left()}</span></div>
+    <h2 class="clue">${esc(q[1])}</h2>
+    ${S.hintShown?`<p class="hint">${hintText(q,1)}</p>`:`<p class="sub" style="margin-top:10px">Skriv svaret på telefonen. Hint om ${Math.ceil(S.dur/2)} sekunder.</p>`}
+    <p class="big-msg">${done.size} af ${ids.length} hold har svaret</p>
+    <div class="plist">${ids.map(id=>`<span class="pt ${done.has(id)?'done':''}">${esc(S.pteams[id].name)}</span>`).join('')}</div>
+  </section>
+  <section class="host"><button class="b1" id="preveal">Vis svaret nu</button><button class="b2" id="pmore">+15 sekunder</button></section>
+  <div class="small"><button class="b2" id="snd">Lyd: ${sound?'til':'fra'}</button><button class="b2" id="quit">Afslut spillet</button></div>`;
+  bind();
+}
+function prev(){
+  const q=Q[S.order[S.qi]],list=(S.res[S.qi]||[]).slice().sort((a,b)=>a.at-b.at),m=scored(list),all=S.res[S.qi];
+  meta.textContent=`Spørgsmål ${S.qi+1} af ${S.order.length}`;
+  main.innerHTML=`<section class="tag">
+    <div class="row between"><span class="chip">${q[0]}</span><span class="sub" style="font-weight:800">${esc(q[1])}</span></div>
+    ${answerBox(q)}
+    <div class="res">${list.length?list.map((r,i)=>`<div><span>${i+1}.</span><b>${esc(S.pteams[r.tid]?.name||'Hold')}</b><em>«${esc(r.text)}»</em><span class="tm">${(r.at/1000).toFixed(1).replace('.',',')} s</span>
+      <button class="${r.ok?'ok':'no'}" data-tog="${all.indexOf(r)}" aria-label="Skift rigtigt eller forkert">${r.ok?'✓ Rigtigt':'✗ Forkert'}</button><span class="p">${r.ok?'+'+m.get(r.tid):'0'}</span></div>`).join(''):'<p class="sub">Ingen hold nåede at svare.</p>'}</div>
+    <p class="note" style="margin-top:8px">Tryk på Rigtigt/Forkert for at rette, hvis et svar er stavet lidt forkert.</p>
+  </section>
+  <section class="host"><button class="b1 big" id="pnext">${S.qi+1<S.order.length?'Næste spørgsmål →':'Se vinderen →'}</button></section>
+  <section class="tag"><span class="chip">Stillingen</span>${pod(pList())}</section>
+  <div class="small"><button class="b2" id="snd">Lyd: ${sound?'til':'fra'}</button><button class="b2" id="quit">Afslut spillet</button></div>`;
+  bind();
+}
+
+function end(){
+  meta.textContent='Slut på quizzen';
+  const ph=S.mode==='phone',list=ph?pList():S.teams,r=standings(list),top=r.length?r[0].score:0,winners=r.filter(t=>t.score===top);
+  const played=S.order.slice(0,Math.min(S.qi+1,S.order.length));
+  main.innerHTML=`<section class="tag">
+    <span class="chip">${winners.length>1?'Uafgjort!':'Glædelig jul'}</span>
+    <h2 class="clue">${!r.length?'Ingen hold':winners.length>1?winners.map(t=>esc(t.name)).join(' og ')+' deler sejren':esc(r[0].name)+' vinder!'}</h2>
+    ${pod(list)}
+    <details><summary>Se alle ordene fra spillet</summary><div class="recap">${played.map(i=>`<p><b>${esc(word(Q[i]))}</b> – ${esc(Q[i][1])}</p>`).join('')}</div></details>
+    <div class="row" style="margin-top:20px"><button class="b1" id="again">Spil igen med nye ord</button><button class="b2" id="new">Ny opsætning</button>${!ph&&hist.length?'<button class="b2" id="undo">Fortryd</button>':''}</div>
+  </section>`;
+  $('again').onclick=()=>ph?pBegin():start();
+  $('new').onclick=()=>{S.phase='setup';render()};
+  const u=$('undo');if(u)u.onclick=undo;
+}
+
+function pub(){
+  const o={g:S.gid,p:S.phase,qi:S.qi,n:S.order.length,sc:pList().sort((a,b)=>b.score-a.score).slice(0,30).map(t=>({t:t.id,n:t.name,s:t.score}))};
+  if(S.phase==='pq'||S.phase==='prev'){const q=Q[S.order[S.qi]];Object.assign(o,{cat:q[0],clue:q[1],left:left(),done:[...answered()]});if(S.hintShown)o.hint=hintText(q,1);
+    if(S.phase==='prev'){const m=scored(S.res[S.qi]);Object.assign(o,{ans:word(q),exp:q[3],res:S.res[S.qi].map(r=>({t:r.tid,ok:r.ok,p:m.get(r.tid)||0}))})}}
+  return o;
+}
+function bc(){if(room&&!player&&S.mode==='phone'&&['lobby','pq','prev','end'].includes(S.phase))room.emit('state',pub()).catch(()=>{})}
+
+function onPeersHost(ch){
+  if(player)return;let changed=false;online=new Set();
+  for(const p of ch.peers){
+    const pr=p.presence||{};if(pr.role!=='team'||typeof pr.tid!=='string')continue;
+    const tid=pr.tid.slice(0,24),name=String(pr.name||'').trim().slice(0,24)||'Hold';online.add(tid);
+    if(!S.pteams[tid]||S.pteams[tid].name!==name){S.pteams[tid]={name};changed=true}
+    const a=pr.ans;
+    if(S.phase==='pq'&&a&&a.g===S.gid&&a.q===S.qi&&left()>0&&!answered().has(tid)){
+      const text=String(a.text||'').slice(0,40);S.res[S.qi].push({tid,text,at:Date.now()-S.qStart,ok:check(text,Q[S.order[S.qi]])});changed=true;tone(880,.08,0,'sine',.12);
+    }
+  }
+  if(S.phase==='pq'&&changed){const ids=[...online];if(ids.length&&ids.every(id=>answered().has(id)))return pReveal()}
+  if(changed||(S.phase==='lobby'&&(ch.joined.length||ch.left.length)))render();
+  else if(ch.joined.length)bc();
+}
+
+/* ---------------- hold (telefon) ---------------- */
+const P={tid:store.get('ordnodder-tid')||rid(),name:store.get('ordnodder-name')||'',st:null,dl:0,key:'',sent:{}};
+store.set('ordnodder-tid',P.tid);
+function joinRoom(){if(room&&P.name)room.presence({role:'team',tid:P.tid,name:P.name}).catch(()=>{})}
+function onState(m){
+  if(!player||!m.data||typeof m.data!=='object')return;
+  const d=m.data;P.st=d;P.dl=Date.now()+(+d.left||0)*1000;
+  const {left:_,...rest}=d,key=JSON.stringify(rest);
+  if(key!==P.key){P.key=key;if(d.p==='pq'&&!P.sent[d.g+d.qi])tone(523,.15,0,'sine',.12);renderPlayer()}
+}
+function renderPlayer(){
+  const d=P.st,inp=$('pans'),keep=inp?inp.value:'',focus=document.activeElement===inp;
+  meta.textContent=P.name?'Hold: '+P.name:'Find ordet med dobbelt betydning';
+  if(!P.name){
+    main.innerHTML=`<section class="tag"><span class="chip">Vær med</span><h2 class="clue s">Hvad hedder jeres hold?</h2>
+      <form id="jf"><input type="text" id="jn" maxlength="24" placeholder="Fx Gløggholdet" autocomplete="off" aria-label="Holdnavn" value="${esc(store.get('ordnodder-last')||'')}">
+      <div class="row" style="margin-top:14px"><button class="b1 big">Vær med</button></div></form>
+      ${roomTried&&!room?'<p class="note" style="margin-top:12px">Kunne ikke forbinde til spillet. Tjek internetforbindelsen og scan QR-koden igen.</p>':''}</section>`;
+    $('jf').onsubmit=e=>{e.preventDefault();const v=$('jn').value.trim().slice(0,24);if(!v)return;P.name=v;store.set('ordnodder-name',v);store.set('ordnodder-last',v);joinRoom();renderPlayer()};
+    return;
+  }
+  const me=d&&d.sc?d.sc.findIndex(t=>t.t===P.tid):-1,my=me>-1?d.sc[me]:null;
+  const board=d&&d.sc?`<section class="tag"><span class="chip">Stillingen</span>${pod(d.sc.map(t=>({id:t.t,name:t.n,score:t.s})),P.tid)}</section>`:'';
+  const tools=`<div class="small"><button class="b2" id="rename">Skift holdnavn</button></div>`;
+  let h;
+  if(!room)h=`<section class="tag"><h2 class="clue s">${roomTried?'Ingen forbindelse':'Forbinder…'}</h2><p class="sub">${roomTried?'Tjek internetforbindelsen og scan QR-koden igen.':'Et øjeblik.'}</p></section>`;
+  else if(!d||d.p==='lobby')h=`<section class="tag"><span class="chip">I er med</span><h2 class="clue s">Hej ${esc(P.name)}!</h2><p class="sub">Venter på at quizmasteren starter. Hold telefonen klar.</p>
+    ${d&&d.sc?`<div class="plist">${d.sc.map(t=>`<span class="pt ${t.t===P.tid?'done':''}">${esc(t.n)}</span>`).join('')}</div>`:''}</section>${tools}`;
+  else if(d.p==='pq'){
+    const sent=P.sent[d.g+d.qi]??null,done=sent!==null||(d.done||[]).includes(P.tid);
+    h=`<section class="tag"><div class="row between"><span class="chip">${esc(d.cat)}</span><span class="cd" id="cd">${Math.max(0,Math.ceil((P.dl-Date.now())/1000))}</span></div>
+      <p class="sub" style="margin-top:8px">Spørgsmål ${d.qi+1} af ${d.n}</p>
+      <h2 class="clue">${esc(d.clue)}</h2>${d.hint?`<p class="hint">${d.hint}</p>`:''}
+      ${done?`<p class="big-msg">Svar sendt${sent!==null?': «'+esc(sent)+'»':''}</p><p class="sub">Venter på de andre hold…</p>`:
+      `<form id="af" style="margin-top:16px"><input type="text" id="pans" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Skriv jeres svar" aria-label="Jeres svar">
+      <div class="row" style="margin-top:12px"><button class="b1 big">Send svar</button></div></form>`}</section>`;
+  }else if(d.p==='prev'){
+    const r=(d.res||[]).find(x=>x.t===P.tid),sent=P.sent[d.g+d.qi];
+    h=`<section class="tag"><span class="chip">${esc(d.cat)}</span><p class="sub" style="margin-top:8px">${esc(d.clue)}</p>
+      <div class="ans"><b>${esc(d.ans)}</b><p>${esc(d.exp)}</p></div>
+      <p class="big-msg" style="color:${r&&r.ok?'#1e9e5a':'var(--red)'}">${r?(r.ok?'Rigtigt! +'+r.p+' point':'Desværre, ikke rigtigt'):'I nåede ikke at svare'}</p>
+      ${sent&&r&&!r.ok?`<p class="sub">I svarede «${esc(sent)}»</p>`:''}
+      ${my?`<p class="sub" style="margin-top:6px;font-weight:800">I har ${my.s} point og ligger nr. ${me+1}</p>`:''}</section>${board}`;
+  }else if(d.p==='end'){
+    const top=d.sc.length?d.sc[0].s:0,w=d.sc.filter(t=>t.s===top);
+    h=`<section class="tag"><span class="chip">Glædelig jul</span><h2 class="clue">${w.some(t=>t.t===P.tid)?'I vandt!':esc(w.map(t=>t.n).join(' og '))+' vinder'}</h2>
+      ${pod(d.sc.map(t=>({id:t.t,name:t.n,score:t.s})),P.tid)}</section>${tools}`;
+  }else h=`<section class="tag"><h2 class="clue s">Venter på quizmasteren…</h2></section>${tools}`;
+  main.innerHTML=h;
+  const af=$('af');
+  if(af){const i=$('pans');i.value=keep;if(focus)i.focus();
+    af.onsubmit=e=>{e.preventDefault();const v=i.value.trim().slice(0,40);if(!v)return;P.sent[d.g+d.qi]=v;room.presence({ans:{g:d.g,q:d.qi,text:v}}).catch(()=>{});tone(880,.12,0,'sine');renderPlayer()}}
+  const rn=$('rename');if(rn)rn.onclick=()=>{P.name='';renderPlayer()};
+}
+
+/* ---------------- fælles ---------------- */
+document.addEventListener('keydown',e=>{
+  if(player||e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key.toUpperCase(),onBtn=e.target.tagName==='BUTTON';
+  if(S.phase==='pq'){if(k==='S')pReveal();return}
+  if(S.phase==='prev'){if(k==='ENTER'&&!onBtn){pNext();e.preventDefault()}return}
+  if(S.phase!=='play')return;
+  const bi=KEYS.indexOf(k);
+  if(bi>-1){buzz(bi);e.preventDefault();return}
+  if(k==='R')right();else if(k==='F')wrong();else if(k==='H')hint();else if(k==='S')reveal();
+  else if(k==='ENTER'&&S.rev&&!onBtn){next();e.preventDefault()}
+});
+setInterval(()=>{
+  const el=$('cd');
+  if(player){if(el&&P.st)el.textContent=Math.max(0,Math.ceil((P.dl-Date.now())/1000));return}
+  if(!S||S.phase!=='pq')return;
+  const l=left();if(el)el.textContent=l;
+  if(l<=0)return pReveal();
+  if(!S.hintShown&&l<=S.dur/2){S.hintShown=true;tone(440,.15,0,'sine');render()}
+},250);
+setInterval(bc,2000);
+
+// sne
+const cv=$('snow'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,flakes=[];
+const size=()=>{const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  flakes=Array.from({length:Math.round(W*H/14000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.6,s:Math.random()*.6+.3,w:Math.random()*6}))};
+const draw=()=>{cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,255,255,.75)';
+  for(const f of flakes){cx.beginPath();cx.arc(f.x+Math.sin(f.w)*8,f.y,f.r,0,7);cx.fill();
+    if(!still){f.y+=f.s*(f.r/1.5);f.w+=.01;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}}}
+  if(!still)requestAnimationFrame(draw)};
+addEventListener('resize',()=>{size();if(still)draw()});
+size();draw();
+
+const boot=d=>{
+  let s=d&&d.phase?d:null;
+  if(!s){try{s=JSON.parse(store.get('ordnodder'))}catch(e){}}
+  S=s&&s.phase?Object.assign(fresh(),s):fresh();render();
+};
+boot({});
+
+// direkte forbindelse mellem telefonerne og quizmasteren (PeerJS / WebRTC)
+const PEER_OPTS=window.PEER_OPTS||{};
+function hostRoom(){return new Promise(res=>{
+  const conns=new Set();let pf=null,done=false;
+  const fire=(joined,left)=>pf&&pf({peers:[...conns].map(c=>({presence:c.pr||{}})),joined,left,updated:[]});
+  const api={emit(t,d){for(const c of conns)if(c.open)try{c.send({t:'s',d})}catch(e){}return Promise.resolve()},onPeers(f){pf=f},on(){},presence(){return Promise.resolve()}};
+  const open=id=>{
+    const peer=new Peer(id,PEER_OPTS);
+    peer.on('open',pid=>{HOST_ID=pid;store.set('ordnodder-host',pid);if(!done){done=true;res(api)}else render()});
+    peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();open('ordnodder-'+rid())}else if(!done&&['network','server-error','socket-error','browser-incompatible'].includes(e.type)){done=true;res(null)}});
+    peer.on('disconnected',()=>{setTimeout(()=>{if(!peer.destroyed)peer.reconnect()},1500)});
+    peer.on('connection',c=>{c.pr={};
+      c.on('open',()=>{conns.add(c);fire([c],[])});
+      c.on('data',d=>{if(d&&d.t==='p'&&d.p&&typeof d.p==='object'){c.pr=d.p;fire([],[])}});
+      const gone=()=>{if(conns.delete(c))fire([],[c])};c.on('close',gone);c.on('error',gone);
+    });
+  };
+  open(store.get('ordnodder-host')||'ordnodder-'+rid());
+  setTimeout(()=>{if(!done){done=true;res(null)}},15000);
+})}
+function playerRoom(hostId){
+  let my={},conn=null,peer=null,busy=false;const hs=[];
+  const connect=()=>{
+    if(busy||!peer||peer.destroyed||!peer.open)return;busy=true;
+    const c=peer.connect(hostId,{reliable:true});
+    const t=setTimeout(()=>{if(!c.open){busy=false;try{c.close()}catch(e){}connect()}},6000);
+    c.on('open',()=>{clearTimeout(t);conn=c;c.send({t:'p',p:my})});
+    c.on('data',d=>{if(d&&d.t==='s')hs.forEach(h=>h({data:d.d}))});
+    c.on('close',()=>{clearTimeout(t);conn=null;busy=false;setTimeout(connect,2000)});
+  };
+  peer=new Peer(PEER_OPTS);
+  peer.on('open',()=>{busy=false;connect()});
+  peer.on('error',e=>{if(e.type==='peer-unavailable'){busy=false;setTimeout(connect,3000)}});
+  peer.on('disconnected',()=>{setTimeout(()=>{if(!peer.destroyed)peer.reconnect()},1500)});
+  return {on(t,f){hs.push(f)},presence(p){my={...my,...p};if(conn&&conn.open)conn.send({t:'p',p:my});return Promise.resolve()},onPeers(){},emit(){return Promise.resolve()}};
+}
+(async()=>{
+  if(typeof Peer!=='function'){roomTried=true;return render()}
+  room=player?playerRoom(JOIN):await hostRoom();roomTried=true;
+  if(room){room.on('state',onState);room.onPeers(onPeersHost);joinRoom()}
+  render();
+})();
+}
+</script>
+</body>
+</html>
