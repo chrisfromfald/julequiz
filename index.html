@@ -576,7 +576,7 @@ function renderPlayer(){
       <form id="jf"><input type="text" id="jn" maxlength="24" placeholder="Fx Gløggholdet" autocomplete="off" aria-label="Holdnavn" value="${esc(store.get('ordnodder-last')||'')}">
       <div class="row" style="margin-top:14px"><button class="b1 big">Vær med</button></div></form>
       ${roomTried&&!room?'<p class="note" style="margin-top:12px">Kunne ikke forbinde til spillet. Tjek internetforbindelsen og scan QR-koden igen.</p>':''}
-      ${P.net?`<p class="note" style="margin-top:12px">${esc(NET[P.net]||'')}</p>`:''}</section>${HOSTLINK}`;
+      ${P.net?`<p class="note" style="margin-top:12px">${esc(NET[P.net]||'')}</p>`:''}</section>${P.net==='nohost'?HOSTLINK:''}`;
     $('jf').onsubmit=e=>{e.preventDefault();const v=$('jn').value.trim().slice(0,24);if(!v)return;P.name=v;store.set('ordnodder-name',v);store.set('ordnodder-last',v);joinRoom();renderPlayer()};
     return;
   }
@@ -615,7 +615,7 @@ function renderPlayer(){
       ${pod(d.sc.map(t=>({id:t.t,name:t.n,score:t.s})),P.tid)}</section>${tools}`;
   }else h=`<section class="tag"><h2 class="clue s">Venter på quizmasteren…</h2></section>${tools}`;
   if(P.net&&(P.net!=='ok'||!d))h+=`<p class="mute" style="font-size:15px">${esc(NET[P.net]||'')}</p>`;
-  if(!d||d.p==='lobby'||d.p==='end'||P.net!=='ok')h+=HOSTLINK;
+  if(P.net==='nohost')h+=HOSTLINK;
   main.innerHTML=h;
   const af=$('af');
   if(af){const i=$('pans');i.value=keep;if(focus)i.focus();
