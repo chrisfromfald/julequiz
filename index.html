@@ -207,8 +207,29 @@ const YQ=[
 ["Kultur","Danmark fik ny varmerekord den 27. juni. Hvor varmt blev det?",["37,0 grader","33,5 grader","35,2 grader","40,1 grader"],"Målt i Ødum ved Aarhus og Beldringe ved Odense. Den gamle rekord var 36,4 grader fra 1975."],
 ["Kultur","Hvad hedder DR's julekalender i år?",["Den Store Julefortælling","Tidsrejsen","Jul på Slottet","Nissernes Ø"],"Den havde premiere den 1. december på DR1 og DRTV."]
 ];
-const Q=[...WQ,...YQ],isMC=q=>Array.isArray(q[2]);
-const PACKS={ord:[0,WQ.length],aar:[WQ.length,Q.length],mix:[0,Q.length]};
+// Sølvbryllup: [kategori, spørgsmål, [rigtigt svar, forkert, forkert, forkert], forklaring]
+const SQ=[
+["Sølvbryllup","Hvor mange år har man været gift, når man holder sølvbryllup?",["25 år","20 år","30 år","40 år"],"Sølvbryllup er 25 års bryllupsdag."],
+["Sølvbryllup","Hvad kalder man 50 års bryllupsdag?",["Guldbryllup","Diamantbryllup","Rubinbryllup","Platinbryllup"],"Efter 50 år holder man guldbryllup – med æresport og morgensang ligesom til sølvbryllup."],
+["Sølvbryllup","Hvilket bryllup fejrer man efter 12½ år?",["Kobberbryllup","Tinbryllup","Træbryllup","Krystalbryllup"],"Kobberbryllup ligger midt mellem brylluppet og sølvbrylluppet."],
+["Sølvbryllup","Hvad hedder 40 års bryllupsdag?",["Rubinbryllup","Perlebryllup","Krystalbryllup","Porcelænsbryllup"],"40 år er rubinbryllup."],
+["Sølvbryllup","Hvad hedder 30 års bryllupsdag?",["Perlebryllup","Rubinbryllup","Krystalbryllup","Guldbryllup"],"30 år er perlebryllup."],
+["Sølvbryllup","Hvad hedder 60 års bryllupsdag?",["Diamantbryllup","Krondiamantbryllup","Platinbryllup","Jernbryllup"],"60 år er diamantbryllup – og 65 år er krondiamantbryllup."],
+["Sølvbryllup","Hvad sætter familie og naboer op om hoveddøren til et sølvbryllup?",["En æresport","En majstang","Et juletræ","En flagstang"],"Æresporten bindes typisk af grangrønt – gerne med et stort 25-tal."],
+["Sølvbryllup","Hvor stor en æresport binder man traditionelt til kobberbryllup?",["En halv","En hel","To hele","Ingen"],"Kobberbryllup får en halv æresport – sølv- og guldbryllup får en hel."],
+["Sølvbryllup","Hvordan bliver sølvbrudeparret traditionelt vækket om morgenen?",["Med morgensang","Med kirkeklokker","Med kanonsalut","Med et telefonopkald"],"Gæsterne stiller sig foran huset tidligt om morgenen og synger – gerne med hornmusik."],
+["Sølvbryllup","Hvilken sang synges ofte, når sølvbrudeparret bliver vækket?",["I østen stiger solen op","Højt fra træets grønne top","Nu falmer skoven trindt om land","Jeg er havren"],"'I østen stiger solen op' er den klassiske morgensang til sølvbryllup."],
+["Sølvbryllup","Ca. hvor mange dage varer 25 års ægteskab?",["Over 9.000 dage","Ca. 2.500 dage","Ca. 5.000 dage","Over 20.000 dage"],"25 år er ca. 9.130 dage – inklusive 6-7 skuddage."],
+["Sølvbryllup","Kong Frederik og Dronning Mary blev gift i 2004. Hvornår kan de holde sølvbryllup?",["2029","2027","2030","2034"],"De blev gift den 14. maj 2004 – så sølvbrylluppet bliver i maj 2029."],
+["Året 2001","Holder man sølvbryllup i 2026, hvilket år blev man så gift?",["2001","1996","2000","2006"],"2026 minus 25 år giver 2001."],
+["Året 2001","I bryllupsåret 2001 blev Eurovision holdt i Danmark. Hvor?",["I Parken i København","I Boxen i Herning","I Forum Horsens","I Aarhus"],"Danmark var vært, fordi Olsen Brothers vandt i 2000 med 'Fly on the Wings of Love'."],
+["Året 2001","Hvordan gik det Danmarks egen sang ved Eurovision i 2001?",["Nr. 2","Den vandt","Sidstepladsen","Nr. 10"],"Rollo & King blev nr. 2 med 'Never Ever Let You Go'. Estland vandt."],
+["Året 2001","Hvem blev statsminister efter valget i november 2001?",["Anders Fogh Rasmussen","Poul Nyrup Rasmussen","Lars Løkke Rasmussen","Helle Thorning-Schmidt"],"Anders Fogh Rasmussen afløste Poul Nyrup Rasmussen."],
+["Året 2001","Hvilket produkt lancerede Apple i 2001?",["iPod","iPhone","iPad","Apple Watch"],"iPod'en kom i oktober 2001 – '1.000 sange i lommen'."],
+["Året 2001","Hvilken film fik premiere i 2001?",["Harry Potter og De Vises Sten","Titanic","Frost","Avatar"],"Den første Harry Potter-film kom i 2001."]
+];
+const Q=[...WQ,...YQ,...SQ],isMC=q=>Array.isArray(q[2]);
+const W2=WQ.length+YQ.length,PACKS={ord:[0,WQ.length],aar:[WQ.length,W2],solv:[W2,Q.length],mix:[0,Q.length]};
 const pool=()=>{const [a,b]=PACKS[S.pack]||PACKS.ord;return Q.map((_,i)=>i).slice(a,b)};
 const LET=['A','B','C','D'];
 let HOST_ID='';
@@ -272,8 +293,8 @@ function setup(){
   <span class="chip">Sådan spiller I</span>
   <h2 class="clue s">Gæt det sjove ord bag ledetråden</h2>
   <div class="ex">Ledetråd: <i>Honningproducentens arbejde</i> &nbsp;→&nbsp; svar: <b>Bierhverv</b> <span class="split">(bi + erhverv)</span></div>
-  <div class="field"><label>Spørgsmål</label><div class="seg" role="group">${[['ord','Ordnødder ('+WQ.length+')'],['aar','Året 2026 ('+YQ.length+')'],['mix','Blandet ('+Q.length+')']].map(([k,t])=>`<button data-pack="${k}" aria-pressed="${S.pack===k}">${t}</button>`).join('')}</div>
-    ${S.pack!=='ord'?'<p class="note">Året 2026: politik, Grønland, sport og kultur med svarmulighederne A, B, C og D.</p>':''}</div>
+  <div class="field"><label>Spørgsmål</label><div class="seg" role="group">${[['ord','Ordnødder ('+WQ.length+')'],['aar','Året 2026 ('+YQ.length+')'],['solv','Sølvbryllup ('+SQ.length+')'],['mix','Blandet ('+Q.length+')']].map(([k,t])=>`<button data-pack="${k}" aria-pressed="${S.pack===k}">${t}</button>`).join('')}</div>
+    ${{aar:'Året 2026: politik, Grønland, sport og kultur med svarmulighederne A–D.',solv:'Sølvbryllup: bryllupsdage, traditioner og bryllupsåret 2001 med svarmulighederne A–D.',mix:'Blandet: ordnødder, året 2026 og sølvbryllup i tilfældig rækkefølge.'}[S.pack]?'<p class="note">'+{aar:'Året 2026: politik, Grønland, sport og kultur med svarmulighederne A–D.',solv:'Sølvbryllup: bryllupsdage, traditioner og bryllupsåret 2001 med svarmulighederne A–D.',mix:'Blandet: ordnødder, året 2026 og sølvbryllup i tilfældig rækkefølge.'}[S.pack]+'</p>':''}</div>
   <div class="field"><label>Spilleform</label><div class="seg" role="group">
     <button data-mode="local" aria-pressed="${!ph}">Én skærm med buzzere</button>
     <button data-mode="phone" aria-pressed="${ph}">Holdene svarer på telefonen</button></div>
