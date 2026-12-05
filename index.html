@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Julens Ordnødder</title>
+<title>Kollegiebandens Julequiz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -122,7 +122,7 @@ summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div id="app">
-<header><h1>Julens <span>Ordnødder</span></h1><div class="meta" id="meta">Find ordet med dobbelt betydning</div></header>
+<header><h1>Kollegiebandens <span>Julequiz</span></h1><div class="meta" id="meta">Hvidovre Hospitals Kollegium</div></header>
 <main id="main" aria-live="polite"></main>
 </div>
 <script src="qrcode.js"></script>
@@ -287,7 +287,7 @@ function render(){
 }
 
 function setup(){
-  meta.textContent='Find ordet med dobbelt betydning';
+  meta.textContent='Hvidovre Hospitals Kollegium';
   const pl=pool().length,nb=[...new Set([12,20,30].filter(n=>n<pl).concat(pl))],ph=S.mode==='phone';if(!nb.includes(S.n))S.n=nb.includes(20)?20:pl;
   main.innerHTML=`<section class="tag">
   <span class="chip">Sådan spiller I</span>
@@ -507,7 +507,7 @@ function onState(m){
 }
 function renderPlayer(){
   const d=P.st,inp=$('pans'),keep=inp?inp.value:'',focus=document.activeElement===inp;
-  meta.textContent=P.name?'Hold: '+P.name:'Find ordet med dobbelt betydning';
+  meta.textContent=P.name?'Hold: '+P.name:'Hvidovre Hospitals Kollegium';
   if(!P.name){
     main.innerHTML=`<section class="tag"><span class="chip">Vær med</span><h2 class="clue s">Hvad hedder jeres hold?</h2>
       <form id="jf"><input type="text" id="jn" maxlength="24" placeholder="Fx Gløggholdet" autocomplete="off" aria-label="Holdnavn" value="${esc(store.get('ordnodder-last')||'')}">
