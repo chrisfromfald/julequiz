@@ -470,6 +470,7 @@ function lobby(){
     <div><span class="chip">Scan og vær med</span>
       <h2 class="clue s">Ét hold = én telefon</h2>
       <p class="sub">Scan koden, skriv jeres holdnavn og vent. Ingen login – telefonerne skal bare have internet. Hold denne side åben under hele spillet.</p>
+      <p class="sub" style="margin-top:8px;font-weight:800">${nConn} ${nConn===1?'telefon':'telefoner'} forbundet</p>
       <p class="big-msg">${ids.length?ids.length+(ids.length===1?' hold er klar':' hold er klar'):'Venter på det første hold…'}</p>
       <div class="plist">${ids.map(id=>`<span class="pt ${online.has(id)?'':'off'}">${esc(S.pteams[id].name)}${kx(id)}</span>`).join('')}</div>
       <div class="row" style="margin-top:22px"><button class="b1 big" id="go" ${ids.length?'':'disabled'}>Start quizzen</button><button class="b2" id="back">Tilbage</button></div>
@@ -550,7 +551,8 @@ function onPeersHost(ch){
 }
 
 /* ---------------- hold (telefon) ---------------- */
-const P={tid:store.get('ordnodder-tid')||rid(),name:store.get('ordnodder-name')||'',st:null,dl:0,key:'',sent:{}};
+const NET={server:'Forbinder til spil-serveren…',search:'Leder efter quizmasteren…',ok:'Forbundet til quizmasteren ✓',nohost:'Kan ikke finde quizmasteren. Er quizmasterens side åben på "Åbn for holdene"? Scan QR-koden igen.',fail:'Telefonen kan ikke få forbindelse til quizmasteren. Prøv at skifte mellem wifi og mobildata.',noserver:'Ingen forbindelse til spil-serveren. Tjek internettet på telefonen.'};
+const P={net:'',tid:store.get('ordnodder-tid')||rid(),name:store.get('ordnodder-name')||'',st:null,dl:0,key:'',sent:{}};
 store.set('ordnodder-tid',P.tid);
 function joinRoom(){if(room&&P.name)room.presence({role:'team',tid:P.tid,name:P.name}).catch(()=>{})}
 function onState(m){
@@ -566,7 +568,8 @@ function renderPlayer(){
     main.innerHTML=`<section class="tag"><span class="chip">Vær med</span><h2 class="clue s">Hvad hedder jeres hold?</h2>
       <form id="jf"><input type="text" id="jn" maxlength="24" placeholder="Fx Gløggholdet" autocomplete="off" aria-label="Holdnavn" value="${esc(store.get('ordnodder-last')||'')}">
       <div class="row" style="margin-top:14px"><button class="b1 big">Vær med</button></div></form>
-      ${roomTried&&!room?'<p class="note" style="margin-top:12px">Kunne ikke forbinde til spillet. Tjek internetforbindelsen og scan QR-koden igen.</p>':''}</section>`;
+      ${roomTried&&!room?'<p class="note" style="margin-top:12px">Kunne ikke forbinde til spillet. Tjek internetforbindelsen og scan QR-koden igen.</p>':''}
+      ${P.net?`<p class="note" style="margin-top:12px">${esc(NET[P.net]||'')}</p>`:''}</section>`;
     $('jf').onsubmit=e=>{e.preventDefault();const v=$('jn').value.trim().slice(0,24);if(!v)return;P.name=v;store.set('ordnodder-name',v);store.set('ordnodder-last',v);joinRoom();renderPlayer()};
     return;
   }
@@ -604,6 +607,7 @@ function renderPlayer(){
     h=`<section class="tag"><span class="chip">Glædelig jul</span><h2 class="clue">${w.some(t=>t.t===P.tid)?'I vandt!':esc(w.map(t=>t.n).join(' og '))+' vinder'}</h2>
       ${pod(d.sc.map(t=>({id:t.t,name:t.n,score:t.s})),P.tid)}</section>${tools}`;
   }else h=`<section class="tag"><h2 class="clue s">Venter på quizmasteren…</h2></section>${tools}`;
+  if(P.net&&(P.net!=='ok'||!d))h+=`<p class="mute" style="font-size:15px">${esc(NET[P.net]||'')}</p>`;
   main.innerHTML=h;
   const af=$('af');
   if(af){const i=$('pans');i.value=keep;if(focus)i.focus();
@@ -654,10 +658,16 @@ const boot=d=>{
 boot({});
 
 // direkte forbindelse mellem telefonerne og quizmasteren (PeerJS / WebRTC)
-const PEER_OPTS=window.PEER_OPTS||{};
+// STUN finder den offentlige adresse; TURN videresender trafikken, når telefonen ikke kan nå quizmasteren direkte
+const PEER_OPTS=window.PEER_OPTS||{config:{iceServers:[
+  {urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},
+  {urls:'stun:stun.cloudflare.com:3478'},
+  {urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}
+]}};
+let nConn=0;
 function hostRoom(){return new Promise(res=>{
   const conns=new Set();let pf=null,done=false;
-  const fire=(joined,left)=>pf&&pf({peers:[...conns].map(c=>({presence:c.pr||{}})),joined,left,updated:[]});
+  const fire=(joined,left)=>{nConn=conns.size;pf&&pf({peers:[...conns].map(c=>({presence:c.pr||{}})),joined,left,updated:[]})};
   const api={emit(t,d){for(const c of conns)if(c.open)try{c.send({t:'s',d})}catch(e){}return Promise.resolve()},onPeers(f){pf=f},on(){},presence(){return Promise.resolve()}};
   const open=id=>{
     const peer=new Peer(id,PEER_OPTS);
@@ -673,19 +683,26 @@ function hostRoom(){return new Promise(res=>{
   open(store.get('ordnodder-host')||'ordnodder-'+rid());
   setTimeout(()=>{if(!done){done=true;res(null)}},15000);
 })}
+function setNet(x){if(P.net!==x){P.net=x;renderPlayer()}}
 function playerRoom(hostId){
-  let my={},conn=null,peer=null,busy=false;const hs=[];
+  let my={},conn=null,peer=null,busy=false,fails=0;const hs=[];
   const connect=()=>{
     if(busy||!peer||peer.destroyed||!peer.open)return;busy=true;
-    const c=peer.connect(hostId,{reliable:true});
-    const t=setTimeout(()=>{if(!c.open){busy=false;try{c.close()}catch(e){}connect()}},6000);
-    c.on('open',()=>{clearTimeout(t);conn=c;c.send({t:'p',p:my})});
+    const c=peer.connect(hostId,{reliable:true});let done=false;
+    const retry=ms=>{if(done)return;done=true;busy=false;setTimeout(connect,ms)};
+    const t=setTimeout(()=>{if(!c.open){fails++;if(fails>=2)setNet('fail');try{c.close()}catch(e){}retry(500)}},12000);
+    c.on('open',()=>{clearTimeout(t);conn=c;fails=0;setNet('ok');c.send({t:'p',p:my})});
     c.on('data',d=>{if(d&&d.t==='s')hs.forEach(h=>h({data:d.d}))});
-    c.on('close',()=>{clearTimeout(t);conn=null;busy=false;setTimeout(connect,2000)});
+    c.on('close',()=>{clearTimeout(t);if(conn===c){conn=null;setNet('search')}retry(2000)});
+    c.on('error',()=>{clearTimeout(t);retry(2000)});
   };
   peer=new Peer(PEER_OPTS);
-  peer.on('open',()=>{busy=false;connect()});
-  peer.on('error',e=>{if(e.type==='peer-unavailable'){busy=false;setTimeout(connect,3000)}});
+  setNet('server');
+  peer.on('open',()=>{busy=false;if(P.net==='server')setNet('search');connect()});
+  peer.on('error',e=>{
+    if(e.type==='peer-unavailable'){busy=false;setNet('nohost');setTimeout(connect,3000)}
+    else if(['network','server-error','socket-error','socket-closed'].includes(e.type)&&!conn)setNet('noserver');
+  });
   peer.on('disconnected',()=>{setTimeout(()=>{if(!peer.destroyed)peer.reconnect()},1500)});
   return {on(t,f){hs.push(f)},presence(p){my={...my,...p};if(conn&&conn.open)conn.send({t:'p',p:my});return Promise.resolve()},onPeers(){},emit(){return Promise.resolve()}};
 }
