@@ -107,6 +107,8 @@ input[type=text]{font:700 18px Nunito,sans-serif;width:100%;padding:12px 14px;bo
 .pick .opt{cursor:pointer;width:100%}
 .pick .opt:active{border-color:var(--pink)}
 @media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}}
+.x{min-height:32px;min-width:32px;padding:2px 8px;margin-left:8px;border-radius:999px;border:1px solid #1d1a1640;background:#fff8;color:var(--pink);font-size:14px;line-height:1;vertical-align:middle}
+.x.sure{background:var(--red);color:#fff;border-color:var(--red)}
 .big-msg{font:800 clamp(24px,4vw,34px)/1.15 "Baloo 2",sans-serif;margin:16px 0 0}
 details{margin-top:16px}
 summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
@@ -260,7 +262,7 @@ const main=$('main'),meta=$('meta');
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const rid=()=>Math.random().toString(36).slice(2,10);
 let S,hist=[],sound=true,ac=null,room=null,roomTried=false,player=!!JOIN,online=new Set();
-const fresh=()=>({phase:'setup',mode:'local',nt:3,names:DEF.slice(),n:20,teams:[],order:[],qi:0,hints:0,buzz:null,locked:[],rev:false,won:null,pteams:{},res:{},gid:'',qStart:0,dur:DUR,hintShown:false,pack:'ord',perm:[0,1,2,3],hide:[]});
+const fresh=()=>({phase:'setup',mode:'local',nt:3,names:DEF.slice(),n:20,teams:[],order:[],qi:0,hints:0,buzz:null,locked:[],rev:false,won:null,pteams:{},res:{},gid:'',qStart:0,dur:DUR,hintShown:false,kicked:[],pack:'ord',perm:[0,1,2,3],hide:[]});
 const save=()=>store.set('ordnodder',JSON.stringify(S));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const word=q=>isMC(q)?q[2][0]:q[2].replace('|','');
@@ -294,7 +296,8 @@ function qrSvg(t){
   return `<svg viewBox="-2 -2 ${n+4} ${n+4}" shape-rendering="crispEdges" role="img" aria-label="QR-kode til spillet"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path d="${d}" fill="#111"/></svg>`;
 }
 const standings=list=>list.slice().sort((x,y)=>y.score-x.score);
-const pod=(list,me)=>`<div class="pod">${standings(list).map(t=>`<div class="${t.id&&t.id===me?'me':''}"><span>${esc(t.name)}</span><span>${t.score} point</span></div>`).join('')}</div>`;
+const kx=id=>`<button class="x" data-kick="${esc(id)}" aria-label="Fjern hold">✕</button>`;
+const pod=(list,me,kick)=>`<div class="pod">${standings(list).map(t=>`<div class="${t.id&&t.id===me?'me':''}"><span>${esc(t.name)}</span><span>${t.score} point${kick?kx(t.id):''}</span></div>`).join('')}</div>`;
 
 /* ---------------- quizmaster ---------------- */
 function render(){
@@ -409,6 +412,7 @@ function bind(){
   on('snd',()=>{sound=!sound;render()});
   on('quit',()=>{snap();S.phase='end';render()});
   on('pnext',pNext);on('preveal',pReveal);on('pmore',()=>{S.dur+=15;render()});
+  bindKick();
   main.querySelectorAll('[data-buzz]').forEach(b=>b.onclick=()=>buzz(+b.dataset.buzz));
   main.querySelectorAll('[data-adj]').forEach(b=>b.onclick=()=>{snap();const t=S.teams[+b.dataset.adj];t.score=Math.max(0,t.score+ +b.dataset.d);render()});
   main.querySelectorAll('[data-tog]').forEach(b=>b.onclick=()=>{const r=S.res[S.qi][+b.dataset.tog];r.ok=!r.ok;render()});
@@ -425,6 +429,17 @@ function pAsk(){newQ();Object.assign(S,{phase:'pq',qStart:Date.now(),dur:DUR,hin
 function pReveal(){if(S.phase!=='pq')return;S.phase='prev';(S.res[S.qi].some(r=>r.ok)?sRight:sWrong)();render()}
 function pNext(){S.qi++;if(S.qi>=S.order.length){S.phase='end';sEnd();render()}else pAsk()}
 
+function kick(tid){
+  if(!S.kicked.includes(tid))S.kicked.push(tid);delete S.pteams[tid];online.delete(tid);
+  for(const k in S.res)S.res[k]=S.res[k].filter(r=>r.tid!==tid);
+  if(S.phase==='pq'){const ids=[...online].filter(id=>S.pteams[id]);if(ids.length&&ids.every(id=>answered().has(id)))return pReveal()}
+  render();
+}
+function bindKick(){main.querySelectorAll('[data-kick]').forEach(b=>b.onclick=()=>{
+  if(b.dataset.sure)return kick(b.dataset.kick);
+  b.dataset.sure='1';b.textContent='Fjern?';b.classList.add('sure');
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='✕';b.classList.remove('sure')}},3000);
+})}
 function lobby(){
   meta.textContent='Holdene melder sig';
   const ids=Object.keys(S.pteams);
@@ -435,10 +450,10 @@ function lobby(){
       <h2 class="clue s">Ét hold = én telefon</h2>
       <p class="sub">Scan koden, skriv jeres holdnavn og vent. Ingen login – telefonerne skal bare have internet. Hold denne side åben under hele spillet.</p>
       <p class="big-msg">${ids.length?ids.length+(ids.length===1?' hold er klar':' hold er klar'):'Venter på det første hold…'}</p>
-      <div class="plist">${ids.map(id=>`<span class="pt ${online.has(id)?'':'off'}">${esc(S.pteams[id].name)}</span>`).join('')}</div>
+      <div class="plist">${ids.map(id=>`<span class="pt ${online.has(id)?'':'off'}">${esc(S.pteams[id].name)}${kx(id)}</span>`).join('')}</div>
       <div class="row" style="margin-top:22px"><button class="b1 big" id="go" ${ids.length?'':'disabled'}>Start quizzen</button><button class="b2" id="back">Tilbage</button></div>
     </div></div></section>`;
-  $('go').onclick=pBegin;
+  $('go').onclick=pBegin;bindKick();
   $('back').onclick=()=>{S.phase='setup';render()};
   $('copy').onclick=e=>{navigator.clipboard?.writeText(playUrl()).then(()=>{e.target.textContent='Kopieret'},()=>{e.target.textContent='Kunne ikke kopiere'})};
 }
@@ -451,7 +466,7 @@ function pq(){
     ${isMC(q)?opts(q,false):''}
     ${isMC(q)?`<p class="sub" style="margin-top:10px">Vælg A, B, C eller D på telefonen.${S.hintShown?'':' Om '+Math.ceil(S.dur/2)+' sekunder forsvinder to forkerte svar.'}</p>`:S.hintShown?`<p class="hint">${hintText(q,1)}</p>`:`<p class="sub" style="margin-top:10px">Skriv svaret på telefonen. Hint om ${Math.ceil(S.dur/2)} sekunder.</p>`}
     <p class="big-msg">${done.size} af ${ids.length} hold har svaret</p>
-    <div class="plist">${ids.map(id=>`<span class="pt ${done.has(id)?'done':''}">${esc(S.pteams[id].name)}</span>`).join('')}</div>
+    <div class="plist">${ids.map(id=>`<span class="pt ${done.has(id)?'done':''}">${esc(S.pteams[id].name)}${kx(id)}</span>`).join('')}</div>
   </section>
   <section class="host"><button class="b1" id="preveal">Vis svaret nu</button><button class="b2" id="pmore">+15 sekunder</button></section>
   <div class="small"><button class="b2" id="snd">Lyd: ${sound?'til':'fra'}</button><button class="b2" id="quit">Afslut spillet</button></div>`;
@@ -468,7 +483,7 @@ function prev(){
     <p class="note" style="margin-top:8px">Tryk på Rigtigt/Forkert for at rette, hvis et svar er stavet lidt forkert.</p>
   </section>
   <section class="host"><button class="b1 big" id="pnext">${S.qi+1<S.order.length?'Næste spørgsmål →':'Se vinderen →'}</button></section>
-  <section class="tag"><span class="chip">Stillingen</span>${pod(pList())}</section>
+  <section class="tag"><span class="chip">Stillingen</span>${pod(pList(),null,true)}</section>
   <div class="small"><button class="b2" id="snd">Lyd: ${sound?'til':'fra'}</button><button class="b2" id="quit">Afslut spillet</button></div>`;
   bind();
 }
@@ -490,7 +505,7 @@ function end(){
 }
 
 function pub(){
-  const o={g:S.gid,p:S.phase,qi:S.qi,n:S.order.length,sc:pList().sort((a,b)=>b.score-a.score).slice(0,30).map(t=>({t:t.id,n:t.name,s:t.score}))};
+  const o={kick:S.kicked.slice(-60),g:S.gid,p:S.phase,qi:S.qi,n:S.order.length,sc:pList().sort((a,b)=>b.score-a.score).slice(0,30).map(t=>({t:t.id,n:t.name,s:t.score}))};
   if(S.phase==='pq'||S.phase==='prev'){const q=Q[S.order[S.qi]];Object.assign(o,{cat:q[0],clue:q[1],left:left(),done:[...answered()]});if(isMC(q))o.opts=S.perm.map(i=>({i,t:q[2][i],x:S.hintShown&&S.hide.includes(i)?1:0}));else if(S.hintShown)o.hint=hintText(q,1);
     if(S.phase==='prev'){const m=scored(S.res[S.qi]);Object.assign(o,{ans:word(q),exp:q[3],res:S.res[S.qi].map(r=>({t:r.tid,ok:r.ok,p:m.get(r.tid)||0}))})}}
   return o;
@@ -501,7 +516,7 @@ function onPeersHost(ch){
   if(player)return;let changed=false;online=new Set();
   for(const p of ch.peers){
     const pr=p.presence||{};if(pr.role!=='team'||typeof pr.tid!=='string')continue;
-    const tid=pr.tid.slice(0,24),name=String(pr.name||'').trim().slice(0,24)||'Hold';online.add(tid);
+    const tid=pr.tid.slice(0,24),name=String(pr.name||'').trim().slice(0,24)||'Hold';if(S.kicked.includes(tid))continue;online.add(tid);
     if(!S.pteams[tid]||S.pteams[tid].name!==name){S.pteams[tid]={name};changed=true}
     const a=pr.ans;
     if(S.phase==='pq'&&a&&a.g===S.gid&&a.q===S.qi&&left()>0&&!answered().has(tid)){
@@ -538,6 +553,12 @@ function renderPlayer(){
   const board=d&&d.sc?`<section class="tag"><span class="chip">Stillingen</span>${pod(d.sc.map(t=>({id:t.t,name:t.n,score:t.s})),P.tid)}</section>`:'';
   const tools=`<div class="small"><button class="b2" id="rename">Skift holdnavn</button></div>`;
   let h;
+  if(d&&Array.isArray(d.kick)&&d.kick.includes(P.tid)){
+    main.innerHTML=`<section class="tag"><span class="chip">Fjernet</span><h2 class="clue s">Quizmasteren har fjernet jeres hold</h2><p class="sub">Vil I være med igen, kan I melde jer til med et nyt holdnavn.</p>
+      <div class="row" style="margin-top:16px"><button class="b1 big" id="rejoin">Meld os til igen</button></div></section>`;
+    $('rejoin').onclick=()=>{P.tid=rid();store.set('ordnodder-tid',P.tid);P.name='';P.key='';room.presence({role:null,tid:null,name:null,ans:null}).catch(()=>{});renderPlayer()};
+    return;
+  }
   if(!room)h=`<section class="tag"><h2 class="clue s">${roomTried?'Ingen forbindelse':'Forbinder…'}</h2><p class="sub">${roomTried?'Tjek internetforbindelsen og scan QR-koden igen.':'Et øjeblik.'}</p></section>`;
   else if(!d||d.p==='lobby')h=`<section class="tag"><span class="chip">I er med</span><h2 class="clue s">Hej ${esc(P.name)}!</h2><p class="sub">Venter på at quizmasteren starter. Hold telefonen klar.</p>
     ${d&&d.sc?`<div class="plist">${d.sc.map(t=>`<span class="pt ${t.t===P.tid?'done':''}">${esc(t.n)}</span>`).join('')}</div>`:''}</section>${tools}`;
