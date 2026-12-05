@@ -129,7 +129,7 @@ summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:
 <main id="main" aria-live="polite"></main>
 </div>
 <script src="qrcode.js"></script>
-<script src="peerjs.min.js"></script>
+<script src="mqtt.min.js"></script>
 <script>
 {
 // [kategori, ledetråd, svar med | ved sammensætningen, forklaring]
@@ -274,8 +274,8 @@ const W2=WQ.length+YQ.length,PACKS={ord:[0,WQ.length],aar:[WQ.length,W2],solv:[W
 const pool=()=>{const [a,b]=PACKS[S.pack]||PACKS.ord;return Q.map((_,i)=>i).slice(a,b)};
 const LET=['A','B','C','D'];
 const NOTES={aar:'Året 2026: politik, Grønland, sport og kultur med svarmulighederne A–D.',solv:'Sølvbryllup: bryllupsdage, traditioner og bryllupsåret 2001 med svarmulighederne A–D.',koll:'Kollegieliv: tour de chambre, gangfester, russer og julefester på gangen med svarmulighederne A–D.',jul:'Jul: risalamande, nisser, julesange og juletraditioner med svarmulighederne A–D.',mix:'Blandet: alle pakker i tilfældig rækkefølge.'};
-let HOST_ID='';
-const playUrl=()=>location.origin+location.pathname+'?spil='+encodeURIComponent(HOST_ID);
+let HOST_ID='',HOST_B=0;
+const playUrl=()=>location.origin+location.pathname+'?spil='+encodeURIComponent(HOST_ID)+'&b='+HOST_B;
 const JOIN=new URLSearchParams(location.search).get('spil');
 const COL=['#ff5a5f','#f2b632','#5cc6ec'],DEF=['Nisserne','Rensdyrene','Englene'],KEYS=['A','L','M'],SPEED=[5,3,2],DUR=30;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -557,7 +557,7 @@ function onPeersHost(ch){
 }
 
 /* ---------------- hold (telefon) ---------------- */
-const NET={server:'Forbinder til spil-serveren…',search:'Leder efter quizmasteren…',ok:'Forbundet til quizmasteren ✓',nohost:'Kan ikke finde quizmasteren. Er quizmasterens side åben på "Åbn for holdene"? Scan QR-koden igen.',fail:'Telefonen kan ikke få forbindelse til quizmasteren. Prøv at skifte mellem wifi og mobildata.',noserver:'Ingen forbindelse til spil-serveren. Tjek internettet på telefonen.'};
+const NET={server:'Forbinder til spil-serveren…',search:'Leder efter quizmasteren…',ok:'Forbundet til quizmasteren ✓',nohost:'Kan ikke finde quizmasteren. Er quizmasterens side åben på "Åbn for holdene"? Scan QR-koden igen.',fail:'Telefonen kan ikke få forbindelse til quizmasteren. Tjek internettet på telefonen.',noserver:'Ingen forbindelse til spil-serveren. Tjek internettet på telefonen.'};
 const HOSTLINK='<p class="mute"><a class="hl" href="'+location.pathname+'">Er du quizmaster? Gå til startsiden</a></p>';
 const P={net:'',tid:store.get('ordnodder-tid')||rid(),name:store.get('ordnodder-name')||'',st:null,dl:0,key:'',sent:{}};
 store.set('ordnodder-tid',P.tid);
@@ -572,11 +572,13 @@ function renderPlayer(){
   const d=P.st,inp=$('pans'),keep=inp?inp.value:'',focus=document.activeElement===inp;
   meta.textContent=P.name?'Hold: '+P.name:'Hvidovre Hospitals Kollegium';
   if(!P.name){
+    const jn=$('jn'),jv=jn?jn.value:null,jf=document.activeElement===jn;
     main.innerHTML=`<section class="tag"><span class="chip">Vær med</span><h2 class="clue s">Hvad hedder jeres hold?</h2>
       <form id="jf"><input type="text" id="jn" maxlength="24" placeholder="Fx Gløggholdet" autocomplete="off" aria-label="Holdnavn" value="${esc(store.get('ordnodder-last')||'')}">
       <div class="row" style="margin-top:14px"><button class="b1 big">Vær med</button></div></form>
       ${roomTried&&!room?'<p class="note" style="margin-top:12px">Kunne ikke forbinde til spillet. Tjek internetforbindelsen og scan QR-koden igen.</p>':''}
       ${P.net?`<p class="note" style="margin-top:12px">${esc(NET[P.net]||'')}</p>`:''}</section>${P.net==='nohost'?HOSTLINK:''}`;
+    if(jv!==null){$('jn').value=jv;if(jf)$('jn').focus()}
     $('jf').onsubmit=e=>{e.preventDefault();const v=$('jn').value.trim().slice(0,24);if(!v)return;P.name=v;store.set('ordnodder-name',v);store.set('ordnodder-last',v);joinRoom();renderPlayer()};
     return;
   }
@@ -587,7 +589,7 @@ function renderPlayer(){
   if(d&&Array.isArray(d.kick)&&d.kick.includes(P.tid)){
     main.innerHTML=`<section class="tag"><span class="chip">Fjernet</span><h2 class="clue s">Quizmasteren har fjernet jeres hold</h2><p class="sub">Vil I være med igen, kan I melde jer til med et nyt holdnavn.</p>
       <div class="row" style="margin-top:16px"><button class="b1 big" id="rejoin">Meld os til igen</button></div></section>`;
-    $('rejoin').onclick=()=>{P.tid=rid();store.set('ordnodder-tid',P.tid);P.name='';P.key='';room.presence({role:null,tid:null,name:null,ans:null}).catch(()=>{});renderPlayer()};
+    $('rejoin').onclick=()=>{room.presence({role:null}).catch(()=>{});P.tid=rid();store.set('ordnodder-tid',P.tid);P.name='';P.key='';renderPlayer()};
     return;
   }
   if(!room)h=`<section class="tag"><h2 class="clue s">${roomTried?'Ingen forbindelse':'Forbinder…'}</h2><p class="sub">${roomTried?'Tjek internetforbindelsen og scan QR-koden igen.':'Et øjeblik.'}</p></section>`;
@@ -666,57 +668,49 @@ const boot=d=>{
 };
 boot({});
 
-// direkte forbindelse mellem telefonerne og quizmasteren (PeerJS / WebRTC)
-// STUN finder den offentlige adresse; TURN videresender trafikken, når telefonen ikke kan nå quizmasteren direkte
-const PEER_OPTS=window.PEER_OPTS||{config:{iceServers:[
-  {urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},
-  {urls:'stun:stun.cloudflare.com:3478'},
-  {urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}
-]}};
-function hostRoom(){return new Promise(res=>{
-  const conns=new Set();let pf=null,done=false;
-  const fire=(joined,left)=>{nConn=conns.size;pf&&pf({peers:[...conns].map(c=>({presence:c.pr||{}})),joined,left,updated:[]})};
-  const api={emit(t,d){for(const c of conns)if(c.open)try{c.send({t:'s',d})}catch(e){}return Promise.resolve()},onPeers(f){pf=f},on(){},presence(){return Promise.resolve()}};
-  const open=id=>{
-    const peer=new Peer(id,PEER_OPTS);
-    peer.on('open',pid=>{HOST_ID=pid;store.set('ordnodder-host',pid);if(!done){done=true;res(api)}else render()});
-    peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();open('ordnodder-'+rid())}else if(!done&&['network','server-error','socket-error','browser-incompatible'].includes(e.type)){done=true;res(null)}});
-    peer.on('disconnected',()=>{setTimeout(()=>{if(!peer.destroyed)peer.reconnect()},1500)});
-    peer.on('connection',c=>{c.pr={};
-      c.on('open',()=>{conns.add(c);fire([c],[])});
-      c.on('data',d=>{if(d&&d.t==='p'&&d.p&&typeof d.p==='object'){c.pr=d.p;fire([],[])}});
-      const gone=()=>{if(conns.delete(c))fire([],[c])};c.on('close',gone);c.on('error',gone);
-    });
-  };
-  open(store.get('ordnodder-host')||'ordnodder-'+rid());
-  setTimeout(()=>{if(!done){done=true;res(null)}},15000);
+// forbindelse via en offentlig beskedserver (MQTT over WebSocket) – virker på wifi og mobilnet uden login
+const BROKERS=window.BROKERS||['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081'];
+const topic=(id,x)=>'kollegiebandens-julequiz/'+id+'/'+x;
+function openBroker(i,opts){return new Promise(res=>{
+  let c,ok=false;try{c=mqtt.connect(BROKERS[i],{clientId:'jq-'+rid(),reconnectPeriod:2000,connectTimeout:8000,clean:true,...opts})}catch(e){return res(null)}
+  c.on('connect',()=>{if(!ok){ok=true;res(c)}});
+  setTimeout(()=>{if(!ok){try{c.end(true)}catch(e){}res(null)}},9000);
+})}
+function hostRoom(){return new Promise(async res=>{
+  let id=store.get('ordnodder-host')||'jq'+rid();if(!/^jq/.test(id))id='jq'+rid();
+  const pref=+(store.get('ordnodder-broker')||0)||0,order=[pref,...BROKERS.keys()].filter((v,i,a)=>a.indexOf(v)===i&&v<BROKERS.length);
+  let c=null,bi=0;for(const i of order){c=await openBroker(i);if(c){bi=i;break}}
+  if(!c)return res(null);
+  HOST_ID=id;HOST_B=bi;store.set('ordnodder-host',id);store.set('ordnodder-broker',String(bi));
+  const teams=new Map();let pf=null;
+  const fire=(joined,left)=>{nConn=teams.size;pf&&pf({peers:[...teams.values()].map(p=>({presence:p})),joined,left,updated:[]})};
+  c.on('message',(t,m)=>{
+    const tid=t.split('/').pop();let p=null;try{p=m.length?JSON.parse(m.toString()):null}catch(e){}
+    if(p&&typeof p==='object'){const isNew=!teams.has(tid);teams.set(tid,p);fire(isNew?[p]:[],[])}
+    else if(teams.delete(tid))fire([],[{}]);
+  });
+  c.on('connect',()=>c.subscribe(topic(id,'p/+')));
+  c.subscribe(topic(id,'p/+'));
+  res({emit(t,d){c.publish(topic(id,'s'),JSON.stringify(d),{retain:true});return Promise.resolve()},onPeers(f){pf=f},on(){},presence(){return Promise.resolve()}});
 })}
 function setNet(x){if(P.net!==x){P.net=x;renderPlayer()}}
-function playerRoom(hostId){
-  let my={},conn=null,peer=null,busy=false,fails=0;const hs=[];
-  const connect=()=>{
-    if(busy||!peer||peer.destroyed||!peer.open)return;busy=true;
-    const c=peer.connect(hostId,{reliable:true});let done=false;
-    const retry=ms=>{if(done)return;done=true;busy=false;setTimeout(connect,ms)};
-    const t=setTimeout(()=>{if(!c.open){fails++;if(fails>=2)setNet('fail');try{c.close()}catch(e){}retry(500)}},12000);
-    c.on('open',()=>{clearTimeout(t);conn=c;fails=0;setNet('ok');c.send({t:'p',p:my})});
-    c.on('data',d=>{if(d&&d.t==='s')hs.forEach(h=>h({data:d.d}))});
-    c.on('close',()=>{clearTimeout(t);if(conn===c){conn=null;setNet('search')}retry(2000)});
-    c.on('error',()=>{clearTimeout(t);retry(2000)});
-  };
-  peer=new Peer(PEER_OPTS);
+function playerRoom(hostId,bi){
+  let my={},c=null,last=0;const hs=[];
+  const mine=()=>topic(hostId,'p/'+P.tid);
   setNet('server');
-  peer.on('open',()=>{busy=false;if(P.net==='server')setNet('search');connect()});
-  peer.on('error',e=>{
-    if(e.type==='peer-unavailable'){busy=false;setNet('nohost');setTimeout(connect,3000)}
-    else if(['network','server-error','socket-error','socket-closed'].includes(e.type)&&!conn)setNet('noserver');
-  });
-  peer.on('disconnected',()=>{setTimeout(()=>{if(!peer.destroyed)peer.reconnect()},1500)});
-  return {on(t,f){hs.push(f)},presence(p){my={...my,...p};if(conn&&conn.open)conn.send({t:'p',p:my});return Promise.resolve()},onPeers(){},emit(){return Promise.resolve()}};
+  c=mqtt.connect(BROKERS[bi]||BROKERS[0],{clientId:'jq-'+rid(),reconnectPeriod:2000,connectTimeout:8000,clean:true,will:{topic:mine(),payload:'',retain:true,qos:0}});
+  c.on('connect',()=>{setNet(last&&Date.now()-last<8000?'ok':'search');c.subscribe(topic(hostId,'s'));if(my.role)c.publish(mine(),JSON.stringify(my),{retain:true})});
+  c.on('message',(t,m)=>{let d=null;try{d=JSON.parse(m.toString())}catch(e){}if(!d)return;last=Date.now();setNet('ok');hs.forEach(h=>h({data:d}))});
+  c.on('offline',()=>setNet('server'));
+  c.on('error',()=>{if(!c.connected)setNet('noserver')});
+  setInterval(()=>{if(c.connected&&Date.now()-last>10000)setNet('nohost')},2000);
+  return {on(t,f){hs.push(f)},presence(p){
+    if(p.role===null){c.publish(mine(),'',{retain:true});my={};return Promise.resolve()}
+    my={...my,...p};c.publish(mine(),JSON.stringify(my),{retain:true});return Promise.resolve()},onPeers(){},emit(){return Promise.resolve()}};
 }
 (async()=>{
-  if(typeof Peer!=='function'){roomTried=true;return render()}
-  room=player?playerRoom(JOIN):await hostRoom();roomTried=true;
+  if(typeof mqtt==='undefined'){roomTried=true;return render()}
+  room=player?playerRoom(JOIN,+(new URLSearchParams(location.search).get('b')||0)):await hostRoom();roomTried=true;
   if(room){room.on('state',onState);room.onPeers(onPeersHost);joinRoom()}
   render();
 })();
