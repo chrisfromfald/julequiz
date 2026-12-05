@@ -239,8 +239,8 @@ const KQ=[
 ["Kollegieliv","Regensen i København er et af Danmarks ældste kollegier. Hvilken konge grundlagde det i 1623?",["Christian 4.","Frederik 2.","Christian 7.","Frederik 9."],"Christian 4. grundlagde Regensen over for Rundetårn, som han også byggede."],
 ["Kollegieliv","Hvad kalder man en helt ny studerende?",["En rus","En kandidat","En tutor","En senior"],"Russerne bliver taget imod af tutorer – gerne med rustur."],
 ["Kollegieliv","Hvad er en tutor?",["En ældre studerende, der hjælper de nye","En underviser i matematik","En type kollegieværelse","En studenterfest"],"Tutorerne viser russerne rundt og arrangerer rusturen."],
-["Kollegieliv","Mange lægestuderende har taget vagter gennem FADL. Hvad står FADL for?",["Foreningen af Danske Lægestuderende","Fælles Akutte Danske Læger","Forbundet af Danske Lægesekretærer","Frivillig Akut Døgn-Lægevagt"],"FADL er lægestuderendes forening og har også et vagtbureau."],
-["Kollegieliv","Hvad står KBU for, som nyuddannede læger starter med?",["Klinisk basisuddannelse","Kirurgisk begynderuddannelse","Kandidat-bachelor-uddannelse","Kort behandlingsundervisning"],"KBU er det første år som læge efter kandidaten."],
+["Kollegieliv","Hvad kalder man en fest, hvor alle tager en ret mad med?",["Sammenskudsgilde","Tag-selv-bord","Ta'-med-fest","Pot-pourri"],"Ved et sammenskudsgilde bidrager alle – den klassiske, billige kollegiefest."],
+["Kollegieliv","Hvilken varm, krydret julevin med rosiner og mandler laver man i en stor gryde til julefesten på gangen?",["Gløgg","Toddy","Kaffepunch","Varm kakao"],"Gløgg med rosiner og hakkede mandler – og gerne æbleskiver ved siden af."],
 ["Kollegieliv","Hvilken festleg spiller man med en bordtennisbold og en masse plastikkrus?",["Beerpong","Flaskehalsen","Kongespil","Sjavs"],"Man prøver at kaste bolden ned i modstandernes krus – og så må de drikke."],
 ["Kollegieliv","Hvor holdes den store studenterbegivenhed Kapsejladsen hvert forår?",["Aarhus Universitet","Københavns Universitet","Syddansk Universitet","Aalborg Universitet"],"Studerende padler hjemmebyggede både over søen i Universitetsparken – med øl undervejs."],
 ["Kollegieliv","Hvornår er det J-dag, hvor julebryggen kommer?",["Første fredag i november","1. december","Lillejuleaften","Første søndag i advent"],"Klokken 20.59 kommer julebryggen ud – og så er julefrokostsæsonen i gang."],
@@ -251,7 +251,7 @@ const Q=[...WQ,...YQ,...SQ,...KQ],isMC=q=>Array.isArray(q[2]);
 const W2=WQ.length+YQ.length,PACKS={ord:[0,WQ.length],aar:[WQ.length,W2],solv:[W2,W2+SQ.length],koll:[W2+SQ.length,Q.length],mix:[0,Q.length]};
 const pool=()=>{const [a,b]=PACKS[S.pack]||PACKS.ord;return Q.map((_,i)=>i).slice(a,b)};
 const LET=['A','B','C','D'];
-const NOTES={aar:'Året 2026: politik, Grønland, sport og kultur med svarmulighederne A–D.',solv:'Sølvbryllup: bryllupsdage, traditioner og bryllupsåret 2001 med svarmulighederne A–D.',koll:'Kollegieliv: tour de chambre, gangfester, russer og hospitalsliv med svarmulighederne A–D.',mix:'Blandet: alle pakker i tilfældig rækkefølge.'};
+const NOTES={aar:'Året 2026: politik, Grønland, sport og kultur med svarmulighederne A–D.',solv:'Sølvbryllup: bryllupsdage, traditioner og bryllupsåret 2001 med svarmulighederne A–D.',koll:'Kollegieliv: tour de chambre, gangfester, russer og julefester på gangen med svarmulighederne A–D.',mix:'Blandet: alle pakker i tilfældig rækkefølge.'};
 let HOST_ID='';
 const playUrl=()=>location.origin+location.pathname+'?spil='+encodeURIComponent(HOST_ID);
 const JOIN=new URLSearchParams(location.search).get('spil');
