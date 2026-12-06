@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kollegiebandens Julequiz</title>
+<title>Coronacellens Julequiz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -125,7 +125,7 @@ summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div id="app">
-<header><h1>Kollegiebandens <span>Julequiz</span></h1><div class="meta" id="meta">Hvidovre Hospitals Kollegium</div></header>
+<header><h1>Coronacellens <span>Julequiz</span></h1><div class="meta" id="meta">Glædelig jul</div></header>
 <main id="main" aria-live="polite"></main>
 </div>
 <script src="qrcode.js"></script>
@@ -210,26 +210,28 @@ const YQ=[
 ["Kultur","Danmark fik ny varmerekord den 27. juni. Hvor varmt blev det?",["37,0 grader","33,5 grader","35,2 grader","40,1 grader"],"Målt i Ødum ved Aarhus og Beldringe ved Odense. Den gamle rekord var 36,4 grader fra 1975."],
 ["Kultur","Hvad hedder DR's julekalender i år?",["Den Store Julefortælling","Tidsrejsen","Jul på Slottet","Nissernes Ø"],"Den havde premiere den 1. december på DR1 og DRTV."]
 ];
-// Sølvbryllup: [kategori, spørgsmål, [rigtigt svar, forkert, forkert, forkert], forklaring]
-const SQ=[
-["Sølvbryllup","Hvor mange år har man været gift, når man holder sølvbryllup?",["25 år","20 år","30 år","40 år"],"Sølvbryllup er 25 års bryllupsdag."],
-["Sølvbryllup","Hvad kalder man 50 års bryllupsdag?",["Guldbryllup","Diamantbryllup","Rubinbryllup","Platinbryllup"],"Efter 50 år holder man guldbryllup – med æresport og morgensang ligesom til sølvbryllup."],
-["Sølvbryllup","Hvilket bryllup fejrer man efter 12½ år?",["Kobberbryllup","Tinbryllup","Træbryllup","Krystalbryllup"],"Kobberbryllup ligger midt mellem brylluppet og sølvbrylluppet."],
-["Sølvbryllup","Hvad hedder 40 års bryllupsdag?",["Rubinbryllup","Perlebryllup","Krystalbryllup","Porcelænsbryllup"],"40 år er rubinbryllup."],
-["Sølvbryllup","Hvad hedder 30 års bryllupsdag?",["Perlebryllup","Rubinbryllup","Krystalbryllup","Guldbryllup"],"30 år er perlebryllup."],
-["Sølvbryllup","Hvad hedder 60 års bryllupsdag?",["Diamantbryllup","Krondiamantbryllup","Platinbryllup","Jernbryllup"],"60 år er diamantbryllup – og 65 år er krondiamantbryllup."],
-["Sølvbryllup","Hvad sætter familie og naboer op om hoveddøren til et sølvbryllup?",["En æresport","En majstang","Et juletræ","En flagstang"],"Æresporten bindes typisk af grangrønt – gerne med et stort 25-tal."],
-["Sølvbryllup","Hvor stor en æresport binder man traditionelt til kobberbryllup?",["En halv","En hel","To hele","Ingen"],"Kobberbryllup får en halv æresport – sølv- og guldbryllup får en hel."],
-["Sølvbryllup","Hvordan bliver sølvbrudeparret traditionelt vækket om morgenen?",["Med morgensang","Med kirkeklokker","Med kanonsalut","Med et telefonopkald"],"Gæsterne stiller sig foran huset tidligt om morgenen og synger – gerne med hornmusik."],
-["Sølvbryllup","Hvilken sang synges ofte, når sølvbrudeparret bliver vækket?",["I østen stiger solen op","Højt fra træets grønne top","Nu falmer skoven trindt om land","Jeg er havren"],"'I østen stiger solen op' er den klassiske morgensang til sølvbryllup."],
-["Sølvbryllup","Ca. hvor mange dage varer 25 års ægteskab?",["Over 9.000 dage","Ca. 2.500 dage","Ca. 5.000 dage","Over 20.000 dage"],"25 år er ca. 9.130 dage – inklusive 6-7 skuddage."],
-["Sølvbryllup","Kong Frederik og Dronning Mary blev gift i 2004. Hvornår kan de holde sølvbryllup?",["2029","2027","2030","2034"],"De blev gift den 14. maj 2004 – så sølvbrylluppet bliver i maj 2029."],
-["Året 2001","Holder man sølvbryllup i 2026, hvilket år blev man så gift?",["2001","1996","2000","2006"],"2026 minus 25 år giver 2001."],
-["Året 2001","I bryllupsåret 2001 blev Eurovision holdt i Danmark. Hvor?",["I Parken i København","I Boxen i Herning","I Forum Horsens","I Aarhus"],"Danmark var vært, fordi Olsen Brothers vandt i 2000 med 'Fly on the Wings of Love'."],
-["Året 2001","Hvordan gik det Danmarks egen sang ved Eurovision i 2001?",["Nr. 2","Den vandt","Sidstepladsen","Nr. 10"],"Rollo & King blev nr. 2 med 'Never Ever Let You Go'. Estland vandt."],
-["Året 2001","Hvem blev statsminister efter valget i november 2001?",["Anders Fogh Rasmussen","Poul Nyrup Rasmussen","Lars Løkke Rasmussen","Helle Thorning-Schmidt"],"Anders Fogh Rasmussen afløste Poul Nyrup Rasmussen."],
-["Året 2001","Hvilket produkt lancerede Apple i 2001?",["iPod","iPhone","iPad","Apple Watch"],"iPod'en kom i oktober 2001 – '1.000 sange i lommen'."],
-["Året 2001","Hvilken film fik premiere i 2001?",["Harry Potter og De Vises Sten","Titanic","Frost","Avatar"],"Den første Harry Potter-film kom i 2001."]
+// Træning: [kategori, spørgsmål, [rigtigt svar, forkert, forkert, forkert], forklaring]
+const TQ=[
+["Træning","Hvad hedder øvelsen, hvor man går ned i armbøjningsstilling, rejser sig og hopper op med armene over hovedet?",["Burpee","Mountain climber","Jumping jack","Box jump"],"Burpees er alle tiders mest elskede og hadede øvelse."],
+["Træning","Hvad hedder øvelsen, hvor man holder kroppen helt lige som et bræt på underarme og tæer?",["Planke","Superman","Bækkenløft","Wall sit"],"Planken træner hele midtpartiet – og tålmodigheden."],
+["Træning","I hvilken øvelse svinger man en kettlebell fra mellem benene op til brysthøjde med et kraftigt hoftestød?",["Kettlebell swing","Goblet squat","Turkish get-up","Farmer's walk"],"Kraften kommer fra hoften – ikke fra armene."],
+["Træning","Hvad hedder øvelsen, hvor man står i armbøjningsstilling og skiftevis trækker knæene hurtigt op mod brystet?",["Mountain climbers","Bear crawl","Burpees","Russian twist"],"Det ligner, at man løber op ad et bjerg – deraf navnet."],
+["Træning","Hvad kalder man en squat, hvor man holder en kettlebell eller håndvægt tæt ind til brystet?",["Goblet squat","Front squat","Sumo squat","Pistol squat"],"Vægten holdes som et bæger ('goblet') foran brystet."],
+["Træning","Hvad hedder øvelsen, hvor man løfter en vægtstang fra gulvet op til hoften med strakt ryg?",["Dødløft","Bænkpres","Skulderpres","Roning"],"På engelsk hedder den deadlift – vægten starter 'død' på gulvet."],
+["Træning","Hvad hedder øvelsen, hvor man træder et langt skridt frem og bøjer begge knæ?",["Udfaldsskridt","Step-up","Squat","Sideplanke"],"Udfaldsskridt hedder lunges på engelsk."],
+["Træning","Hvad er en wall ball?",["Squat og kast en medicinbold op mod en væg","En bold, man sidder på","Et boldspil på en squashbane","At rulle en bold langs væggen"],"Man fanger bolden, går ned i squat og kaster den op igen."],
+["Træning","Hvad hedder øvelsen, hvor man sidder med bøjede knæ, læner sig tilbage og drejer overkroppen fra side til side?",["Russian twist","Crunch","Sit-up","Superman"],"Gerne med en vægt eller medicinbold i hænderne."],
+["Træning","Hvilken øvelse går ud på at rejse sig fra liggende til stående med en kettlebell holdt strakt over hovedet?",["Turkish get-up","Kettlebell swing","Clean and press","Thruster"],"En langsom øvelse med mange trin – og meget balance."],
+["Træning","Hvad er farmer's walk?",["At gå med tunge vægte i hænderne","At gå baglæns på løbebåndet","At gå på hænderne","At gå op ad trapper med rygsæk"],"Som en landmand med to tunge spande – godt for greb og core."],
+["Træning","Hvad kalder man at hoppe op på en kasse med samlede ben?",["Box jump","Step-up","Burpee","Tuck jump"],"Box jump træner springkraft – husk at lande blødt."],
+["Træning","Hvad kalder man de tykke, tunge reb, man slår bølger med?",["Battle ropes","Sjippetov","Klatrereb","TRX-stropper"],"Battle ropes giver puls på få sekunder."],
+["Træning","Hvad hedder øvelsen, hvor man ligger på maven og løfter arme og ben fra gulvet på samme tid?",["Superman","Planke","Bækkenløft","Bird dog"],"Man ligner Superman, der flyver – og træner lænden."],
+["Træning","Hvad hedder øvelsen, hvor man kravler på hænder og fødder med knæene lige over gulvet?",["Bear crawl","Crab walk","Inchworm","Mountain climber"],"Bjørnegang – sjovere end det lyder."],
+["Træning","Hvad hedder øvelsen, hvor man ligger på ryggen med bøjede knæ og løfter hoften op?",["Bækkenløft","Crunch","Superman","Sit-up"],"På engelsk glute bridge – den træner især ballerne."],
+["Træning","Hvad er Tabata-træning?",["20 sek. hårdt arbejde og 10 sek. pause – 8 gange","1 minut arbejde og 1 minut pause i en time","Rolig gang i 20 minutter","Yoga i et varmt rum"],"En Tabata-runde varer kun 4 minutter – men de er lange."],
+["Træning","Hvad står AMRAP for?",["As Many Rounds As Possible","All Muscles Ready And Prepared","A Minute Rest After Push-ups","Always More Reps, Always Pain"],"Så mange runder som muligt inden for en fast tid."],
+["Træning","Hvad står EMOM for?",["Every Minute On the Minute","Extra Muscles On Monday","Easy Movement, Only Mobility","Endless Minutes Of Misery"],"Hvert minut starter man en ny runde – resten af minuttet er pause."],
+["Træning","Hvad står HIIT for?",["High Intensity Interval Training","Hold It In Tight","Hop, Ignore, Inhale, Twist","Heavy Iron Is Training"],"Korte, hårde intervaller med pauser imellem."]
 ];
 // Kollegieliv: [kategori, spørgsmål, [rigtigt svar, forkert, forkert, forkert], forklaring]
 const KQ=[
@@ -269,11 +271,11 @@ const JQ=[
 ["Jul","Hvem synger 'All I Want for Christmas Is You'?",["Mariah Carey","Whitney Houston","Celine Dion","Madonna"],"Sangen kom i 1994 og er en af verdens mest spillede julesange."],
 ["Jul","Hvornår tænder man det første lys i adventskransen?",["Første søndag i advent","1. december","Mortensaften","Lucia-dag"],"Første søndag i advent er fjerde søndag før jul."]
 ];
-const Q=[...WQ,...YQ,...SQ,...KQ,...JQ],isMC=q=>Array.isArray(q[2]);
-const W2=WQ.length+YQ.length,PACKS={ord:[0,WQ.length],aar:[WQ.length,W2],solv:[W2,W2+SQ.length],koll:[W2+SQ.length,W2+SQ.length+KQ.length],jul:[W2+SQ.length+KQ.length,Q.length],mix:[0,Q.length]};
+const Q=[...WQ,...YQ,...TQ,...KQ,...JQ],isMC=q=>Array.isArray(q[2]);
+const W2=WQ.length+YQ.length,PACKS={ord:[0,WQ.length],aar:[WQ.length,W2],tren:[W2,W2+TQ.length],koll:[W2+TQ.length,W2+TQ.length+KQ.length],jul:[W2+TQ.length+KQ.length,Q.length],mix:[0,Q.length]};
 const pool=()=>{const [a,b]=PACKS[S.pack]||PACKS.ord;return Q.map((_,i)=>i).slice(a,b)};
 const LET=['A','B','C','D'];
-const NOTES={aar:'Året 2026: politik, Grønland, sport og kultur med svarmulighederne A–D.',solv:'Sølvbryllup: bryllupsdage, traditioner og bryllupsåret 2001 med svarmulighederne A–D.',koll:'Kollegieliv: tour de chambre, gangfester, russer og julefester på gangen med svarmulighederne A–D.',jul:'Jul: risalamande, nisser, julesange og juletraditioner med svarmulighederne A–D.',mix:'Blandet: alle pakker i tilfældig rækkefølge.'};
+const NOTES={aar:'Året 2026: politik, Grønland, sport og kultur med svarmulighederne A–D.',tren:'Træning: øvelser fra funktionel træning og træningsbegreber med svarmulighederne A–D.',koll:'Kollegieliv: tour de chambre, gangfester, russer og julefester på gangen med svarmulighederne A–D.',jul:'Jul: risalamande, nisser, julesange og juletraditioner med svarmulighederne A–D.',mix:'Blandet: alle pakker i tilfældig rækkefølge.'};
 let HOST_ID='',HOST_B=0;
 const playUrl=()=>location.origin+location.pathname+'?spil='+encodeURIComponent(HOST_ID)+'&b='+HOST_B;
 const JOIN=new URLSearchParams(location.search).get('spil');
@@ -335,13 +337,13 @@ function render(){
 }
 
 function setup(){
-  meta.textContent='Hvidovre Hospitals Kollegium';
+  meta.textContent='Glædelig jul';
   const pl=pool().length,nb=[...new Set([12,20,30].filter(n=>n<pl).concat(pl))],ph=S.mode==='phone';if(!nb.includes(S.n))S.n=nb.includes(20)?20:pl;
   main.innerHTML=`<section class="tag">
   <span class="chip">Sådan spiller I</span>
   <h2 class="clue s">Gæt det sjove ord bag ledetråden</h2>
   <div class="ex">Ledetråd: <i>Honningproducentens arbejde</i> &nbsp;→&nbsp; svar: <b>Bierhverv</b> <span class="split">(bi + erhverv)</span></div>
-  <div class="field"><label>Spørgsmål</label><div class="seg" role="group">${[['ord','Ordnødder ('+WQ.length+')'],['aar','Året 2026 ('+YQ.length+')'],['solv','Sølvbryllup ('+SQ.length+')'],['koll','Kollegieliv ('+KQ.length+')'],['jul','Jul ('+JQ.length+')'],['mix','Blandet ('+Q.length+')']].map(([k,t])=>`<button data-pack="${k}" aria-pressed="${S.pack===k}">${t}</button>`).join('')}</div>
+  <div class="field"><label>Spørgsmål</label><div class="seg" role="group">${[['ord','Ordnødder ('+WQ.length+')'],['aar','Året 2026 ('+YQ.length+')'],['tren','Træning ('+TQ.length+')'],['koll','Kollegieliv ('+KQ.length+')'],['jul','Jul ('+JQ.length+')'],['mix','Blandet ('+Q.length+')']].map(([k,t])=>`<button data-pack="${k}" aria-pressed="${S.pack===k}">${t}</button>`).join('')}</div>
     ${NOTES[S.pack]?'<p class="note">'+NOTES[S.pack]+'</p>':''}</div>
   <div class="field"><label>Spilleform</label><div class="seg" role="group">
     <button data-mode="local" aria-pressed="${!ph}">Én skærm med buzzere</button>
@@ -570,7 +572,7 @@ function onState(m){
 }
 function renderPlayer(){
   const d=P.st,inp=$('pans'),keep=inp?inp.value:'',focus=document.activeElement===inp;
-  meta.textContent=P.name?'Hold: '+P.name:'Hvidovre Hospitals Kollegium';
+  meta.textContent=P.name?'Hold: '+P.name:'Glædelig jul';
   if(!P.name){
     const jn=$('jn'),jv=jn?jn.value:null,jf=document.activeElement===jn;
     main.innerHTML=`<section class="tag"><span class="chip">Vær med</span><h2 class="clue s">Hvad hedder jeres hold?</h2>
@@ -670,7 +672,7 @@ boot({});
 
 // forbindelse via en offentlig beskedserver (MQTT over WebSocket) – virker på wifi og mobilnet uden login
 const BROKERS=window.BROKERS||['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081'];
-const topic=(id,x)=>'kollegiebandens-julequiz/'+id+'/'+x;
+const topic=(id,x)=>'coronacellens-julequiz/'+id+'/'+x;
 function openBroker(i,opts){return new Promise(res=>{
   let c,ok=false;try{c=mqtt.connect(BROKERS[i],{clientId:'jq-'+rid(),reconnectPeriod:2000,connectTimeout:8000,clean:true,...opts})}catch(e){return res(null)}
   c.on('connect',()=>{if(!ok){ok=true;res(c)}});

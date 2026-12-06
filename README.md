@@ -1,8 +1,8 @@
-# Kollegiebandens Julequiz
+# Coronacellens Julequiz
 
-Til Kollegiebanden fra Hvidovre Hospitals Kollegium.
+Julequiz til Coronacellen.
 
-Julequiz med ordnødder – ord med dobbelt betydning, fx *honningproducentens arbejde* = **bierhverv** – samt året 2026, sølvbryllup, kollegieliv og jul.
+Julequiz med ordnødder – ord med dobbelt betydning, fx *honningproducentens arbejde* = **bierhverv** – samt året 2026, træning, kollegieliv og jul.
 
 Spil den her: https://chrisfromfald.github.io/julequiz/
 
