@@ -2,7 +2,7 @@
 
 Julequiz til Coronacellen.
 
-Julequiz med ordnødder – ord med dobbelt betydning, fx *honningproducentens arbejde* = **bierhverv** – samt året 2026, træning, kollegieliv og jul.
+Julequiz med ordnødder – ord med dobbelt betydning, fx *honningproducentens arbejde* = **bierhverv** – samt året 2026, træning og jul.
 
 Spil den her: https://chrisfromfald.github.io/julequiz/
 
