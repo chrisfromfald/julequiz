@@ -110,6 +110,7 @@ input[type=text]{font:700 18px Nunito,sans-serif;width:100%;padding:12px 14px;bo
 .x{min-height:32px;min-width:32px;padding:2px 8px;margin-left:8px;border-radius:999px;border:1px solid #1d1a1640;background:#fff8;color:var(--pink);font-size:14px;line-height:1;vertical-align:middle}
 .x.sure{background:var(--red);color:#fff;border-color:var(--red)}
 .hl{color:var(--gold);font-weight:800}
+.chip.ex{background:var(--gold);color:#1d1a16}
 .big-msg{font:800 clamp(24px,4vw,34px)/1.15 "Baloo 2",sans-serif;margin:16px 0 0}
 details{margin-top:16px}
 summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
@@ -254,10 +255,40 @@ const JQ=[
 ["Jul","Hvem synger 'All I Want for Christmas Is You'?",["Mariah Carey","Whitney Houston","Celine Dion","Madonna"],"Sangen kom i 1994 og er en af verdens mest spillede julesange."],
 ["Jul","Hvornår tænder man det første lys i adventskransen?",["Første søndag i advent","1. december","Mortensaften","Lucia-dag"],"Første søndag i advent er fjerde søndag før jul."]
 ];
-const Q=[...WQ,...YQ,...TQ,...JQ],isMC=q=>Array.isArray(q[2]);
-const W2=WQ.length+YQ.length,PACKS={ord:[0,WQ.length],aar:[WQ.length,W2],tren:[W2,W2+TQ.length],jul:[W2+TQ.length,Q.length],mix:[0,Q.length]};
+// Ekspert: sværere spørgsmål om julesange og filmcitater – [kategori, spørgsmål, [rigtigt svar, forkert, forkert, forkert], forklaring]
+const EQ=[
+["Ekspert · Musik","Hvem sang 'Driving Home for Christmas'?",["Chris Rea","Rod Stewart","Phil Collins","Elton John"],"Chris Rea skrev den, mens han sad i trafikkø på vej hjem til jul."],
+["Ekspert · Musik","Hvilket band sang 'Merry Xmas Everybody' fra 1973?",["Slade","Wizzard","Sweet","T. Rex"],"Slades julehit bliver spillet i Storbritannien hvert eneste år."],
+["Ekspert · Musik","Hvem sang 'Fairytale of New York' sammen med Kirsty MacColl?",["The Pogues","U2","The Dubliners","Dire Straits"],"The Pogues' julesang fra 1987 er en af de mest spillede i England."],
+["Ekspert · Musik","Hvem sang 'Rockin' Around the Christmas Tree' første gang?",["Brenda Lee","Doris Day","Dolly Parton","Patsy Cline"],"Brenda Lee var kun 13 år, da hun indspillede den i 1958."],
+["Ekspert · Musik","Hvem havde det originale hit med 'Jingle Bell Rock'?",["Bobby Helms","Elvis Presley","Bing Crosby","Chuck Berry"],"Bobby Helms udgav den i 1957."],
+["Ekspert · Musik","Hvem sang 'Happy Xmas (War Is Over)'?",["John Lennon og Yoko Ono","Paul McCartney og Wings","Simon & Garfunkel","Sonny & Cher"],"Sangen kom i 1971 med et budskab om fred."],
+["Ekspert · Musik","Hvilken velgørenhedsgruppe sang 'Do They Know It's Christmas?' i 1984?",["Band Aid","USA for Africa","Live Aid","We Are the World"],"Bob Geldof og Midge Ure samlede tidens største britiske stjerner."],
+["Ekspert · Musik","Hvilken dansk gruppe sang 'Jul, det' cool' i 1988?",["MC Einar","Shu-bi-dua","Nattens Inferno","Rugsted & Kreutzfeldt"],"MC Einar rappede om julen – og sangen er stadig et julehit."],
+["Ekspert · Musik","Hvem skrev melodien til 'Glade jul, dejlige jul' (Stille Nacht)?",["Franz Xaver Gruber","Wolfgang Amadeus Mozart","Carl Nielsen","Johann Sebastian Bach"],"Gruber var organist i Østrig og skrev melodien i 1818."],
+["Ekspert · Musik","Hvem skrev den danske tekst til 'Glade jul, dejlige jul'?",["B.S. Ingemann","N.F.S. Grundtvig","H.C. Andersen","Kaj Munk"],"Ingemann skrev også 'Dejlig er jorden'."],
+["Ekspert · Film","Hvem i Olsen-banden siger 'Skide godt, Egon!'?",["Benny","Kjeld","Yvonne","Dynamit-Harry"],"Benny er altid begejstret, når Egon har en plan."],
+["Ekspert · Film","Fra hvilken julefilm er citatet 'Keep the change, ya filthy animal'?",["Alene hjemme","Love Actually","Grinchen","Elf"],"Kevin bruger replikken fra gangsterfilmen til at skræmme pizzabuddet."],
+["Ekspert · Film","Fra hvilken film – som mange kalder en julefilm – er råbet 'Yippee-ki-yay'?",["Die Hard","Dødbringende våben","Terminator","Rambo"],"Bruce Willis som John McClane til julefest i et højhus."],
+["Ekspert · Film","Hvem siger 'Bah! Humbug!' om julen?",["Ebenezer Scrooge","Grinchen","Kevin McCallister","Rudolf"],"Den gnavne gnier fra Charles Dickens' 'Et juleeventyr'."],
+["Ekspert · Film","Fra hvilken film er citatet 'Hver gang en klokke ringer, får en engel sine vinger'?",["Det er et vidunderligt liv","Polarekspressen","Mirakel i 34th Street","Den sidste vals"],"James Stewart-klassikeren fra 1946 – vist hver jul i årtier."]
+];
+const EX0=WQ.length+YQ.length+TQ.length+JQ.length;
+const Q=[...WQ,...YQ,...TQ,...JQ,...EQ],isMC=q=>Array.isArray(q[2]),isEx=q=>!!q&&/^Ekspert/.test(q[0]);
+const W2=WQ.length+YQ.length,PACKS={ord:[0,WQ.length],aar:[WQ.length,W2],tren:[W2,W2+TQ.length],jul:[W2+TQ.length,EX0],mix:[0,EX0]};
 const pool=()=>{const [a,b]=PACKS[S.pack]||PACKS.ord;return Q.map((_,i)=>i).slice(a,b)};
 const LET=['A','B','C','D'];
+function buildOrder(){
+  const n=shuffle(pool()),e=shuffle(Q.map((_,i)=>i).slice(EX0)),out=[];let ni=0,ei=0;
+  for(let i=0;i<S.n;i++){
+    if(S.expert&&(i+1)%5===0&&ei<e.length)out.push(e[ei++]);
+    else if(ni<n.length)out.push(n[ni++]);
+    else if(S.expert&&ei<e.length)out.push(e[ei++]);
+  }
+  return out;
+}
+const curEx=()=>isEx(Q[S.order[S.qi]]);
+const exChip=q=>`<span class="chip ${isEx(q)?'ex':''}">${esc(q[0])}${isEx(q)?' · dobbelt point':''}</span>`;
 const NOTES={aar:'Året 2026: politik, Grønland, sport og kultur med svarmulighederne A–D.',tren:'Træning: øvelser fra funktionel træning og træningsbegreber med svarmulighederne A–D.',jul:'Jul: risalamande, nisser, julesange og juletraditioner med svarmulighederne A–D.',mix:'Blandet: alle pakker i tilfældig rækkefølge.'};
 let HOST_ID='',HOST_B=0;
 const playUrl=()=>location.origin+location.pathname+'?spil='+encodeURIComponent(HOST_ID)+'&b='+HOST_B;
@@ -269,12 +300,12 @@ const main=$('main'),meta=$('meta');
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const rid=()=>Math.random().toString(36).slice(2,10);
 let nConn=0,S,hist=[],sound=true,ac=null,room=null,roomTried=false,player=!!JOIN,online=new Set();
-const fresh=()=>({phase:'setup',mode:'local',nt:3,names:DEF.slice(),n:20,teams:[],order:[],qi:0,hints:0,buzz:null,locked:[],rev:false,won:null,pteams:{},res:{},gid:'',qStart:0,dur:DUR,hintShown:false,kicked:[],pack:'ord',perm:[0,1,2,3],hide:[]});
+const fresh=()=>({phase:'setup',mode:'local',nt:3,names:DEF.slice(),n:20,teams:[],order:[],qi:0,hints:0,buzz:null,locked:[],rev:false,won:null,pteams:{},res:{},gid:'',qStart:0,dur:DUR,hintShown:false,kicked:[],expert:true,pack:'ord',perm:[0,1,2,3],hide:[]});
 const save=()=>store.set('ordnodder',JSON.stringify(S));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const word=q=>isMC(q)?q[2][0]:q[2].replace('|','');
 const shown=(q,t)=>isMC(q)?(q[2][+t]??t):t;
-const pts=()=>Math.max(1,3-S.hints);
+const pts=()=>Math.max(1,3-S.hints)*(S.order&&S.order.length&&curEx()?2:1);
 const norm=s=>String(s).toLowerCase().replace(/aa/g,'å').replace(/[^a-zæøåéü]/g,'');
 function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
   for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
@@ -287,6 +318,7 @@ function tone(f,d,t=0,type='triangle',v=.22){
   o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d+.05)}catch(e){}
 }
 const sBuzz=()=>{tone(660,.15);tone(990,.3,.12)};
+const sExpert=()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.25,i*.12,'square',.12));
 const sRight=()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.35,i*.09,'sine'));
 const sWrong=()=>{tone(220,.25,0,'sawtooth',.12);tone(165,.4,.2,'sawtooth',.12)};
 const sEnd=()=>[0,4,7,12].forEach((s,i)=>tone(523*2**(s/12),.5,i*.15,'sine'));
@@ -328,6 +360,8 @@ function setup(){
   <div class="ex">Ledetråd: <i>Honningproducentens arbejde</i> &nbsp;→&nbsp; svar: <b>Bierhverv</b> <span class="split">(bi + erhverv)</span></div>
   <div class="field"><label>Spørgsmål</label><div class="seg" role="group">${[['ord','Ordnødder ('+WQ.length+')'],['aar','Året 2026 ('+YQ.length+')'],['tren','Træning ('+TQ.length+')'],['jul','Jul ('+JQ.length+')'],['mix','Blandet ('+Q.length+')']].map(([k,t])=>`<button data-pack="${k}" aria-pressed="${S.pack===k}">${t}</button>`).join('')}</div>
     ${NOTES[S.pack]?'<p class="note">'+NOTES[S.pack]+'</p>':''}</div>
+  <div class="field"><label>Ekspertspørgsmål</label><div class="seg" role="group"><button data-ex="1" aria-pressed="${!!S.expert}">Til – hvert 5. spørgsmål</button><button data-ex="0" aria-pressed="${!S.expert}">Fra</button></div>
+    ${S.expert?'<p class="note">Hvert 5. spørgsmål er et sværere ekspertspørgsmål om julesange og filmcitater. Det giver dobbelt point, og holdene får 1 minut.</p>':''}</div>
   <div class="field"><label>Spilleform</label><div class="seg" role="group">
     <button data-mode="local" aria-pressed="${!ph}">Én skærm med buzzere</button>
     <button data-mode="phone" aria-pressed="${ph}">Holdene svarer på telefonen</button></div>
@@ -337,7 +371,7 @@ function setup(){
    <li>Hvert hold scanner QR-koden med én telefon og skriver sit eget holdnavn.</li>
    <li>Spørgsmålet står på storskærmen og på telefonerne. Skriv svaret (eller tryk A–D) og send.</li>
    <li>Hurtigste rigtige svar får 5 point, nr. 2 får 3, nr. 3 får 2, og alle andre rigtige svar får 1 point.</li>
-   <li>Der er ${DUR} sekunder pr. spørgsmål. Halvvejs kommer et hint.</li>
+   <li>Der er ${DUR} sekunder pr. spørgsmål${S.expert?' – 1 minut til ekspertspørgsmål':''}. Halvvejs kommer et hint.</li>
   </ol>`:`<ol class="rules">
    <li>Quizmasteren læser spørgsmålet højt.</li>
    <li>Det hold, der buzzer først (knappen eller tasten), må svare.</li>
@@ -349,6 +383,7 @@ function setup(){
   <div class="field"><label>Antal spørgsmål</label><div class="seg" role="group">${nb.map(n=>`<button data-n="${n}" aria-pressed="${S.n===n}">${n===pl?'Alle '+n:n}</button>`).join('')}</div></div>
   <div class="row" style="margin-top:22px"><button class="b1 big" id="start" ${ph&&!room?'disabled':''}>${ph?'Åbn for holdene':'Start quizzen'}</button></div>
   </section>`;
+  main.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{keepNames();S.expert=b.dataset.ex==='1';render()});
   main.querySelectorAll('[data-pack]').forEach(b=>b.onclick=()=>{keepNames();S.pack=b.dataset.pack;render()});
   main.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{keepNames();S.mode=b.dataset.mode;render()});
   main.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>{keepNames();S.nt=+b.dataset.nt;render()});
@@ -360,7 +395,7 @@ function keepNames(){for(let i=0;i<S.nt;i++){const el=$('tn'+i);if(el)S.names[i]
 // ----- én skærm
 function start(){
   S.teams=Array.from({length:S.nt},(_,i)=>({name:S.names[i],score:0}));
-  S.order=shuffle(pool()).slice(0,S.n);newQ();
+  S.order=buildOrder();newQ();S.qStart=Date.now();
   Object.assign(S,{phase:'play',qi:0,hints:0,buzz:null,locked:[],rev:false,won:null});hist=[];
   tone(523,.2);render();
 }
@@ -383,7 +418,7 @@ function wrong(){
 function hint(){const q=Q[S.order[S.qi]];if(S.rev||S.hints>=(isMC(q)?1:2))return;snap();S.hints++;tone(440,.15,0,'sine');render()}
 function reveal(){if(S.rev)return;snap();S.rev=true;S.buzz=null;render()}
 function next(){
-  snap();S.qi++;newQ();Object.assign(S,{hints:0,buzz:null,locked:[],rev:false,won:null});
+  snap();S.qi++;newQ();Object.assign(S,{hints:0,buzz:null,locked:[],rev:false,won:null,qStart:Date.now()});if(S.qi<S.order.length&&curEx())sExpert();
   if(S.qi>=S.order.length){S.phase='end';sEnd()}
   render();
 }
@@ -400,7 +435,7 @@ function play(){
   else host=(isMC(q)?`<button class="b2" id="hint" ${S.hints>=1?'disabled':''}>${S.hints?'Ikke flere hints':'Hint: fjern to forkerte (−1 point)'}</button>`:`<button class="b2" id="hint" ${S.hints>=2?'disabled':''}>${S.hints===0?'Hint: første bogstav (−1 point)':S.hints===1?'Hint: første del af ordet (−1 point)':'Ikke flere hints'}</button>`)+`
     <button class="b2" id="reveal">Vis svaret</button>`;
   main.innerHTML=`<section class="tag">
-    <div class="row between"><span class="chip">${q[0]}</span><span class="sub" style="font-weight:800">Værdi: ${pts()} point</span></div>
+    <div class="row between">${exChip(q)}${isEx(q)&&!S.rev?`<span class="cd" id="lcd">${Math.max(0,Math.ceil((S.qStart+60000-Date.now())/1000))}</span>`:`<span class="sub" style="font-weight:800">Værdi: ${pts()} point</span>`}</div>
     <h2 class="clue">${esc(q[1])}</h2>
     ${S.hints&&!S.rev&&!isMC(q)?`<p class="hint">${hintText(q,S.hints)}</p>`:''}${opts(q,true)}
     ${S.rev?answerBox(q):isMC(q)?'':`<p class="sub" style="margin-top:10px">Hvilket ord betyder både det her – og noget helt andet?</p>`}
@@ -432,12 +467,12 @@ function bind(){
 
 // ----- telefoner
 const left=()=>Math.max(0,Math.ceil((S.qStart+S.dur*1000-Date.now())/1000));
-function scored(list){const m=new Map();(list||[]).filter(r=>r.ok).sort((a,b)=>a.at-b.at).forEach((r,i)=>m.set(r.tid,SPEED[i]??1));return m}
-function totals(){const t={};for(const id in S.pteams)t[id]=0;for(const k in S.res)scored(S.res[k]).forEach((p,id)=>t[id]=(t[id]||0)+p);return t}
+function scored(list,k=S.qi){const x=isEx(Q[S.order[k]])?2:1,m=new Map();(list||[]).filter(r=>r.ok).sort((a,b)=>a.at-b.at).forEach((r,i)=>m.set(r.tid,(SPEED[i]??1)*x));return m}
+function totals(){const t={};for(const id in S.pteams)t[id]=0;for(const k in S.res)scored(S.res[k],+k).forEach((p,id)=>t[id]=(t[id]||0)+p);return t}
 const pList=()=>{const t=totals();return Object.entries(S.pteams).map(([id,v])=>({id,name:v.name,score:t[id]||0}))};
 const answered=()=>new Set((S.res[S.qi]||[]).map(r=>r.tid));
-function pBegin(){S.order=shuffle(pool()).slice(0,S.n);S.gid=rid();S.res={};S.qi=0;pAsk()}
-function pAsk(){newQ();Object.assign(S,{phase:'pq',qStart:Date.now(),dur:DUR,hintShown:false});S.res[S.qi]=[];tone(523,.2);render()}
+function pBegin(){S.order=buildOrder();S.gid=rid();S.res={};S.qi=0;pAsk()}
+function pAsk(){newQ();Object.assign(S,{phase:'pq',qStart:Date.now(),dur:curEx()?60:DUR,hintShown:false});S.res[S.qi]=[];curEx()?sExpert():tone(523,.2);render()}
 function pReveal(){if(S.phase!=='pq')return;S.phase='prev';(S.res[S.qi].some(r=>r.ok)?sRight:sWrong)();render()}
 function pNext(){S.qi++;if(S.qi>=S.order.length){S.phase='end';sEnd();render()}else pAsk()}
 
@@ -474,7 +509,7 @@ function pq(){
   const q=Q[S.order[S.qi]],done=answered(),ids=Object.keys(S.pteams);
   meta.textContent=`Spørgsmål ${S.qi+1} af ${S.order.length}`;
   main.innerHTML=`<section class="tag">
-    <div class="row between"><span class="chip">${q[0]}</span><span class="cd" id="cd">${left()}</span></div>
+    <div class="row between">${exChip(q)}<span class="cd" id="cd">${left()}</span></div>
     <h2 class="clue">${esc(q[1])}</h2>
     ${isMC(q)?opts(q,false):''}
     ${isMC(q)?`<p class="sub" style="margin-top:10px">Vælg A, B, C eller D på telefonen.${S.hintShown?'':' Om '+Math.ceil(S.dur/2)+' sekunder forsvinder to forkerte svar.'}</p>`:S.hintShown?`<p class="hint">${hintText(q,1)}</p>`:`<p class="sub" style="margin-top:10px">Skriv svaret på telefonen. Hint om ${Math.ceil(S.dur/2)} sekunder.</p>`}
@@ -489,7 +524,7 @@ function prev(){
   const q=Q[S.order[S.qi]],list=(S.res[S.qi]||[]).slice().sort((a,b)=>a.at-b.at),m=scored(list),all=S.res[S.qi];
   meta.textContent=`Spørgsmål ${S.qi+1} af ${S.order.length}`;
   main.innerHTML=`<section class="tag">
-    <div class="row between"><span class="chip">${q[0]}</span><span class="sub" style="font-weight:800">${esc(q[1])}</span></div>
+    <div class="row between">${exChip(q)}<span class="sub" style="font-weight:800">${esc(q[1])}</span></div>
     ${opts(q,false)}${answerBox(q)}
     <div class="res">${list.length?list.map((r,i)=>`<div><span>${i+1}.</span><b>${esc(S.pteams[r.tid]?.name||'Hold')}</b><em>«${esc(shown(q,r.text))}»</em><span class="tm">${(r.at/1000).toFixed(1).replace('.',',')} s</span>
       <button class="${r.ok?'ok':'no'}" data-tog="${all.indexOf(r)}" aria-label="Skift rigtigt eller forkert">${r.ok?'✓ Rigtigt':'✗ Forkert'}</button><span class="p">${r.ok?'+'+m.get(r.tid):'0'}</span></div>`).join(''):'<p class="sub">Ingen hold nåede at svare.</p>'}</div>
@@ -519,7 +554,7 @@ function end(){
 
 function pub(){
   const o={kick:S.kicked.slice(-60),g:S.gid,p:S.phase,qi:S.qi,n:S.order.length,sc:pList().sort((a,b)=>b.score-a.score).slice(0,30).map(t=>({t:t.id,n:t.name,s:t.score}))};
-  if(S.phase==='pq'||S.phase==='prev'){const q=Q[S.order[S.qi]];Object.assign(o,{cat:q[0],clue:q[1],left:left(),done:[...answered()]});if(isMC(q))o.opts=S.perm.map(i=>({i,t:q[2][i],x:S.hintShown&&S.hide.includes(i)?1:0}));else if(S.hintShown)o.hint=hintText(q,1);
+  if(S.phase==='pq'||S.phase==='prev'){const q=Q[S.order[S.qi]];Object.assign(o,{cat:q[0]+(isEx(q)?' · dobbelt point':''),ex:isEx(q)?1:0,clue:q[1],left:left(),done:[...answered()]});if(isMC(q))o.opts=S.perm.map(i=>({i,t:q[2][i],x:S.hintShown&&S.hide.includes(i)?1:0}));else if(S.hintShown)o.hint=hintText(q,1);
     if(S.phase==='prev'){const m=scored(S.res[S.qi]);Object.assign(o,{ans:word(q),exp:q[3],res:S.res[S.qi].map(r=>({t:r.tid,ok:r.ok,p:m.get(r.tid)||0}))})}}
   return o;
 }
@@ -583,7 +618,7 @@ function renderPlayer(){
     ${d&&d.sc?`<div class="plist">${d.sc.map(t=>`<span class="pt ${t.t===P.tid?'done':''}">${esc(t.n)}</span>`).join('')}</div>`:''}</section>${tools}`;
   else if(d.p==='pq'){
     const sent=P.sent[d.g+d.qi]??null,done=sent!==null||(d.done||[]).includes(P.tid);
-    h=`<section class="tag"><div class="row between"><span class="chip">${esc(d.cat)}</span><span class="cd" id="cd">${Math.max(0,Math.ceil((P.dl-Date.now())/1000))}</span></div>
+    h=`<section class="tag"><div class="row between"><span class="chip ${d.ex?'ex':''}">${esc(d.cat)}</span><span class="cd" id="cd">${Math.max(0,Math.ceil((P.dl-Date.now())/1000))}</span></div>
       <p class="sub" style="margin-top:8px">Spørgsmål ${d.qi+1} af ${d.n}</p>
       <h2 class="clue">${esc(d.clue)}</h2>${d.hint?`<p class="hint">${d.hint}</p>`:''}
       ${d.opts&&!done?`<div class="opts pick">${d.opts.map((o,k)=>`<button class="opt ${o.x?'gone':''}" data-pick="${o.i}" ${o.x?'disabled':''}><span>${LET[k]}</span>${esc(o.t)}</button>`).join('')}</div>`:''}
@@ -592,7 +627,7 @@ function renderPlayer(){
       <div class="row" style="margin-top:12px"><button class="b1 big">Send svar</button></div></form>`}</section>`;
   }else if(d.p==='prev'){
     const r=(d.res||[]).find(x=>x.t===P.tid),sent=P.sent[d.g+d.qi];
-    h=`<section class="tag"><span class="chip">${esc(d.cat)}</span><p class="sub" style="margin-top:8px">${esc(d.clue)}</p>
+    h=`<section class="tag"><span class="chip ${d.ex?'ex':''}">${esc(d.cat)}</span><p class="sub" style="margin-top:8px">${esc(d.clue)}</p>
       <div class="ans"><b>${esc(d.ans)}</b><p>${esc(d.exp)}</p></div>
       <p class="big-msg" style="color:${r&&r.ok?'#1e9e5a':'var(--red)'}">${r?(r.ok?'Rigtigt! +'+r.p+' point':'Desværre, ikke rigtigt'):'I nåede ikke at svare'}</p>
       ${sent&&r&&!r.ok?`<p class="sub">I svarede «${esc(sent)}»</p>`:''}
@@ -627,6 +662,7 @@ document.addEventListener('keydown',e=>{
 setInterval(()=>{
   const el=$('cd');
   if(player){if(el&&P.st)el.textContent=Math.max(0,Math.ceil((P.dl-Date.now())/1000));return}
+  if(S&&S.phase==='play'){const lc=$('lcd');if(lc){const v=Math.max(0,Math.ceil((S.qStart+60000-Date.now())/1000));if(lc.textContent!==String(v)){lc.textContent=v;if(v===0)sWrong()}}return}
   if(!S||S.phase!=='pq')return;
   const l=left();if(el)el.textContent=l;
   if(l<=0)return pReveal();
