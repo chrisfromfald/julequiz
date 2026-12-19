@@ -102,6 +102,9 @@ input[type=text],input[type=number]{font:700 18px Nunito,sans-serif;width:100%;p
 .yr{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:10px}
 .yr button{min-height:48px;padding:4px 12px}
 .yr b{font:800 32px "Baloo 2",sans-serif;min-width:3.2em;text-align:center}
+.sent{background:#f1e8d6;border-radius:14px;padding:14px;margin-top:14px;display:grid;gap:8px}
+.sent.ok{background:#d6f0df}
+.sent .big-msg{margin:0}
 .lockrow{margin-top:16px;display:grid;gap:8px}
 .pp{white-space:nowrap;color:#5b544a;font-weight:800}
 .pl .clue{font-size:clamp(30px,8vw,46px)}
@@ -377,7 +380,7 @@ function setup(){
   </div>
   ${ph?`<ol class="rules">
    <li>Hvert hold scanner QR-koden med én telefon og skriver sit eget holdnavn.</li>
-   <li>Spørgsmålet står på storskærmen og på telefonerne. I kan rette jeres svar, indtil tiden er gået eller I trykker «Lås svar».</li>
+   <li>Spørgsmålet står på storskærmen og på telefonerne. Et svar er låst, når I sender det. Fortryder I, kan I trykke «Ret svar», indtil tiden er gået.</li>
    <li>Ved de korte spørgsmål får hurtigste rigtige svar 5 point, nr. 2 får 3, nr. 3 får 2, og alle andre rigtige svar får 1 point. Ved de lange spørgsmål tæller kun, hvor meget der er rigtigt.</li>
    <li>Der er 40–90 sekunder pr. spørgsmål – mest til dem, holdet skal diskutere.</li>
    <li>Der er ingen grænse for, hvor mange hold der kan være med.</li>
@@ -564,7 +567,7 @@ function pq(){
     <div class="tbar ${l<=10?'low':''}"><i id="tb" style="width:${Math.min(100,100*l/S.dur)}%"></i></div>
     <h2 class="clue">${esc(q[1])}</h2>${itemsHtml(q)}
     ${q[5]?`<p class="sub" style="margin-top:10px">${subFor(q)} Svar på telefonen.</p>`:S.hintShown?`<p class="hint">${hintText(q,1)}</p>`:`<p class="sub" style="margin-top:10px">Skriv svaret på telefonen. Hint om ${Math.ceil(S.dur/2)} sekunder.</p>`}
-    <p class="big-msg">${lk.size} af ${ids.length} hold har låst${dr.size?` · ${dr.size} er i gang`:''}</p>
+    <p class="big-msg">${lk.size} af ${ids.length} hold har svaret${dr.size?` · ${dr.size} retter deres svar`:''}</p>
     <div class="plist">${ids.map(id=>`<span class="pt ${lk.has(id)?'done':dr.has(id)?'draft':''}">${lk.has(id)?'✓ ':''}${esc(S.pteams[id].name)}</span>`).join('')}</div>
   </section>
   <section class="host"><button class="b1" id="preveal">Vis svaret nu</button><button class="b2" id="pmore">+15 sekunder</button></section>
@@ -627,7 +630,7 @@ function onPeersHost(ch){
     const a=pr.ans;
     if(S.phase==='pq'&&a&&a.g===S.gid&&a.q===S.qi&&left()>0){
       const text=String(a.text||'').slice(0,80),lk=!!a.lock,list=S.res[S.qi];let r=list.find(x=>x.tid===tid);
-      if(!r||(!r.lock&&(r.text!==text||lk))){const g=grade(Q[S.order[S.qi]],text);if(!r){r={tid};list.push(r)}Object.assign(r,{text,at:Date.now()-S.qStart,ok:g.ok,lock:lk});changed=true;if(lk)tone(880,.08,0,'sine',.12)}
+      if(!r||r.text!==text||r.lock!==lk){const g=grade(Q[S.order[S.qi]],text);if(!r){r={tid};list.push(r)}Object.assign(r,{text,ok:g.ok,lock:lk});if(lk||r.at==null)r.at=Date.now()-S.qStart;changed=true;if(lk)tone(880,.08,0,'sine',.12)}
     }
   }
   if(S.phase==='pq'&&changed){const ids=[...online];if(ids.length&&ids.every(id=>answered().has(id)))return pReveal()}
@@ -636,7 +639,7 @@ function onPeersHost(ch){
 }
 
 /* ---------------- hold (telefon) ---------------- */
-const P={tid:store.get('ordnodder-tid')||rid(),name:store.get('ordnodder-name')||'',st:null,dl:0,key:'',sent:{},lid:null,msg:'',bet:{},seq:[],seqk:'',lockd:{},ms:[],ys:[],vib:''};
+const P={tid:store.get('ordnodder-tid')||rid(),name:store.get('ordnodder-name')||'',st:null,dl:0,key:'',sent:{},lid:null,msg:'',bet:{},seq:[],seqk:'',lockd:{},ms:[],ys:[],vib:'',pk:null,lastSend:0};
 store.set('ordnodder-tid',P.tid);
 function joinRoom(){if(room&&P.name)room.presence({role:'team',tid:P.tid,name:P.name,lid:P.lid||''}).catch(()=>{})}
 function onState(m){
@@ -669,24 +672,25 @@ function renderPlayer(){
   else if(!d||d.p==='lobby')h=`<section class="tag"><span class="chip">I er med</span><h2 class="clue s">Hej ${esc(P.name)}!</h2><p class="sub">Venter på at quizmasteren starter. Hold telefonen klar.</p>
     ${d&&d.sc?`<div class="plist">${d.sc.map(t=>`<span class="pt ${t.t===P.tid?'done':''}">${esc(t.n)}</span>`).join('')}</div>`:''}</section>${tools}`;
   else if(d.p==='pq'){
-    const key=d.g+d.qi,lk=!!P.lockd[key]||(d.done||[]).includes(P.tid),cur=P.sent[key]??null,its=d.items||null,kd=d.kind||'';
-    if(P.seqk!==key){P.seqk=key;P.seq=[];P.ms=[];P.ys=[]}
-    const LB=l=>`<span class="lb">${l}</span>`,l=Math.max(0,Math.ceil((P.dl-Date.now())/1000)),D=+d.dur||30;
+    const key=d.g+d.qi,its=d.items||null,kd=d.kind||'';
+    if(P.seqk!==key){P.seqk=key;P.seq=[];P.ms=[];P.ys=[];P.pk=null}
+    const done=(d.done||[]).includes(P.tid),lk=P.lockd[key]??done,ack=lk&&done,cur=P.sent[key]??null;
+    const LB=x=>`<span class="lb">${x}</span>`,l=Math.max(0,Math.ceil((P.dl-Date.now())/1000)),D=+d.dur||30;
+    const sumTxt=cur===null?'':kd==='multi'?its.map((_,i)=>(i+1)+' '+((d.opts||[])[cur[i]]||'–')).join(' · '):kd==='year'?String(cur).split(',').map((v,i)=>(i+1)+': '+(v||'–')).join(' · '):cur;
     let body='';
-    if(lk)body=`<p class="big-msg">✓ Svar låst${cur!==null&&!/multi|year/.test(kd)?': «'+esc(cur)+'»':''}</p><p class="sub">Venter på de andre hold…</p>`;
-    else if(kd==='pick'||kd==='mc')body=`<p class="sub" style="margin-top:12px">${kd==='pick'?'Tryk på den påstand, I tror er løgn:':'Tryk på det rigtige svar:'}</p>${its.map((t,i)=>`<button class="b2 opt ${cur===L[i]?'sel':''}" data-pick="${L[i]}">${LB(L[i])}<span>${esc(t)}</span></button>`).join('')}`;
-    else if(kd==='order')body=`<p class="seq">${P.seq.join(' ')||(cur||'&nbsp;')}</p><p class="sub">Tryk på dem i rigtig rækkefølge – den første først:</p>${its.map((t,i)=>P.seq.includes(L[i])?'':`<button class="b2 opt" data-ord="${L[i]}">${LB(L[i])}<span>${esc(t)}</span></button>`).join('')}${P.seq.length?'<div class="row" style="margin-top:10px"><button class="b2" id="oclr">Start forfra</button></div>':''}`;
+    if(lk)body=`<div class="sent ${ack?'ok':''}"><p class="big-msg">${ack?'✓ Modtaget af quizmasteren':'Sender svaret …'}</p>${sumTxt?`<p class="sub">Jeres svar: <b>${esc(sumTxt)}</b></p>`:''}<p class="sub">${ack?'I kan stadig rette svaret, indtil tiden er gået.':'Vent et øjeblik – telefonen prøver igen af sig selv.'}</p><div class="row"><button class="b2" id="preopen">Ret svar</button></div></div>`;
+    else if(kd==='pick'||kd==='mc')body=`<p class="sub" style="margin-top:12px">${kd==='pick'?'Vælg den påstand, I tror er løgn:':'Vælg det rigtige svar:'}</p>${its.map((t,i)=>`<button class="b2 opt ${P.pk===L[i]?'sel':''}" data-pick="${L[i]}">${LB(L[i])}<span>${esc(t)}</span></button>`).join('')}`;
+    else if(kd==='order')body=`<p class="seq">${P.seq.join(' ')||'&nbsp;'}</p><p class="sub">Tryk på dem i rigtig rækkefølge – den første først:</p>${its.map((t,i)=>P.seq.includes(L[i])?'':`<button class="b2 opt" data-ord="${L[i]}">${LB(L[i])}<span>${esc(t)}</span></button>`).join('')}${P.seq.length?'<div class="row" style="margin-top:10px"><button class="b2" id="oclr">Start forfra</button></div>':''}`;
     else if(kd==='multi')body=its.map((t,i)=>`<div class="mrow"><p>${i+1}. ${esc(t)}</p><div class="mbtn">${(d.opts||[]).map((o,j)=>`<button class="${P.ms[i]===j?'b1':'b2'}" data-mi="${i}" data-mj="${j}">${P.ms[i]===j?'✓ ':''}${esc(o)}</button>`).join('')}</div></div>`).join('');
     else if(kd==='year')body=its.map((t,i)=>{const v=P.ys[i];return `<div class="mrow"><p>${i+1}. ${esc(t)}</p><div class="mbtn"><button class="${v===THIS?'b1':'b2'}" data-yi="${i}" data-yv="now">${v===THIS?'✓ ':''}${THIS}</button><button class="${v&&v!==THIS?'b1':'b2'}" data-yi="${i}" data-yv="other">${v&&v!==THIS?'✓ ':''}Et andet år</button></div>${v&&v!==THIS?`<div class="yr"><button class="b2" data-ys="${i}" data-d="-10">−10</button><button class="b2" data-ys="${i}" data-d="-1">−1</button><b>${v}</b><button class="b2" data-ys="${i}" data-d="1">+1</button><button class="b2" data-ys="${i}" data-d="10">+10</button></div>`:''}</div>`}).join('');
-    else body=`<form id="af" style="margin-top:16px"><input type="text" id="pans" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Skriv jeres svar" aria-label="Jeres svar"><div class="row" style="margin-top:12px"><button class="b1 big">${cur!==null?'Gem rettelse':'Gem svar'}</button></div></form>`;
-    const full=kd==='order'?(P.seq.length===its.length||(cur&&!P.seq.length)):kd==='multi'?its.every((_,i)=>P.ms[i]!=null):kd==='year'?its.every((_,i)=>P.ys[i]):true;
-    const ready=!lk&&cur!==null&&full;
-    const lockRow=lk?'':`<div class="lockrow">${cur!==null?`<p class="sub">Gemt${kd?'':': «'+esc(cur)+'»'} – I kan rette, indtil tiden er gået.</p>`:''}<button class="b1 big" id="plock" ${ready?'':'disabled'}>Lås svar</button></div>`;
+    else body=`<form id="af" style="margin-top:16px"><input type="text" id="pans" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Skriv jeres svar" aria-label="Jeres svar"><div class="row" style="margin-top:12px"><button class="b1 big">Send svar</button></div></form>`;
+    const full=kd==='order'?P.seq.length===its.length:kd==='multi'?its.every((_,i)=>P.ms[i]!=null):kd==='year'?its.every((_,i)=>P.ys[i]):kd==='pick'||kd==='mc'?!!P.pk:true;
+    const sendRow=lk||!kd?'':`<div class="lockrow"><button class="b1 big" id="psend" ${full?'':'disabled'}>Send svar</button></div>`;
     h=`<section class="tag"><div class="row between"><span class="row">${d.fin?'<span class="chip">Finale</span>':''}<span class="chip">${esc(d.cat)}</span>${d.hard?HCHIP:''}</span><span class="cd ${l<=10?'low':''}" id="cd">${l}</span></div>
       <div class="tbar ${l<=10?'low':''}"><i id="tb" style="width:${Math.min(100,100*(P.dl-Date.now())/(D*1000))}%"></i></div>
       <p class="sub" style="margin-top:8px">Spørgsmål ${d.qi+1} af ${d.n}</p>
       <h2 class="clue">${esc(d.clue)}</h2>${d.hint?`<p class="hint">${d.hint}</p>`:''}
-      ${body}${lockRow}</section>`;
+      ${body}${sendRow}</section>`;
   }else if(d.p==='prev'){
     const r=(d.res||[]).find(x=>x.t===P.tid),sent=P.sent[d.g+d.qi],my2=/multi|year/.test(d.kind||'');
     let det='';
@@ -713,19 +717,21 @@ function renderPlayer(){
   }else h=`<section class="tag"><h2 class="clue s">Venter på quizmasteren…</h2></section>${tools}`;
   if(P.name&&room&&P.net&&P.net!=='ok')h=`<p class="mute" style="color:var(--gold);font-weight:800">${P.net==='nohost'?'Kan ikke finde quizmasterens skærm – er siden åben?':P.net==='noserver'?'Ingen forbindelse til spil-serveren – tjek nettet.':'Forbinder til spillet…'}</p>`+h;
   main.innerHTML=h;
-  function sendAns(v,lock){const k=d.g+d.qi;P.sent[k]=v;if(lock)P.lockd[k]=true;room.presence({ans:{g:d.g,q:d.qi,text:v,lock:!!lock}}).catch(()=>{});tone(lock?990:880,.1,0,'sine');renderPlayer()}
+  function sendAns(v){const k=d.g+d.qi;if(v==null||v==='')return;P.sent[k]=v;P.lockd[k]=true;P.lastSend=Date.now();room.presence({ans:{g:d.g,q:d.qi,text:v,lock:true}}).catch(()=>{});tone(990,.1,0,'sine');renderPlayer()}
   const af=$('af');
-  if(af){const i=$('pans');i.value=keep;if(focus)i.focus();
-    af.onsubmit=e=>{e.preventDefault();const v=i.value.trim().slice(0,40);if(!v)return;sendAns(v,false)}}
+  if(af){const i=$('pans');i.value=keep||(d&&P.sent[d.g+d.qi])||'';if(focus)i.focus();
+    af.onsubmit=e=>{e.preventDefault();const v=i.value.trim().slice(0,40);if(!v)return;sendAns(v)}}
   const rn=$('rename');if(rn)rn.onclick=()=>{P.name='';renderPlayer()};
-  main.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>sendAns(b.dataset.pick,false));
-  main.querySelectorAll('[data-ord]').forEach(b=>b.onclick=()=>{P.seq.push(b.dataset.ord);tone(700,.06,0,'sine',.1);if(d.items&&P.seq.length===d.items.length)sendAns(P.seq.join(''),false);else renderPlayer()});
+  main.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{P.pk=b.dataset.pick;tone(700,.06,0,'sine',.1);renderPlayer()});
+  main.querySelectorAll('[data-ord]').forEach(b=>b.onclick=()=>{P.seq.push(b.dataset.ord);tone(700,.06,0,'sine',.1);renderPlayer()});
   {const oc=$('oclr');if(oc)oc.onclick=()=>{P.seq=[];renderPlayer()}}
-  main.querySelectorAll('[data-mi]').forEach(b=>b.onclick=()=>{P.ms[+b.dataset.mi]=+b.dataset.mj;sendAns(d.items.map((_,k)=>P.ms[k]??'-').join(''),false)});
-  const sendYr=()=>sendAns(d.items.map((_,k)=>P.ys[k]||'').join(','),false);
-  main.querySelectorAll('[data-yi]').forEach(b=>b.onclick=()=>{const i=+b.dataset.yi;P.ys[i]=b.dataset.yv==='now'?THIS:(P.ys[i]&&P.ys[i]!==THIS?P.ys[i]:THIS-1);sendYr()});
-  main.querySelectorAll('[data-ys]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ys;P.ys[i]=Math.max(1900,Math.min(THIS-1,(P.ys[i]||THIS-1)+ +b.dataset.d));sendYr()});
-  {const pl=$('plock');if(pl)pl.onclick=()=>sendAns(P.sent[d.g+d.qi],true)}
+  main.querySelectorAll('[data-mi]').forEach(b=>b.onclick=()=>{P.ms[+b.dataset.mi]=+b.dataset.mj;renderPlayer()});
+  main.querySelectorAll('[data-yi]').forEach(b=>b.onclick=()=>{const i=+b.dataset.yi;P.ys[i]=b.dataset.yv==='now'?THIS:(P.ys[i]&&P.ys[i]!==THIS?P.ys[i]:THIS-1);renderPlayer()});
+  main.querySelectorAll('[data-ys]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ys;P.ys[i]=Math.max(1900,Math.min(THIS-1,(P.ys[i]||THIS-1)+ +b.dataset.d));renderPlayer()});
+  {const ps=$('psend');if(ps)ps.onclick=()=>{const kd=d.kind;sendAns(kd==='pick'||kd==='mc'?P.pk:kd==='order'?P.seq.join(''):kd==='multi'?d.items.map((_,k)=>P.ms[k]??'-').join(''):d.items.map((_,k)=>P.ys[k]||'').join(','))}}
+  {const ro=$('preopen');if(ro)ro.onclick=()=>{const k=d.g+d.qi,c=P.sent[k];P.lockd[k]=false;
+    if(c!=null){const kd=d.kind;if(kd==='pick'||kd==='mc')P.pk=c;else if(kd==='order')P.seq=String(c).split('');else if(kd==='multi')P.ms=String(c).split('').map(x=>x==='-'?null:+x);else if(kd==='year')P.ys=String(c).split(',').map(x=>+x||0)}
+    room.presence({ans:{g:d.g,q:d.qi,text:c==null?'':c,lock:false}}).catch(()=>{});renderPlayer()}}
   const bf=$('bf');
   if(bf&&bkeep!==null){$('bv').value=bkeep;if(bfocus)$('bv').focus()}
   if(bf){const mx=Math.max(0,+$('bv').max||0),sendBet=v=>{v=Math.max(0,Math.min(mx,Math.floor(+v||0)));P.bet[d.g+d.qi]=v;room.presence({bet:{g:d.g,q:d.qi,v}}).catch(()=>{});tone(880,.12,0,'sine');renderPlayer()};
@@ -749,6 +755,7 @@ setInterval(()=>{
   if(player){if(P.st&&P.st.p==='pq'){const l=Math.max(0,Math.ceil((P.dl-Date.now())/1000)),D=+P.st.dur||30,tb=$('tb');
       if(el){el.textContent=l;el.classList.toggle('low',l<=10)}
       if(tb){tb.style.width=Math.max(0,Math.min(100,100*(P.dl-Date.now())/(D*1000)))+'%';tb.parentNode.classList.toggle('low',l<=10)}
+      const pk=P.st.g+P.st.qi;if(room&&P.lockd[pk]&&P.sent[pk]!=null&&!(P.st.done||[]).includes(P.tid)&&Date.now()-(P.lastSend||0)>2500){P.lastSend=Date.now();room.presence({ans:{g:P.st.g,q:P.st.qi,text:P.sent[pk],lock:true}}).catch(()=>{})}
       const vk=P.st.g+P.st.qi;if(l<=10&&l>0&&P.vib!==vk){P.vib=vk;try{navigator.vibrate&&navigator.vibrate(250)}catch(e){}}}
     else if(el&&P.st)el.textContent=Math.max(0,Math.ceil((P.dl-Date.now())/1000));return}
   if(S&&S.phase==='fin'&&!S.frev){if(el)el.textContent=left();return}
@@ -807,7 +814,7 @@ function hostRoom(){return new Promise(async res=>{
   });
   c.on('connect',()=>c.subscribe(topic(id,'p/+')));
   c.subscribe(topic(id,'p/+'));
-  res({emit(t,d){c.publish(topic(id,'s'),JSON.stringify(d),{retain:true});return Promise.resolve()},onPeers(f){pf=f},on(){},presence(){return Promise.resolve()}});
+  res({emit(t,d){c.publish(topic(id,'s'),JSON.stringify(d),{retain:true,qos:1});return Promise.resolve()},onPeers(f){pf=f},on(){},presence(){return Promise.resolve()}});
 })}
 function setNet(x){if(P.net!==x){P.net=x;if(player)renderPlayer()}}
 function playerRoom(hostId,bi){
@@ -823,7 +830,7 @@ function playerRoom(hostId,bi){
   return {on(t,f){hs.push(f)},presence(p){
     if(p.role===null){c.publish(mine(),'',{retain:true});my={};return Promise.resolve()}
     if(my.tid&&p.tid&&p.tid!==my.tid){c.publish(mine(),'',{retain:true});my={}}
-    my={...my,...p};c.publish(topic(hostId,'p/'+(my.tid||P.tid)),JSON.stringify(my),{retain:true});return Promise.resolve()},onPeers(){},emit(){return Promise.resolve()}};
+    my={...my,...p};c.publish(topic(hostId,'p/'+(my.tid||P.tid)),JSON.stringify(my),{retain:true,qos:1});return Promise.resolve()},onPeers(){},emit(){return Promise.resolve()}};
 }
 (async()=>{
   if(typeof mqtt==='undefined'){roomTried=true;return render()}
