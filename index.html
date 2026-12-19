@@ -307,9 +307,9 @@ const isHard=k=>hardAt(k,S.order.length)&&!(Q[S.order[k]]&&Q[S.order[k]][5]);
 const isFinal=k=>finOn(S.order.length)&&k===S.order.length-1;
 const durFor=k=>isHard(k)||isFinal(k)?75:baseDur(Q[S.order[k]]);
 const estMin=()=>{const p=pool(),n=Math.min(S.n,p.length),avg=p.reduce((a,i)=>a+baseDur(Q[i])+15,0)/Math.max(1,p.length);return Math.max(1,Math.round(n*avg/60))};
-function pickTime(){const p=pool(),T=600,ov=15,cpx=p.filter(i=>Q[i][5]&&/order|multi|year/.test(Q[i][5].t)),hard=shuffle(p.filter(hq)),sh=p.filter(i=>!hq(i)&&!cpx.includes(i));
-  const C=mix(cpx,cpx.length),seen=new Set(),Cf=[],Cr=[];C.forEach(i=>{const k=Q[i][5].t;if(seen.has(k))Cr.push(i);else{seen.add(k);Cf.push(i)}});
-  const CC=Cf.concat(Cr),Sh=mix(sh,sh.length),out=[];let t=0;
+function pickTime(){const p=pool(),T=600,ov=15,cpx=p.filter(i=>Q[i][5]&&/order|multi|year/.test(Q[i][5].t)),hard=ff(shuffle(p.filter(hq))),sh=p.filter(i=>!hq(i)&&!cpx.includes(i));
+  const C=ff(mix(cpx,cpx.length)),seen=new Set(),Cf=[],Cr=[];C.forEach(i=>{const k=Q[i][5].t;if(seen.has(k))Cr.push(i);else{seen.add(k);Cf.push(i)}});
+  const CC=Cf.concat(Cr),Sh=ff(mix(sh,sh.length)),out=[];let t=0;
   for(let k=0;k<40;k++){let src;if((k+1)%5===0&&hard.length)src=hard;else if(k%2===1&&CC.length)src=CC;else src=Sh.length?Sh:CC.length?CC:hard;
     if(!src.length)break;const i=src[0],d=(src===hard?75:baseDur(Q[i]))+ov;if(t+d>T+30&&out.length>=3)break;src.shift();out.push(i);t+=d}
   if(S.fin!==false&&out.length>=3&&hard.length&&!hq(out[out.length-1]))out[out.length-1]=hard.shift();
@@ -319,9 +319,16 @@ const itemsHtml=q=>q&&q[5]?`<ol class="items">${q[5].items.map((t,i)=>`<li><b>${
 const subFor=q=>(q[5]&&({order:'Sæt dem i rækkefølge – svar med bogstaverne, fx BDAC.',pick:'Hvilken påstand er løgn? Svar med bogstavet.',mc:'Vælg det rigtige svar.',multi:'Sandt eller falsk? Tag stilling til hver påstand.',year:'Skete det i 2026 – eller et andet år? Gæt årstallet for ekstra point.'})[q[5].t])||({'Julepop':'Hvilket dansk julehit tænker vi på?','Året 2026':'Hvad husker I fra året, der gik?','Rækkefølge':'Sæt dem i rækkefølge – svar med bogstaverne, fx BDAC.','Find løgnen':'Hvilken påstand er løgn? Svar med bogstavet.'})[q[0]]||'Hvilket ord betyder både det her – og noget helt andet?';
 const nextLbl=()=>S.qi+1<S.order.length?(isFinal(S.qi+1)?'Til finalen →':'Næste spørgsmål →'):'Se vinderen →';
 const HCHIP='<span class="chip" style="background:var(--gold);color:#1d1a16">★ Ekstra svært · 60 sek · dobbelt point</span>';
+// husk brugte spørgsmål, så nye spil tager de ubrugte først
+const qk=i=>Q[i][1]+'|'+Q[i][2];
+let SEEN=new Set();try{SEEN=new Set(JSON.parse(store.get('ordnodder-seen')||'[]'))}catch(e){}
+const seenCount=()=>Q.filter((_,i)=>SEEN.has(qk(i))).length;
+const ff=a=>a.filter(i=>!SEEN.has(qk(i))).concat(a.filter(i=>SEEN.has(qk(i))));
+const lastFirst=a=>a.filter(i=>SEEN.has(qk(i))).concat(a.filter(i=>!SEEN.has(qk(i))));
+function markSeen(order){order.forEach(i=>SEEN.add(qk(i)));if(seenCount()>=Q.length*0.85)SEEN=new Set(order.map(qk));store.set('ordnodder-seen',JSON.stringify([...SEEN]))}
 function mix(p,n){const g={};p.forEach(i=>(g[Q[i][0]]=g[Q[i][0]]||[]).push(i));
-  const ls=Object.values(g).map(shuffle),out=[];while(out.length<n){for(const l of ls){if(l.length&&out.length<n)out.push(l.pop())}}return shuffle(out)}
-function pick(){if(S.n<0)return pickTime();const p=pool(),n=Math.min(S.n,p.length),sl=k=>hardAt(k,n)||(finOn(n)&&k===n-1);let hs=0;for(let k=0;k<n;k++)if(sl(k))hs++;const hard=shuffle(p.filter(hq)),hp=hard.slice(0,hs),
+  const ls=Object.values(g).map(x=>lastFirst(shuffle(x))),out=[];while(out.length<n){for(const l of ls){if(l.length&&out.length<n)out.push(l.pop())}}return shuffle(out)}
+function pick(){if(S.n<0)return pickTime();const p=pool(),n=Math.min(S.n,p.length),sl=k=>hardAt(k,n)||(finOn(n)&&k===n-1);let hs=0;for(let k=0;k<n;k++)if(sl(k))hs++;const hard=ff(shuffle(p.filter(hq))),hp=hard.slice(0,hs),
   soft=p.filter(i=>!hq(i)),rest=soft.length>=n-hp.length?mix(soft,n-hp.length):mix(soft.concat(hard.slice(hs)),n-hp.length),out=[];let h=0,r=0;
   for(let k=0;k<n;k++)out.push(sl(k)&&h<hp.length?hp[h++]:r<rest.length?rest[r++]:hp[h++]);return out}
 const ROS=['Det er genialt, det der!','Hold da op – I er jo genier!','Nobelprisen er på vej med posten!','Julemanden har lige skrevet jer øverst på den artige liste!','Så skarpt, at nissen tabte risengrøden!','Einstein ringede – han vil gerne have sin hjerne tilbage!','Ren og skær julemagi!','Det svar burde sendes direkte i TV!','Rensdyrene klapper med hovene!','Selv Kongen nikker anerkendende!','Det svar fortjener sin egen julekalender!','I er klogere end en hel dåse pebernødder!','Så hurtigt – var det trylleri?','Mesterligt! Rent mesterligt!','Hjernerne kører på fuld juledrift!','Lige i julestjernen!','Juletræet lyser op af bar beundring!','Det her bliver fortalt ved julebordet i generationer!','Wikipedia ringer og vil have jer som kilde!','Nissehuen af for jer!'];
@@ -398,6 +405,7 @@ function setup(){
   <div class="field"><label>Holdnavne</label><div class="names">${Array.from({length:S.nt},(_,i)=>S.names[i]||DEF[i]).map((n,i)=>`<div><span class="dot" style="background:${COL[i]}"></span><input type="text" id="tn${i}" maxlength="24" value="${esc(n)}" aria-label="Navn på hold ${i+1}"></div>`).join('')}</div><div class="row" style="margin-top:8px"><button class="b2" id="rn">Nulstil holdnavne</button></div></div>`}
   <div class="field"><label>Kategorier</label><div class="seg" role="group">${CATS.map(c=>`<button data-cat="${esc(c)}" aria-pressed="${S.cats.includes(c)}">${esc(c)} (${Q.filter(q=>q[0]===c).length})</button>`).join('')}</div><p class="note">Tryk for at slå en kategori til eller fra. Spørgsmålene fordeles jævnt mellem de valgte.</p></div>
   <div class="field"><label>Finale med satsning</label><div class="seg" role="group"><button data-fin="1" aria-pressed="${S.fin!==false}">Til</button><button data-fin="0" aria-pressed="${S.fin===false}">Fra</button></div></div>
+  <div class="field"><label>Blanding</label><p class="note">${seenCount()?`${seenCount()} af ${Q.length} spørgsmål er brugt i tidligere spil – nye spil tager de ubrugte først.`:'Alle spørgsmål er ubrugte.'}</p>${seenCount()?'<div class="row"><button class="b2" id="seenclr">Glem brugte spørgsmål</button></div>':''}</div>
   <div class="field"><label>Antal spørgsmål</label><div class="seg" role="group">${nb.map(n=>`<button data-n="${n}" aria-pressed="${n<0?S.n<0:n===P0?S.n>=P0:S.n===n}">${n<0?'Ca. 10 min':n===P0?'Alle '+n:n}</button>`).join('')}</div><p class="note">${S.n<0?'Quizzen vælger en blanding af korte spørgsmål og spørgsmål, holdet skal diskutere – cirka 10 minutter i alt.':'Anslået tid: cirka '+estMin()+' minutter.'}</p></div>
   <div class="row" style="margin-top:22px"><button class="b1 big" id="start" ${ph&&!room?'disabled':''}>${ph?'Åbn for holdene':'Start quizzen'}</button></div>
   </section>`;
@@ -405,6 +413,7 @@ function setup(){
   main.querySelectorAll('[data-ntd]').forEach(b=>b.onclick=()=>{keepNames();S.nt=Math.max(2,Math.min(MAXT,S.nt+ +b.dataset.ntd));render()});
   {const rn=$('rn');if(rn)rn.onclick=()=>{S.names=DEF.slice();render()}}
   main.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{keepNames();S.n=+b.dataset.n===P0?999:+b.dataset.n;render()});
+  {const sc=$('seenclr');if(sc)sc.onclick=()=>{keepNames();SEEN=new Set();store.set('ordnodder-seen','[]');render()}}
   main.querySelectorAll('[data-fin]').forEach(b=>b.onclick=()=>{keepNames();S.fin=b.dataset.fin==='1';render()});
   main.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{keepNames();const c=b.dataset.cat,on=S.cats.includes(c);if(on&&S.cats.length===1)return;S.cats=on?S.cats.filter(x=>x!==c):S.cats.concat(c);render()});
   $('start').onclick=()=>{keepNames();if(ph){S.phase='lobby';S.gid='';tone(523,.2);render()}else start()};
@@ -414,7 +423,7 @@ function keepNames(){for(let i=0;i<S.nt;i++){const el=$('tn'+i);if(el)S.names[i]
 // ----- én skærm
 function start(){
   S.teams=Array.from({length:S.nt},(_,i)=>({name:S.names[i]||DEF[i],score:0}));
-  S.order=pick();
+  S.order=pick();markSeen(S.order);
   Object.assign(S,{phase:'play',qi:0,hints:0,buzz:null,locked:[],rev:false,won:null,qStart:Date.now(),dur:durFor(0)});hist=[];
   tone(523,.2);render();
 }
@@ -522,7 +531,7 @@ function totals(){const t={};for(const id in S.pteams)t[id]=0;for(const k in S.r
 const pList=()=>{const t=totals();return Object.entries(S.pteams).map(([id,v])=>({id,name:v.name,score:Math.max(0,t[id]||0)}))};
 const answered=()=>new Set((S.res[S.qi]||[]).filter(r=>r.lock).map(r=>r.tid));
 function clearTeams(r=true){S.lid=rid();S.pteams={};S.res={};S.kick=[];online=new Set();if(r)render()}
-function pBegin(){S.order=pick();S.pbets={};S.gid=rid();S.res={};S.qi=0;pAsk()}
+function pBegin(){S.order=pick();markSeen(S.order);S.pbets={};S.gid=rid();S.res={};S.qi=0;pAsk()}
 function pAsk(){Object.assign(S,{phase:'pq',qStart:Date.now(),dur:durFor(S.qi),hintShown:false});S.res[S.qi]=[];tone(523,.2);render()}
 function pReveal(){if(S.phase!=='pq')return;S.phase='prev';(S.res[S.qi].some(r=>r.ok)?sRight:sWrong)();render()}
 function pNext(){S.qi++;if(S.qi>=S.order.length){S.phase='end';sEnd();render()}else if(isFinal(S.qi)){S.phase='pbet';S.pbets={};tone(392,.3,0,'sine');tone(523,.4,.2,'sine');render()}else pAsk()}
