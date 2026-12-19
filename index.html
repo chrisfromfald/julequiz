@@ -273,7 +273,7 @@ const Q=[
 ["I år eller ej?","Skete det i 2026 – eller et andet år?","x|x","Danmark vandt EM i fodbold i 1992, Emmelie de Forest vandt Eurovision i 2013, jernmarker blev årets ord i 2025, og Firkløverregeringen kom i 2026.",null,{t:'year',items:[['Danmark vinder EM i fodbold',1992],['Mette Frederiksen danner Firkløverregeringen',2026],['Emmelie de Forest vinder Eurovision for Danmark',2013],['«Jernmarker» bliver kåret som årets ord',2025]]}],
 ["I år eller ej?","Skete det i 2026 – eller et andet år?","x|x","Den skattefri check og vinter-OL i Italien var i 2026. Det første EM-guld i herrehåndbold kom i 2008, og samfundssind blev årets ord i 2020.",null,{t:'year',items:[['Folkepensionister med lille formue får en skattefri check på 2.500 kr.',2026],['Danmark vinder EM i herrehåndbold for første gang',2008],['«Samfundssind» bliver kåret som årets ord',2020],['Vinter-OL holdes i Milano og Cortina',2026]]}]
 ];
-let HOST_ID='',HOST_B=0;
+let HOST_ID='',HOST_B=0;const NET={ms:0};
 const playUrl=()=>location.origin+location.pathname+'?spil='+encodeURIComponent(HOST_ID)+'&b='+HOST_B;
 const JOIN=new URLSearchParams(location.search).get('spil');
 const COL=['#ff5a5f','#f2b632','#5cc6ec','#6fdc6f','#b98cff','#ff9440','#ff7ac6','#2ed3b7','#eef2f0','#c6e84a','#6b9bff','#d9a066'],DEF=['Nisserne','Rensdyrene','Englene','Snemændene','Brunkagerne','Pebernødderne','Julestjernerne','Risalamanderne','Gløggholdet','Klejnerne','Juletræerne','Kravlenisserne'],KEYS='1234567890QW'.split(''),MAXT=12,SPEED=[5,3,2],DUR=30;
@@ -548,7 +548,7 @@ function lobby(){
       <p class="link">${esc(playUrl())}</p><div class="row" style="margin-top:8px"><button class="b2" id="copy">Kopiér link</button></div></div>
     <div><span class="chip">Scan og vær med</span>
       <h2 class="clue s">Ét hold = én telefon</h2>
-      <p class="sub">Scan koden, skriv jeres holdnavn og vent. Der kræves intet login, og det virker på både wifi og mobilnet. Hold denne side åben under spillet.</p>
+      <p class="sub">Scan koden, skriv jeres holdnavn og vent. Der kræves intet login, og det virker på både wifi og mobilnet. Hold denne side åben under spillet.</p>${HOST_ID?`<p class="note">Server: ${esc(BROKERS[HOST_B].split('/')[2].split(':')[0])} · forbandt på ${(NET.ms/1000).toFixed(1).replace('.',',')} s</p>`:''}
       <p class="big-msg">${ids.length?ids.length+(ids.length===1?' hold er klar':' hold er klar'):'Venter på det første hold…'}</p>
       <div class="plist">${ids.map(id=>`<span class="pt ${online.has(id)?'':'off'}">${esc(S.pteams[id].name)}<button class="x" data-kick="${esc(id)}" aria-label="Fjern ${esc(S.pteams[id].name)}">×</button></span>`).join('')}</div>
       <div class="row" style="margin-top:22px"><button class="b1 big" id="go" ${ids.length?'':'disabled'}>Start quizzen</button><button class="b2" id="back">Tilbage</button>${ids.length?'<button class="b2" id="clr">Fjern alle hold</button>':''}</div>
@@ -616,7 +616,14 @@ function pub(){
     if(S.phase==='prev'){const m=scored(S.res[S.qi]);if(q[5])o.mk=q[5].items.map(x=>Array.isArray(x)?x[1]:null);Object.assign(o,{ans:shown(q),exp:q[3],res:S.res[S.qi].map(r=>({t:r.tid,ok:r.ok,p:m.get(r.tid)||0}))})}}
   return o;
 }
-function bc(){if(room&&!player&&S.mode==='phone'&&['lobby','pq','prev','end','pbet'].includes(S.phase))room.emit('state',pub()).catch(()=>{})}
+let bcKey='',bcAt=0,bcT=null;
+function bc(){
+  if(!(room&&!player&&S.mode==='phone'&&['lobby','pq','prev','end','pbet'].includes(S.phase)))return;
+  const {left:_l,...rest}=pub(),k=JSON.stringify(rest),now=Date.now();
+  if(k===bcKey&&now-bcAt<3000)return;
+  const go=()=>{bcT=null;const o=pub(),{left:_x,...r2}=o;bcKey=JSON.stringify(r2);bcAt=Date.now();room.emit('state',o).catch(()=>{})};
+  if(now-bcAt<200){if(!bcT)bcT=setTimeout(go,200-(now-bcAt))}else go();
+}
 
 function onPeersHost(ch){
   if(player)return;let changed=false;online=new Set();
@@ -678,7 +685,7 @@ function renderPlayer(){
     const LB=x=>`<span class="lb">${x}</span>`,l=Math.max(0,Math.ceil((P.dl-Date.now())/1000)),D=+d.dur||30;
     const sumTxt=cur===null?'':kd==='multi'?its.map((_,i)=>(i+1)+' '+((d.opts||[])[cur[i]]||'–')).join(' · '):kd==='year'?String(cur).split(',').map((v,i)=>(i+1)+': '+(v||'–')).join(' · '):cur;
     let body='';
-    if(lk)body=`<div class="sent ${ack?'ok':''}"><p class="big-msg">${ack?'✓ Modtaget af quizmasteren':'Sender svaret …'}</p>${sumTxt?`<p class="sub">Jeres svar: <b>${esc(sumTxt)}</b></p>`:''}<p class="sub">${ack?'I kan stadig rette svaret, indtil tiden er gået.':'Vent et øjeblik – telefonen prøver igen af sig selv.'}</p><div class="row"><button class="b2" id="preopen">Ret svar</button></div></div>`;
+    if(lk)body=`<div class="sent ${ack?'ok':''}"><p class="big-msg">${ack?'✓ Modtaget af quizmasteren':'Sender svaret …'}${ack&&P.sentAt&&P.sentAt[key]?`<span class="sub" style="display:block;font-size:15px">efter ${(((P.ackMs=P.ackMs||{})[key]??=(Date.now()-P.sentAt[key]))/1000).toFixed(1).replace('.',',')} s</span>`:''}</p>${sumTxt?`<p class="sub">Jeres svar: <b>${esc(sumTxt)}</b></p>`:''}<p class="sub">${ack?'I kan stadig rette svaret, indtil tiden er gået.':'Vent et øjeblik – telefonen prøver igen af sig selv.'}</p><div class="row"><button class="b2" id="preopen">Ret svar</button></div></div>`;
     else if(kd==='pick'||kd==='mc')body=`<p class="sub" style="margin-top:12px">${kd==='pick'?'Vælg den påstand, I tror er løgn:':'Vælg det rigtige svar:'}</p>${its.map((t,i)=>`<button class="b2 opt ${P.pk===L[i]?'sel':''}" data-pick="${L[i]}">${LB(L[i])}<span>${esc(t)}</span></button>`).join('')}`;
     else if(kd==='order')body=`<p class="seq">${P.seq.join(' ')||'&nbsp;'}</p><p class="sub">Tryk på dem i rigtig rækkefølge – den første først:</p>${its.map((t,i)=>P.seq.includes(L[i])?'':`<button class="b2 opt" data-ord="${L[i]}">${LB(L[i])}<span>${esc(t)}</span></button>`).join('')}${P.seq.length?'<div class="row" style="margin-top:10px"><button class="b2" id="oclr">Start forfra</button></div>':''}`;
     else if(kd==='multi')body=its.map((t,i)=>`<div class="mrow"><p>${i+1}. ${esc(t)}</p><div class="mbtn">${(d.opts||[]).map((o,j)=>`<button class="${P.ms[i]===j?'b1':'b2'}" data-mi="${i}" data-mj="${j}">${P.ms[i]===j?'✓ ':''}${esc(o)}</button>`).join('')}</div></div>`).join('');
@@ -717,7 +724,7 @@ function renderPlayer(){
   }else h=`<section class="tag"><h2 class="clue s">Venter på quizmasteren…</h2></section>${tools}`;
   if(P.name&&room&&P.net&&P.net!=='ok')h=`<p class="mute" style="color:var(--gold);font-weight:800">${P.net==='nohost'?'Kan ikke finde quizmasterens skærm – er siden åben?':P.net==='noserver'?'Ingen forbindelse til spil-serveren – tjek nettet.':'Forbinder til spillet…'}</p>`+h;
   main.innerHTML=h;
-  function sendAns(v){const k=d.g+d.qi;if(v==null||v==='')return;P.sent[k]=v;P.lockd[k]=true;P.lastSend=Date.now();room.presence({ans:{g:d.g,q:d.qi,text:v,lock:true}}).catch(()=>{});tone(990,.1,0,'sine');renderPlayer()}
+  function sendAns(v){const k=d.g+d.qi;if(v==null||v==='')return;P.sent[k]=v;P.lockd[k]=true;P.lastSend=Date.now();P.sentAt=P.sentAt||{};P.sentAt[k]=Date.now();P.ackMs&&delete P.ackMs[k];room.presence({ans:{g:d.g,q:d.qi,text:v,lock:true}}).catch(()=>{});tone(990,.1,0,'sine');renderPlayer()}
   const af=$('af');
   if(af){const i=$('pans');i.value=keep||(d&&P.sent[d.g+d.qi])||'';if(focus)i.focus();
     af.onsubmit=e=>{e.preventDefault();const v=i.value.trim().slice(0,40);if(!v)return;sendAns(v)}}
@@ -767,7 +774,7 @@ setInterval(()=>{
   if(l<=0)return pReveal();
   if(!S.hintShown&&l<=S.dur/2&&!Q[S.order[S.qi]][5]){S.hintShown=true;tone(440,.15,0,'sine');render()}
 },250);
-setInterval(bc,2000);
+setInterval(bc,1000);
 // hold skærmen vågen under spillet
 let wl=null;const awake=()=>{try{if(navigator.wakeLock&&!wl&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(x=>{wl=x;x.addEventListener('release',()=>{wl=null})}).catch(()=>{})}catch(e){}};
 document.addEventListener('click',awake);document.addEventListener('visibilitychange',awake);
@@ -801,8 +808,12 @@ function openBroker(i,opts){return new Promise(res=>{
 })}
 function hostRoom(){return new Promise(async res=>{
   let id=store.get('ordnodder-host')||'jq'+rid();if(!/^jq/.test(id))id='jq'+rid();
-  const pref=+(store.get('ordnodder-broker')||0)||0,order=[pref,...BROKERS.keys()].filter((v,i,a)=>a.indexOf(v)===i&&v<BROKERS.length);
-  let c=null,bi=0;for(const i of order){c=await openBroker(i);if(c){bi=i;break}}
+  const prefAt=+(store.get('ordnodder-broker-at')||0),fresh6=Date.now()-prefAt<6*3600e3,pref=+(store.get('ordnodder-broker')||0)||0;
+  let c=null,bi=0;const t0=Date.now();
+  if(fresh6&&pref<BROKERS.length){c=await openBroker(pref);if(c)bi=pref}
+  if(!c){c=await new Promise(done=>{let n=0,won=null;BROKERS.forEach((_,i)=>openBroker(i).then(x=>{n++;if(x&&!won){won=x;bi=i;done(x)}else if(x){try{x.end(true)}catch(e){}}if(n===BROKERS.length&&!won)done(null)}))});
+    if(c)store.set('ordnodder-broker-at',String(Date.now()))}
+  NET.ms=Date.now()-t0;
   if(!c)return res(null);
   HOST_ID=id;HOST_B=bi;store.set('ordnodder-host',id);store.set('ordnodder-broker',String(bi));
   const teams=new Map();let pf=null;
