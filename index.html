@@ -73,7 +73,7 @@ label{font-weight:800}
 .names{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
 .names div{display:flex;align-items:center;gap:8px}
 .dot{flex:none;width:18px;height:18px;border-radius:50%}
-input[type=text]{font:700 18px Nunito,sans-serif;width:100%;padding:12px 14px;border-radius:12px;border:2px solid #1d1a1640;background:#fff;color:var(--pink)}
+input[type=text],input[type=number]{font:700 18px Nunito,sans-serif;width:100%;padding:12px 14px;border-radius:12px;border:2px solid #1d1a1640;background:#fff;color:var(--pink)}
 .ex{background:#f1e8d6;border-radius:14px;padding:12px 16px;margin:14px 0 0}
 .ex b{color:var(--red)}
 .rules{margin:14px 0 0;padding-left:20px}
@@ -86,6 +86,39 @@ input[type=text]{font:700 18px Nunito,sans-serif;width:100%;padding:12px 14px;bo
 .pt{background:#f1e8d6;border-radius:999px;padding:6px 14px;font-weight:800;overflow-wrap:anywhere}
 .pt.done{background:#1e9e5a;color:#fff}
 .pt.off{opacity:.5}
+.pt.draft{background:#f6dfa0}
+.tbar{height:12px;border-radius:6px;background:#1d1a1620;overflow:hidden;margin:12px 0 0}
+.tbar i{display:block;height:100%;width:100%;background:var(--green);transition:width .25s linear}
+.tbar.low i{background:var(--red)}
+.cd.low{animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.lb{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border-radius:10px;background:var(--red);color:#fff;font:800 26px/1 "Baloo 2",sans-serif;margin-right:12px}
+.tag .opt{display:flex;align-items:center;min-height:64px}
+.tag .opt.sel{background:var(--pink);color:var(--paper)}
+.mrow{background:#f1e8d6;border-radius:14px;padding:12px;margin-top:10px}
+.mrow p{margin:0 0 10px;font-weight:800;font-size:clamp(18px,2.4vw,22px);line-height:1.3}
+.mbtn{display:flex;gap:8px}
+.mbtn button{flex:1;min-height:56px;font-size:19px}
+.yr{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:10px}
+.yr button{min-height:48px;padding:4px 12px}
+.yr b{font:800 32px "Baloo 2",sans-serif;min-width:3.2em;text-align:center}
+.lockrow{margin-top:16px;display:grid;gap:8px}
+.pp{white-space:nowrap;color:#5b544a;font-weight:800}
+.pl .clue{font-size:clamp(30px,8vw,46px)}
+.pl .items li{font-size:clamp(20px,5.4vw,26px)}
+.pl .tag .opt{font-size:clamp(20px,5.4vw,24px)}
+.pl .sub{font-size:18px}
+.items{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.items li{background:#f1e8d6;border-radius:12px;padding:10px 14px;font-weight:800;font-size:clamp(18px,2.6vw,24px);overflow-wrap:anywhere}
+.items b{color:var(--red);margin-right:10px}
+.tag .opt{display:block;width:100%;text-align:left;margin-top:8px;font-size:18px}
+.seq{font:800 clamp(26px,5vw,40px) "Baloo 2",sans-serif;letter-spacing:.2em;color:var(--green);margin:12px 0 0;min-height:1.2em}
+.bet{font:800 clamp(30px,4vw,44px)/1 "Baloo 2",sans-serif;color:var(--c);font-variant-numeric:tabular-nums}
+.badj{display:flex;flex-wrap:wrap;gap:6px}
+.badj button{min-height:36px;padding:4px 10px;font-size:15px;background:#ffffff14;color:var(--ink);border:1px solid #ffffff30}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:#f1e8d6;border-radius:12px;padding:8px 8px 8px 14px;margin-top:8px}
+.frow b{font:800 20px "Baloo 2",sans-serif;overflow-wrap:anywhere}
+.pt .x{min-height:0;width:26px;height:26px;padding:0;margin-left:6px;border-radius:50%;background:#1d1a1620;color:inherit;font-size:16px;line-height:1;border:0}
 .pod{display:grid;gap:8px;margin-top:16px}
 .pod div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 16px;border-radius:12px;background:#f1e8d6;font:800 22px "Baloo 2",sans-serif}
 .pod div:first-child{background:var(--gold);font-size:28px}
@@ -99,18 +132,6 @@ input[type=text]{font:700 18px Nunito,sans-serif;width:100%;padding:12px 14px;bo
 .res .tm{white-space:nowrap;color:#5b544a;font-variant-numeric:tabular-nums}
 .res .p{font:800 20px "Baloo 2",sans-serif;white-space:nowrap;min-width:3.2em;text-align:right}
 .res button{min-height:40px;padding:4px 12px;font-size:15px}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
-.opt{display:flex;align-items:center;gap:12px;background:#f1e8d6;color:var(--pink);border-radius:14px;padding:12px 14px;font:800 clamp(18px,2.4vw,24px)/1.2 "Baloo 2",sans-serif;text-align:left;border:2px solid transparent;min-height:56px}
-.opt span{flex:none;width:34px;height:34px;border-radius:50%;background:var(--pink);color:var(--paper);display:grid;place-items:center;font-size:18px}
-.opt.right{background:#1e9e5a;color:#fff}
-.opt.gone{opacity:.25;text-decoration:line-through}
-.pick .opt{cursor:pointer;width:100%}
-.pick .opt:active{border-color:var(--pink)}
-@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}}
-.x{min-height:32px;min-width:32px;padding:2px 8px;margin-left:8px;border-radius:999px;border:1px solid #1d1a1640;background:#fff8;color:var(--pink);font-size:14px;line-height:1;vertical-align:middle}
-.x.sure{background:var(--red);color:#fff;border-color:var(--red)}
-.hl{color:var(--gold);font-weight:800}
-.chip.ex{background:var(--gold);color:#1d1a16}
 .big-msg{font:800 clamp(24px,4vw,34px)/1.15 "Baloo 2",sans-serif;margin:16px 0 0}
 details{margin-top:16px}
 summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
@@ -118,6 +139,12 @@ summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:
 .recap p{margin:0}
 .recap b{color:var(--red)}
 .mute{color:var(--mute);font-size:14px;text-align:center;margin:0}
+.teams.many .score{font-size:clamp(30px,4vw,42px)}
+.teams.many .tname{font-size:17px}
+.teams.many .buzz{min-height:52px;font-size:19px}
+.teams.many .team{padding:10px;gap:8px}
+.ntv{font:800 24px "Baloo 2",sans-serif;min-width:4.5em;text-align:center}
+.stp{width:48px;padding:0;font-size:24px}
 @media(max-width:700px){.lobby{grid-template-columns:minmax(0,1fr)}.qr{max-width:280px;margin:0 auto}.res div{grid-template-columns:2em minmax(0,1fr) auto;padding:8px 10px}.res em{grid-column:2/4}.res .tm{grid-column:2}}
 @media(max-width:600px){.tag{padding:40px 18px 26px}.team{padding:10px}.tname{font-size:17px}.buzz{font-size:18px;min-height:56px}.adj button{width:32px;height:32px}}
 @media(prefers-reduced-motion:reduce){.team{transition:none}}
@@ -126,207 +153,181 @@ summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div id="app">
-<header><h1>Coronacellens <span>Julequiz</span></h1><div class="meta" id="meta">Glædelig jul</div></header>
+<header><h1>Coronacellens <span>Julequiz</span></h1><div class="meta" id="meta">Find ordet med dobbelt betydning</div></header>
 <main id="main" aria-live="polite"></main>
 </div>
-<script src="qrcode.js"></script>
 <script src="mqtt.min.js"></script>
+<script src="qrcode.js"></script>
 <script>
 {
 // [kategori, ledetråd, svar med | ved sammensætningen, forklaring]
-const WQ=[
-["Dyr","En gris på en pind","Pind|svin","Pind + svin – men det er et pigget dyr, ikke grillmad."],
-["Dyr","En rose til en hval","Hval|ros","Hval + ros – et stort havdyr med lange stødtænder."],
-["Dyr","En mand lavet af vand","Vand|mand","Vand + mand – den gennemsigtige, der brænder om sommeren."],
-["Dyr","En orm der er god til matematik","Regn|orm","Regne + orm – den kryber frem, når det regner."],
-["Dyr","En høne der hedder Marie","Marie|høne","Marie + høne – den lille røde bille med prikker."],
-["Dyr","Når to ører skændes","Øren|tvist","Øren + tvist (strid) – et lille insekt med tang bagpå."],
-["Dyr","En gris fra den røde planet","Mar|svin","Mars + svin – både et kæledyr og en lille hval."],
-["Dyr","Et horn man spiller på med næsen","Næse|horn","Næse + horn – det store grå dyr på savannen."],
-["Dyr","En fugl der kun kommer om sommeren","Sommer|fugl","Sommer + fugl – men den er et insekt."],
-["Dyr","En smed der laver guldsmykker – og kan flyve","Guld|smed","Guld + smed – et insekt med glasvinger."],
-["Dyr","En kendis der bor i havet","Sø|stjerne","Sø + stjerne – med fem arme på havbunden."],
-["Dyr","Et dyr der går meget op i hygiejne","Rens|dyr","Rens + dyr – julemandens trækdyr."],
-["Dyr","En hest der bor i floden","Flod|hest","Flod + hest – Afrikas tunge vandelsker."],
-["Dyr","En kats arm eller ben","Katte|lem","Katte + lem – den lille dør, katten går igennem."],
-["Dyr","Et dyr der skal bruge rigtig mange julesokker","Tusind|ben","Tusind + ben – selvom de sjældent har så mange."],
-["Dyr","En orm der elsker at læse","Bog|orm","Bog + orm – en person, der altid har næsen i en bog."],
-["Dyr","Styrken i en stald fuld af heste","Heste|kræfter","Heste + kræfter – motorens styrke måles i dem."],
-["Jul","Skiver skåret af et æble","Æble|skiver","Æble + skiver – runde kugler, der sjældent har æble i."],
-["Jul","Nødder krydret med peber","Peber|nødder","Peber + nødder – småkager uden nødder."],
-["Jul","Kål der har været på solferie","Brun|kål","Brun + kål – sødlig, karamelliseret kål til julebordet."],
-["Jul","Kål der skammer sig","Rød|kål","Rød + kål – den der rødmer ved siden af flæskestegen."],
-["Jul","Kål der er misundelig","Grøn|kål","Grøn (af misundelse) + kål – stuvet til hamburgerryggen."],
-["Jul","En nisse der endnu ikke har lært at gå","Kravle|nisse","Kravle + nisse – den der klatrer på lampen og reolen."],
-["Jul","Hår fra en engel","Engle|hår","Engle + hår – det glimtende pynt på juletræet."],
-["Jul","Et skud affyret af en stjerne","Stjerne|skud","Stjerne + skud – både et lysglimt på himlen og smørrebrød med fiskefilet."],
+const Q=[
+["Dyr","En so på en kvist","Pind|svin","Pind + svin – men det er et pigget dyr, ikke grillmad."],
+["Dyr","Et kompliment til en kaskelot","Hval|ros","Hval + ros – et stort havdyr med lange stødtænder."],
+["Dyr","En herre af ren H₂O","Vand|mand","Vand + mand – den gennemsigtige, der brænder om sommeren."],
+["Dyr","Et kryb, der er skrap til tal","Regn|orm","Regne + orm – den kryber frem, når det regner."],
+["Dyr","En fjerkræ-dame med samme fornavn som Antoinette","Marie|høne","Marie + høne – den lille røde bille med prikker."],
+["Dyr","Når to småmønter er uenige","Øren|tvist","Øren + tvist (strid) – et lille insekt med tang bagpå."],
+["Dyr","En so fra den røde planet","Mar|svin","Mars + svin – både et kæledyr og en lille hval."],
+["Dyr","Et blæseinstrument, man spiller på med snuden","Næse|horn","Næse + horn – det store grå dyr på savannen."],
+["Dyr","En spurv, der kun er her i juli","Sommer|fugl","Sommer + fugl – men den er et insekt."],
+["Dyr","En juveler med glasvinger","Guld|smed","Guld + smed – et insekt med glasvinger."],
+["Dyr","En berømthed fra bunden af Kattegat","Sø|stjerne","Sø + stjerne – med fem arme på havbunden."],
+["Dyr","Et pletfrit væsen, der trækker kane","Rens|dyr","Rens + dyr – julemandens trækdyr."],
+["Dyr","En hingst fra Nilen","Flod|hest","Flod + hest – Afrikas tunge vandelsker."],
+["Dyr","Missens arm eller ben","Katte|lem","Katte + lem – den lille dør, katten går igennem."],
+["Dyr","Et væsen, der skal bruge rigtig mange julesokker","Tusind|ben","Tusind + ben – selvom de sjældent har så mange."],
+["Dyr","Et kryb, der lever på biblioteket","Bog|orm","Bog + orm – en person, der altid har næsen i en bog."],
+["Dyr","Muskelkraften i en flok hingste – målt i motoren","Heste|kræfter","Heste + kræfter – motorens styrke måles i dem."],
+["Jul","Tynde snit af en Granny Smith","Æble|skiver","Æble + skiver – runde kugler, der sjældent har æble i."],
+["Jul","Mandler krydret med noget, der får dig til at nyse","Peber|nødder","Peber + nødder – småkager uden nødder."],
+["Jul","Et grøntsagshoved, der har været på solferie","Brun|kål","Brun + kål – sødlig, karamelliseret kål til julebordet."],
+["Jul","Et grøntsagshoved, der skammer sig","Rød|kål","Rød + kål – den der rødmer ved siden af flæskestegen."],
+["Jul","Et misundeligt hoved fra køkkenhaven","Grøn|kål","Grøn (af misundelse) + kål – stuvet til hamburgerryggen."],
+["Jul","En julemandshjælper, der endnu ikke har lært at gå","Kravle|nisse","Kravle + nisse – den der klatrer på lampen og reolen."],
+["Jul","Lokker fra en kerub","Engle|hår","Engle + hår – det glimtende pynt på juletræet."],
+["Jul","Et projektil affyret af en kendis","Stjerne|skud","Stjerne + skud – både et lysglimt på himlen og smørrebrød med fiskefilet."],
 ["Jul","En kendis der kun er berømt i december","Jule|stjerne","Jule + stjerne – den røde potteplante."],
-["Jul","Skindet på julegåsen","Gåse|hud","Gåse + hud – det man får, når man fryser eller bliver rørt."],
-["Jul","En gave der er alt for kort","Gave|kort","Gave + kort – den nemme gave i konvolut."],
+["Jul","Skindet på Nils Holgerssons rejsefælle","Gåse|hud","Gåse + hud – det man får, når man fryser eller bliver rørt."],
+["Jul","En presang, der ikke er særlig lang","Gave|kort","Gave + kort – den nemme gave i konvolut."],
 ["Jul","Når december går alt for hurtigt","Jule|kort","Jul + kort – det man sender til familien."],
-["Jul","Mænd der bygger med træ – og dukker op dagen efter julefrokosten","Tømmer|mænd","Tømmer + mænd – ondt i hovedet dagen derpå."],
-["Jul","En ugle fyldt med nytårskrudt","Krudt|ugle","Krudt + ugle – et barn med masser af energi."],
-["Jul","En terning man ikke kan spille med i varmen","Is|terning","Is + terning – den der klirrer i glasset."],
-["Hverdag","Regnvejr i lommen","Lomme|regner","Lomme + regn(er) – den lille maskine, der regner for dig."],
+["Jul","Bygningsarbejdere med hammer – der dukker op dagen efter julefrokosten","Tømmer|mænd","Tømmer + mænd – ondt i hovedet dagen derpå."],
+["Jul","En natfugl stopfuld af fyrværkeri","Krudt|ugle","Krudt + ugle – et barn med masser af energi."],
+["Jul","Den del af brætspillet, der smelter i varmen","Is|terning","Is + terning – den der klirrer i glasset."],
+["Hverdag","Når det øser ned inde i jakken","Lomme|regner","Lomme + regn(er) – den lille maskine, der regner for dig."],
 ["Hverdag","Når man kigger langt væk","Fjern|syn","Fjern + syn – kassen i stuen med julekalenderen."],
-["Hverdag","En der har ondt i hånden","Hånd|værker","Hånd + værk (smerte) – tømrer, murer eller elektriker."],
-["Hverdag","En musiknode man spiller med foden","Fod|note","Fod + note – den lille tekst nederst på siden."],
-["Hverdag","En spand til mælk – der vokser i græsplænen","Mælke|bøtte","Mælke + bøtte – den gule blomst, der bliver til en fnugkugle."],
-["Hverdag","Tandlægens værste patient på savannen","Løve|tand","Løve + tand – samme gule blomst som mælkebøtten."],
-["Hverdag","Et blik med øjet","Øje|blik","Øje + blik – et kort øjeblik."],
-["Hverdag","En dag kun for mænd","Man|dag","Mand + dag – ugens første dag."],
-["Hverdag","Et tårn til en fyr","Fyr|tårn","Fyr + tårn – lyset der viser skibene vej."],
-["Hverdag","Druer i blæsevejr","Vin|druer","Vind + druer – frugten man laver vin af."],
+["Hverdag","En, der har ondt i næven","Hånd|værker","Hånd + værk (smerte) – tømrer, murer eller elektriker."],
+["Hverdag","En tone, man spiller med tæerne","Fod|note","Fod + note – den lille tekst nederst på siden."],
+["Hverdag","Mejeriets spand – der vokser i græsplænen","Mælke|bøtte","Mælke + bøtte – den gule blomst, der bliver til en fnugkugle."],
+["Hverdag","Savannekongens bidedel – der gror i plænen","Løve|tand","Løve + tand – samme gule blomst som mælkebøtten."],
+["Hverdag","Et kig med synsorganet","Øje|blik","Øje + blik – et kort øjeblik."],
+["Hverdag","Et døgn kun for herrer","Man|dag","Mand + dag – ugens første dag."],
+["Hverdag","Et spir til en gut","Fyr|tårn","Fyr + tårn – lyset der viser skibene vej."],
+["Hverdag","Frugtklaser i blæsevejr","Vin|druer","Vind + druer – frugten man laver vin af."],
 ["Hverdag","Et våben der kun virker i dårligt vejr","Regn|bue","Regn + bue – farverne på himlen efter en byge."],
-["Hverdag","Et blad der kun holder en uge","Uge|blad","Uge + blad – bladet med kryds og tværs."],
-["Hverdag","Penge der kun holder én dag","Dag|penge","Dag + penge – støtte, når man er ledig."],
-["Hverdag","Et smykke der dingler fra øret","Øre|hænger","Øre + hænger – en sang, der ikke vil ud af hovedet."],
-["Hverdag","En sjæl der står i flammer","Ild|sjæl","Ild + sjæl – den, der altid trækker læsset i foreningen."],
-["Hverdag","En rod der er gul","Gule|rod","Gul + rod – selvom de som regel er orange."]
+["Hverdag","Et løv, der kun holder syv dage","Uge|blad","Uge + blad – bladet med kryds og tværs."],
+["Hverdag","Mønter, der kun holder fra solopgang til solnedgang","Dag|penge","Dag + penge – støtte, når man er ledig."],
+["Hverdag","Et smykke, der dingler fra lappen","Øre|hænger","Øre + hænger – en sang, der ikke vil ud af hovedet."],
+["Hverdag","En ånd, der står i flammer","Ild|sjæl","Ild + sjæl – den, der altid trækker læsset i foreningen."],
+["Hverdag","Den kanariefarvede del af planten, der vokser nedad","Gule|rod","Gul + rod – selvom de som regel er orange."],
+["Julepop","Hvilket band står bag julehittet «Den himmelblå»?","Shu|bidua","Shu-bi-dua – en fast gæst på alle danske juleplaylister.","Shu-bi-dua"],
+["Julepop","I hvilken københavnsk bydel holder Anders Matthesen jul i sit julehit?","Vester|bro","«Jul på Vesterbro» af Anders «Anden» Matthesen."],
+["Julepop","Hvem rapper «Jul på Vesterbro»? (efternavn)","Matt|hesen","Anders «Anden» Matthesen – sangen kommer fra julekalenderen af samme navn."],
+["Julepop","Hvilken rapgruppe står bag «Jul – det' cool»?","Ei|nar","MC Einar – Danmarks mest spillede julesang fra 2008 til 2012.","MC Einar"],
+["Julepop","«Jul – det' cool» blev udtænkt på en varm sommerdag i 1988. Hvilken måned?","Au|gust","August – julestemning midt i sommervarmen."],
+["Julepop","Hvem synger «Der' noget i december»? (efternavn)","See|bach","Rasmus Seebach."],
+["Julepop","Thomas Helmig og Søs Fenger synger om, når den falder. Hvad?","Sne|en","«Når sneen falder» med Thomas Helmig og Søs Fenger."],
+["Julepop","Hvilke fugle synger «It's hard to be a nissemand»?","Natter|gale","De Nattergale – jysk julehumor.","De Nattergale"],
+["Julepop","De Nattergales julehit er en dans opkaldt efter fodtøj. Hvad hedder den?","Støvle|dance","«Støvledance» af De Nattergale."],
+["Julepop","Anne Linnets julesang handler om en lille …?","Mes|sias","«Lille Messias» af Anne Linnet."],
+["Julepop","Gnags gav deres julehit den enkleste titel. Hvad hedder den?","Jule|sang","«Julesang» af Gnags."],
+["Julepop","Hvor holder Drengene fra Angora jul?","An|gora","«Jul i Angora»."],
+["Julepop","På Slaget 12: «Næsten som at tro på …»?","Eng|le","«Næsten som at tro på engle» af På Slaget 12."],
+["Julepop","Hvilken rapper synger «Guld Jul»?","Guld|dreng","Gulddreng."],
+["Julepop","På hvilken vej holder Bamses Venner jul?","Vimmers|vej","«Jul på Vimmersvej» af Bamses Venner."],
+["Året 2026","Danmark vandt EM i herrehåndbold. Hvem tabte finalen 27-34?","Tysk|land","Danmark slog Tyskland 34-27 og blev europamestre for første gang siden 2012."],
+["Året 2026","I hvilken jysk by blev EM-finalen i herrehåndbold spillet?","Her|ning","Herning – guld på hjemmebane."],
+["Året 2026","I hvilken by blev Eurovision 2026 holdt?","Wi|en","Wien – fordi Østrig vandt i 2025."],
+["Året 2026","Hvilket land vandt Eurovision for første gang nogensinde i 2026?","Bul|garien","Bulgarien med sangerinden DARA."],
+["Året 2026","Hvad hed Eurovision-vindersangen i 2026?","Banga|ranga","«Bangaranga» af DARA fra Bulgarien."],
+["Året 2026","Melodi Grand Prix-vinderen 2026 hed «Før vi går …»?","H|jem","Søren Torpegaard Lund med «Før vi går hjem»."],
+["Året 2026","Hvad hedder Søren, der vandt Melodi Grand Prix 2026, til mellemnavn?","Torpe|gaard","Søren Torpegaard Lund."],
+["Året 2026","I hvilken nordjysk by blev Melodi Grand Prix 2026 holdt?","Frederiks|havn","Arena Nord i Frederikshavn."],
+["Året 2026","Hvad kalder regeringen fra juni 2026 sig selv – opkaldt efter en lykkebringende plante?","Fir|kløver","Firkløverregeringen: S, SF, Moderaterne og Radikale med Mette Frederiksen som statsminister."],
+["Året 2026","Hvilket land vandt fodbold-VM 2026 efter 1-0 over Argentina i forlænget spilletid?","Span|ien","Spanien – landets anden VM-titel."],
+["Året 2026","I hvilken by startede Tour de France 2026?","Barce|lona","Barcelona – med holdtidskørsel."],
+["Året 2026","Hvilken dansker vandt den grønne trøje i Tour de France 2026? (efternavn)","Peder|sen","Mads Pedersen – mens Tadej Pogačar vandt den gule."],
+["Året 2026","Hvilket himmellegeme fløj fire astronauter rundt om med Artemis II i april?","Mån|en","Månen – den første bemandede månefærd siden 1972."],
+["Året 2026","Hvem blev verdens første billionær, da SpaceX kom på børsen? (efternavn)","Mu|sk","Elon Musk."],
+["Året 2026","I hvilket land blev vinter-OL 2026 holdt?","Ital|ien","Italien – i Milano og Cortina d'Ampezzo."],
+["Året 2026","Hvilken madudbringer meddelte i marts, at den ville lukke i Danmark?","Just|eat","Just Eat.","Just Eat"],
+["Rækkefølge","Sæt Eurovision-vinderne i rækkefølge – ældst først","B|DAC","Grethe og Jørgen Ingmann (1963), Brødrene Olsen (2000), Emmelie de Forest (2013), DARA (2026).","B · D · A · C",{t:'order',items:['Emmelie de Forest','Grethe og Jørgen Ingmann','DARA fra Bulgarien','Brødrene Olsen']}],
+["Rækkefølge","Sæt årets begivenheder i rækkefølge – først i 2026 først","C|ADB","Håndbold-EM (februar), Artemis II (april), Eurovision (maj), VM-finalen (juli).","C · A · D · B",{t:'order',items:['Artemis II letter mod Månen','VM-finalen i fodbold','Danmark vinder herre-EM i håndbold','Eurovision-finalen i Wien']}],
+["Rækkefølge","Sæt de danske regenter i rækkefølge – ældst først","C|DAB","Christian X, Frederik IX, Margrethe II, Frederik X.","C · D · A · B",{t:'order',items:['Margrethe II','Frederik X','Christian X','Frederik IX']}],
+["Rækkefølge","Sæt dyrene i rækkefølge – mindst først","D|BCA","Mariehøne, pindsvin, rensdyr, flodhest.","D · B · C · A",{t:'order',items:['Flodhest','Pindsvin','Rensdyr','Mariehøne']}],
+["Rækkefølge","Sæt dagene i rækkefølge – tidligst på vinteren først","B|ADC","Mortens aften (10. nov.), Luciadag (13. dec.), juleaften (24. dec.), helligtrekonger (6. jan.).","B · A · D · C",{t:'order',items:['Luciadag','Mortens aften','Helligtrekonger','Juleaften']}],
+["Find løgnen","To er sande – én er løgn. Hvilken?","C|","Bulgarien vandt Eurovision 2026 – ikke Danmark.","C",{t:'pick',items:['Danmark vandt herre-EM i håndbold i 2026','Eurovision 2026 blev holdt i Wien','Danmark vandt Eurovision 2026']}],
+["Find løgnen","To er sande – én er løgn. Hvilken?","A|","Mariehøns har forskelligt antal prikker alt efter art.","A",{t:'pick',items:['Mariehøns har altid præcis syv prikker','Både han- og hunrensdyr har gevir','Pindsvin går i vinterhi']}],
+["Find løgnen","To er sande – én er løgn. Hvilken?","B|","Ifølge dansk tradition bor julemanden i Grønland.","B",{t:'pick',items:['Risalamande har navn efter det franske riz à l\'amande','Ifølge dansk tradition bor julemanden i Finland','Brunkål er hvidkål brunet i sukker og smør']}],
+["Find løgnen","To er sande – én er løgn. Hvilken?","B|","Vinter-OL 2026 blev holdt i Italien (Milano Cortina).","B",{t:'pick',items:['Spanien vandt fodbold-VM 2026','Vinter-OL 2026 blev holdt i Norge','Tour de France 2026 startede i Barcelona']}],
+["Find løgnen","To er sande – én er løgn. Hvilken?","C|","«Jul på Vesterbro» er af Anders Matthesen.","C",{t:'pick',items:['MC Einar står bag «Jul – det\' cool»','«Den himmelblå» er af Shu-bi-dua','«Jul på Vesterbro» er af Kim Larsen']}],
+["Find løgnen","To er sande – én er løgn. Hvilken?","A|","Ørentviste er insekter, ikke edderkopper.","A",{t:'pick',items:['Ørentviste er edderkopper','En mælkebøtte kaldes også en løvetand','Fyrtårne viser skibene vej']}],
+["Året 2026","Børnenes MGP 2026 blev vundet af Anna Frida med «…, …» – om at turde være sig selv.","Lige|glad","«Ligeglad, ligeglad»."],
+["Årets ord","Sæt årets ord i rækkefølge – ældst først","C|ADB","Samfundssind (2020), Kyiv (2022), fedtemøg (2024), menneskeskabt (2026).","C · A · D · B",{t:'order',items:['Kyiv','menneskeskabt','samfundssind','fedtemøg']}],
+["Årets ord","Sæt årets ord i rækkefølge – ældst først","C|DAB","Klimatosse (2019), coronapas (2021), ChatGPT (2023), jernmarker (2025).","C · D · A · B",{t:'order',items:['ChatGPT','jernmarker','klimatosse','coronapas']}],
+["Årets ord","Svær: sæt årets ord i rækkefølge – ældst først","B|DCA","Danskhed (2016), kvindelandsholdet (2017), hvidvask (2018), samfundssind (2020).","B · D · C · A",{t:'order',items:['samfundssind','danskhed','hvidvask','kvindelandsholdet']}],
+["Årets ord","Hvad er en egeprocessionsspinder – en af finalisterne til årets ord 2026?","A|","En sommerfuglelarve – også kaldet «larven fra Helvede».","A",{t:'mc',items:['En sommerfuglelarve','En ny type militærdrone','Et dansetrin fra Tour de France-feltet']}],
+["Årets ord","Hvad betyder dunkelflaute – en af finalisterne til årets ord 2026?","B|","Et ord fra tysk: perioder med hverken vind eller sol nok til at lave strøm.","B",{t:'mc',items:['En tysk julekage med marcipan','En periode uden vind og sol til at lave strøm','At falde i søvn foran fjernsynet juleaften']}],
+["Årets ord","Hvad betyder staldblind – en af finalisterne til årets ord 2026?","C|","At man ikke længere ser fejlene i sin egen organisation eller sit eget miljø.","C",{t:'mc',items:['En hest med skyklapper','At blive blændet af lyset i en kostald','At man ikke ser fejlene i sit eget miljø']}],
+["Årets ord","To er sande – én er løgn. Hvilken?","B|","Juryen var helt enig: menneskeskabt vandt 5-0 over staldblind.","B",{t:'pick',items:['Norge kårede «ro» som årets ord 2026','Juryen valgte «menneskeskabt» med stemmerne 3-2','Årets ord 2026 blev kåret i P1-programmet K-Live']}],
+["Find løgnen","Krisepjecen: to er sande – én er løgn. Hvilken?","C|","Rådet er at kunne klare sig i tre døgn – med 3 liter drikkevand pr. person pr. døgn.","C",{t:'pick',items:['Husstanden skal kunne klare sig selv i tre døgn','Rådet er 3 liter drikkevand pr. person pr. døgn','Rådet er at have mad til 14 døgn']}],
+["Året 2026","Hvor mange døgn skal en husstand kunne klare sig selv i en krise ifølge myndighederne?","B|","Tre døgn – uden strøm, uden rent vand og uden at kunne handle.","B",{t:'mc',items:['Ét døgn','Tre døgn','Syv døgn']}],
+["Sandt eller falsk","Sandt eller falsk?","x|x","Krisepjecen, pensionstillægget og «larven fra Helvede» er sande nyheder fra 2026. Kanen må stadig parkere gratis – den er falsk.",null,{t:'multi',opts:['Sandt','Falsk'],items:[['Myndighederne sender en ny krisepjece til alle danske husstande inden nytår',0],['Over 150.000 folkepensionister får mindst 1.000 kr. mere om måneden efter skat',0],['Kommune vil opkræve parkeringsafgift for julemandens kane',1],['En larve med tilnavnet «larven fra Helvede» var finalist til årets ord',0]]}],
+["Sandt eller falsk","Sandt eller falsk?","x|x","Bulgariens sejr og radiokåringen er sande. Refleks på nissehuer og brunkagedej, der vil roses, er falske.",null,{t:'multi',opts:['Sandt','Falsk'],items:[['Ny lov kræver refleks på nissehuer efter mørkets frembrud',1],['Bulgarien vinder Eurovision for første gang',0],['Årets ord 2026 blev kåret i en direkte radioudsendelse',0],['Forskere: Brunkager smager bedre, hvis man taler pænt til dejen',1]]}],
+["Sandt eller falsk","Sandt eller falsk?","x|x","Kulturministeren sad i juryen, Danmark vandt EM på hjemmebane, og rådet om 3 liter vand er sande. Naboappen er falsk.",null,{t:'multi',opts:['Sandt','Falsk'],items:[['Kulturministeren sad i juryen, der kårede årets ord',0],['Ny dansk app giver point for at sige godmorgen til naboen',1],['Danmark vinder EM i herrehåndbold på hjemmebane',0],['Myndighederne anbefaler 3 liter drikkevand pr. person pr. døgn i en krise',0]]}],
+["I år eller ej?","Skete det i 2026 – eller et andet år?","x|x","Håndbold-EM og Bulgariens sejr var i 2026. Margrethe abdicerede i 2024, og ChatGPT blev årets ord i 2023.",null,{t:'year',items:[['Danmark vinder EM i herrehåndbold på hjemmebane i Herning',2026],['Dronning Margrethe abdicerer, og Frederik bliver konge',2024],['Bulgarien vinder Eurovision for første gang',2026],['«ChatGPT» bliver kåret som årets ord',2023]]}],
+["I år eller ej?","Skete det i 2026 – eller et andet år?","x|x","Spanien vandt VM, og Artemis II fløj rundt om Månen i 2026. Vingegaard vandt sin første Tour i 2022, og krisepjecen kom første gang i 2024.",null,{t:'year',items:[['Spanien vinder VM i fodbold',2026],['Jonas Vingegaard vinder Tour de France for første gang',2022],['Pjecen «Forberedt på kriser» udkommer for første gang',2024],['Artemis II sender fire astronauter rundt om Månen',2026]]}],
+["I år eller ej?","Skete det i 2026 – eller et andet år?","x|x","Danmark vandt EM i fodbold i 1992, Emmelie de Forest vandt Eurovision i 2013, jernmarker blev årets ord i 2025, og Firkløverregeringen kom i 2026.",null,{t:'year',items:[['Danmark vinder EM i fodbold',1992],['Mette Frederiksen danner Firkløverregeringen',2026],['Emmelie de Forest vinder Eurovision for Danmark',2013],['«Jernmarker» bliver kåret som årets ord',2025]]}],
+["I år eller ej?","Skete det i 2026 – eller et andet år?","x|x","Den skattefri check og vinter-OL i Italien var i 2026. Det første EM-guld i herrehåndbold kom i 2008, og samfundssind blev årets ord i 2020.",null,{t:'year',items:[['Folkepensionister med lille formue får en skattefri check på 2.500 kr.',2026],['Danmark vinder EM i herrehåndbold for første gang',2008],['«Samfundssind» bliver kåret som årets ord',2020],['Vinter-OL holdes i Milano og Cortina',2026]]}]
 ];
-// Året 2026: [kategori, spørgsmål, [rigtigt svar, forkert, forkert, forkert], forklaring]
-const YQ=[
-["Politik","I hvilken måned var der folketingsvalg i 2026?",["Marts","Juni","September","November"],"Valget blev holdt den 24. marts 2026."],
-["Politik","Hvem er statsminister efter valget i 2026?",["Mette Frederiksen","Lars Løkke Rasmussen","Troels Lund Poulsen","Pia Olsen Dyhr"],"Mette Frederiksen fortsatte og leder nu regeringen Mette Frederiksen III."],
-["Politik","Hvem fik flest personlige stemmer ved folketingsvalget?",["Morten Messerschmidt","Mette Frederiksen","Lars Løkke Rasmussen","Inger Støjberg"],"Dansk Folkepartis formand fik over 50.000 personlige stemmer og slog statsministeren."],
-["Politik","Hvilke partier sidder i den nye regering fra juni 2026?",["S, SF, Moderaterne og Radikale","S, Venstre og Moderaterne","Venstre, Konservative og Liberal Alliance","S, SF og Enhedslisten"],"Firkløverregeringen blev præsenteret i starten af juni efter ca. 70 dages forhandlinger."],
-["Politik","Hvad var nyt ved regeringen, der blev dannet i juni?",["Flere kvinder end mænd som ministre","Over 30 ministre","Ingen ministre over 50 år","Statsministeren er fra Jylland"],"11 af de 21 ministre er kvinder – første gang i Danmark."],
-["Politik","Omtrent hvor lang tid tog det at danne regering efter valget?",["Ca. 70 dage","Ca. 1 uge","Ca. 3 uger","Ca. et halvt år"],"Forhandlingerne varede omkring 70 dage – fra marts til starten af juni."],
-["Grønland","Hvad hedder Grønlands landsstyreformand (premierminister)?",["Jens-Frederik Nielsen","Múte B. Egede","Kim Kielsen","Aki-Matilda Høegh-Dam"],"Jens-Frederik Nielsen tog imod kongen og underskrev aftalen med USA."],
-["Grønland","Hvilken amerikansk præsident truede i januar med at tage Grønland?",["Donald Trump","Joe Biden","Barack Obama","Kamala Harris"],"Trump nægtede i januar at udelukke magt – men trak det senere tilbage."],
-["Grønland","Hvad stod der på skiltene ved de store demonstrationer i København den 17. januar?",["Hands off Greenland","Make Greenland great again","Greenland for sale","Kalaallit Nunaat først"],"Tusindvis demonstrerede i både København og Nuuk."],
-["Grønland","Kong Frederik besøgte Grønland i februar. I hvilken by landede han først?",["Nuuk","Ilulissat","Sisimiut","Tasiilaq"],"Besøget startede i hovedstaden Nuuk og sluttede i Kangerlussuaq."],
-["Grønland","Hvor blev sikkerhedsaftalen mellem USA, Danmark og Grønland underskrevet i september?",["I New York ved FN","I Nuuk","På Christiansborg","I Det Hvide Hus"],"Trump, Mette Frederiksen og Jens-Frederik Nielsen skrev under ved FN's generalforsamling den 22. september."],
-["Grønland","Hvordan stemte Folketinget om Grønlandsaftalen med USA i november?",["Alle stemte ja","Et snævert flertal stemte ja","Et flertal stemte nej","Der blev aldrig stemt"],"Folketinget godkendte aftalen enstemmigt den 19. november – efter Grønlands eget parlament."],
-["Grønland","Hvilken dag fejrer Grønland sin nationaldag?",["21. juni","5. juni","1. maj","6. december"],"Nationaldagen ligger på årets længste dag."],
-["Sport","Danmark vandt EM i håndbold for herrer på hjemmebane. Hvem slog de i finalen?",["Tyskland","Frankrig","Sverige","Norge"],"Danmark vandt 34-27 over Tyskland den 1. februar."],
-["Sport","I hvilken by blev EM-finalen i herrehåndbold spillet?",["Herning","København","Aarhus","Odense"],"Finalen blev spillet i Boxen i Herning."],
-["Sport","Hvilket land vandt VM i fodbold 2026?",["Spanien","Argentina","Frankrig","Brasilien"],"Spanien slog Argentina 1-0 efter forlænget spilletid i finalen den 19. juli."],
-["Sport","Hvem tabte Danmark til i playoff-finalen, så de ikke kom med til VM?",["Tjekkiet","Skotland","Wales","Polen"],"Kampen i Prag endte 2-2, og Tjekkiet vandt straffesparkskonkurrencen."],
-["Sport","Danmark vandt sølv ved vinter-OL i Italien. I hvilken sport?",["Skøjteløb","Curling","Skihop","Ishockey"],"Viktor Hald Thorup tog sølv i massestart – Danmarks første vinter-OL-medalje i 28 år."],
-["Sport","Hvem vandt Tour de France 2026?",["Tadej Pogačar","Jonas Vingegaard","Remco Evenepoel","Mads Pedersen"],"Det var Pogačars femte sejr. Vingegaard styrtede ud på 15. etape."],
-["Sport","Hvilket hold blev danske mestre i fodbold i foråret 2026?",["AGF","FC København","Brøndby","FC Midtjylland"],"AGF vandt Superligaen 2025/26."],
-["Kultur","Hvem repræsenterede Danmark ved Eurovision 2026?",["Søren Torpegaard Lund","Saba","Reiley","Rasmussen"],"Med 'Før vi går hjem' blev han nr. 7 – Danmarks bedste placering i 13 år."],
-["Kultur","Hvilket land vandt Eurovision 2026 i Wien?",["Bulgarien","Israel","Sverige","Østrig"],"DARA vandt med 'Bangaranga' – Bulgariens første sejr nogensinde."],
-["Kultur","Danmark fik ny varmerekord den 27. juni. Hvor varmt blev det?",["37,0 grader","33,5 grader","35,2 grader","40,1 grader"],"Målt i Ødum ved Aarhus og Beldringe ved Odense. Den gamle rekord var 36,4 grader fra 1975."],
-["Kultur","Hvad hedder DR's julekalender i år?",["Den Store Julefortælling","Tidsrejsen","Jul på Slottet","Nissernes Ø"],"Den havde premiere den 1. december på DR1 og DRTV."]
-];
-// Træning: [kategori, spørgsmål, [rigtigt svar, forkert, forkert, forkert], forklaring]
-const TQ=[
-["Træning","Hvad hedder øvelsen, hvor man går ned i armbøjningsstilling, rejser sig og hopper op med armene over hovedet?",["Burpee","Mountain climber","Jumping jack","Box jump"],"Burpees er alle tiders mest elskede og hadede øvelse."],
-["Træning","Hvad hedder øvelsen, hvor man holder kroppen helt lige som et bræt på underarme og tæer?",["Planke","Superman","Bækkenløft","Wall sit"],"Planken træner hele midtpartiet – og tålmodigheden."],
-["Træning","I hvilken øvelse svinger man en kettlebell fra mellem benene op til brysthøjde med et kraftigt hoftestød?",["Kettlebell swing","Goblet squat","Turkish get-up","Farmer's walk"],"Kraften kommer fra hoften – ikke fra armene."],
-["Træning","Hvad hedder øvelsen, hvor man står i armbøjningsstilling og skiftevis trækker knæene hurtigt op mod brystet?",["Mountain climbers","Bear crawl","Burpees","Russian twist"],"Det ligner, at man løber op ad et bjerg – deraf navnet."],
-["Træning","Hvad kalder man en squat, hvor man holder en kettlebell eller håndvægt tæt ind til brystet?",["Goblet squat","Front squat","Sumo squat","Pistol squat"],"Vægten holdes som et bæger ('goblet') foran brystet."],
-["Træning","Hvad hedder øvelsen, hvor man løfter en vægtstang fra gulvet op til hoften med strakt ryg?",["Dødløft","Bænkpres","Skulderpres","Roning"],"På engelsk hedder den deadlift – vægten starter 'død' på gulvet."],
-["Træning","Hvad hedder øvelsen, hvor man træder et langt skridt frem og bøjer begge knæ?",["Udfaldsskridt","Step-up","Squat","Sideplanke"],"Udfaldsskridt hedder lunges på engelsk."],
-["Træning","Hvad er en wall ball?",["Squat og kast en medicinbold op mod en væg","En bold, man sidder på","Et boldspil på en squashbane","At rulle en bold langs væggen"],"Man fanger bolden, går ned i squat og kaster den op igen."],
-["Træning","Hvad hedder øvelsen, hvor man sidder med bøjede knæ, læner sig tilbage og drejer overkroppen fra side til side?",["Russian twist","Crunch","Sit-up","Superman"],"Gerne med en vægt eller medicinbold i hænderne."],
-["Træning","Hvilken øvelse går ud på at rejse sig fra liggende til stående med en kettlebell holdt strakt over hovedet?",["Turkish get-up","Kettlebell swing","Clean and press","Thruster"],"En langsom øvelse med mange trin – og meget balance."],
-["Træning","Hvad er farmer's walk?",["At gå med tunge vægte i hænderne","At gå baglæns på løbebåndet","At gå på hænderne","At gå op ad trapper med rygsæk"],"Som en landmand med to tunge spande – godt for greb og core."],
-["Træning","Hvad kalder man at hoppe op på en kasse med samlede ben?",["Box jump","Step-up","Burpee","Tuck jump"],"Box jump træner springkraft – husk at lande blødt."],
-["Træning","Hvad kalder man de tykke, tunge reb, man slår bølger med?",["Battle ropes","Sjippetov","Klatrereb","TRX-stropper"],"Battle ropes giver puls på få sekunder."],
-["Træning","Hvad hedder øvelsen, hvor man ligger på maven og løfter arme og ben fra gulvet på samme tid?",["Superman","Planke","Bækkenløft","Bird dog"],"Man ligner Superman, der flyver – og træner lænden."],
-["Træning","Hvad hedder øvelsen, hvor man kravler på hænder og fødder med knæene lige over gulvet?",["Bear crawl","Crab walk","Inchworm","Mountain climber"],"Bjørnegang – sjovere end det lyder."],
-["Træning","Hvad hedder øvelsen, hvor man ligger på ryggen med bøjede knæ og løfter hoften op?",["Bækkenløft","Crunch","Superman","Sit-up"],"På engelsk glute bridge – den træner især ballerne."],
-["Træning","Hvad er Tabata-træning?",["20 sek. hårdt arbejde og 10 sek. pause – 8 gange","1 minut arbejde og 1 minut pause i en time","Rolig gang i 20 minutter","Yoga i et varmt rum"],"En Tabata-runde varer kun 4 minutter – men de er lange."],
-["Træning","Hvad står AMRAP for?",["As Many Rounds As Possible","All Muscles Ready And Prepared","A Minute Rest After Push-ups","Always More Reps, Always Pain"],"Så mange runder som muligt inden for en fast tid."],
-["Træning","Hvad står EMOM for?",["Every Minute On the Minute","Extra Muscles On Monday","Easy Movement, Only Mobility","Endless Minutes Of Misery"],"Hvert minut starter man en ny runde – resten af minuttet er pause."],
-["Træning","Hvad står HIIT for?",["High Intensity Interval Training","Hold It In Tight","Hop, Ignore, Inhale, Twist","Heavy Iron Is Training"],"Korte, hårde intervaller med pauser imellem."]
-];
-// Jul: [kategori, spørgsmål, [rigtigt svar, forkert, forkert, forkert], forklaring]
-const JQ=[
-["Jul","Hvad får den, der finder den hele mandel i risalamanden?",["Mandelgaven","Det sidste stykke steg","Lov til at åbne første gave","En ekstra portion"],"Og det gælder om at gemme mandlen længe, så de andre bliver ved med at spise."],
-["Jul","Hvad sætter man traditionelt op på loftet til nissen juleaften?",["Risengrød med en smørklat","Æbleskiver","Et glas gløgg","Brunkager"],"Glemmer man grøden, laver nissen ballade resten af året."],
-["Jul","Hvor bor julemanden ifølge danske børn?",["I Grønland","I Lapland","På Nordpolen","I Tyskland"],"I Danmark bor julemanden i Grønland – i Finland siger de Lapland."],
-["Jul","Hvad hedder julemandens rensdyr med den røde mule?",["Rudolf","Rasmus","Rollo","Rune"],"Rudolf med den røde tud lyser vejen for slæden."],
-["Jul","Hvor mange lys er der i en adventskrans?",["4","5","7","24"],"Et lys for hver af de fire søndage i advent."],
-["Jul","Hvilken dag er det Lucia-dag?",["13. december","1. december","6. december","21. december"],"Luciaoptoget går med lys i håret og 'Santa Lucia'."],
-["Jul","Hvad kalder man dagen den 23. december?",["Lillejuleaften","Juleaftensdag","Nissedag","Forjul"],"Mange laver risalamande eller pynter juletræ lillejuleaften."],
-["Jul","Hvilket land har vi juletræstraditionen fra?",["Tyskland","Sverige","England","Norge"],"Juletræet kom til Danmark fra Tyskland i 1800-tallet."],
-["Jul","Hvilken kendt dansker har lavet det ældste bevarede flettede julehjerte?",["H.C. Andersen","Karen Blixen","N.F.S. Grundtvig","Søren Kierkegaard"],"H.C. Andersens julehjerte fra 1860 er det ældste, man kender."],
-["Jul","Julemærket blev opfundet i Danmark. Hvornår kom det første?",["1904","1854","1954","1984"],"Postmanden Einar Holbøll fik ideen – pengene går til børn, der har det svært."],
-["Jul","Hvem skrev 'Højt fra træets grønne top'?",["Peter Faber","H.C. Andersen","B.S. Ingemann","Kim Larsen"],"Peter Faber skrev også 'Sikken voldsom trængsel og alarm'."],
-["Jul","Hvilken sang slutter juletræsdansen, når alle løber rundt i hele huset?",["Nu er det jul igen","Glade jul","Et barn er født i Betlehem","Dejlig er jorden"],"'Nu er det jul igen' – gerne ud i køkkenet og op ad trappen."],
-["Jul","Hvilke julesmåkager bliver friturestegt?",["Klejner","Vaniljekranse","Brunkager","Pebernødder"],"Klejner koges i fedt – resten bages i ovnen."],
-["Jul","Hvad kalder man den sprøde skorpe på flæskestegen?",["Svær","Skind","Fedt","Skorpe-kant"],"Det store spørgsmål hvert år: Bliver sværen sprød?"],
-["Jul","Hvem i Olsen-banden siger 'Jeg har en plan'?",["Egon","Benny","Kjeld","Dynamit-Harry"],"Egon Olsen kommer ud af fængslet – og har altid en ny plan."],
-["Jul","Hvad drikker man traditionelt til julefrokosten, ud over øl?",["Snaps","Champagne","Kakao","Sodavand"],"Og så skal der skåles – gerne mange gange."],
-["Jul","Hvilken fisk står næsten altid på julefrokostbordet?",["Sild","Torsk","Makrel","Ørred"],"Marinerede sild, karrysild og kryddersild – med rugbrød og snaps."],
-["Jul","Hvad er brunede kartofler?",["Små kartofler vendt i smeltet sukker og smør","Kartofler stegt i andefedt","Kartofler bagt med skræl i ovnen","Kartofler kogt i rødbedesaft"],"De små brune er et must til juleanden og flæskestegen."],
-["Jul","Hvad kalder man den særlige kalender med et lys, man brænder ned lidt hver dag i december?",["Kalenderlys","Pakkekalender","Adventslys","Julelys"],"Et lille stykke hver dag fra 1. til 24. december."],
-["Jul","Hvilken gruppe sang 'Last Christmas'?",["Wham!","ABBA","Queen","Take That"],"George Michael og Andrew Ridgeley udgav den i 1984."],
-["Jul","Hvem synger 'All I Want for Christmas Is You'?",["Mariah Carey","Whitney Houston","Celine Dion","Madonna"],"Sangen kom i 1994 og er en af verdens mest spillede julesange."],
-["Jul","Hvornår tænder man det første lys i adventskransen?",["Første søndag i advent","1. december","Mortensaften","Lucia-dag"],"Første søndag i advent er fjerde søndag før jul."]
-];
-// Ekspert: åbne spørgsmål uden svarmuligheder – holdet skal selv finde svaret. Mest dansk, enkelte store internationale hits.
-// [kategori, spørgsmål, svar, forklaring, [andre godkendte svar], hint]
-const EQ=[
-["Ekspert · Julesang","Hvilken julesang er det? «… engle daler ned i skjul»","Glade jul, dejlige jul","Den danske tekst er skrevet af B.S. Ingemann – melodien er den østrigske 'Stille Nacht'.",["Glade jul","Stille nat","Stille Nacht"],"Melodien er østrigsk."],
-["Ekspert · Julesang","Hvilken salme er det? «… prægtig er Guds himmel, skøn er sjælens pilgrimsgang»","Dejlig er jorden","Ingemanns oversættelse af en tysk salme – den synges juleaften og nytårsaften.",["Dejlig er jorden prægtig er Guds himmel"],"Den handler om jorden og himlen."],
-["Ekspert · Julesang","Hvilken julesang er det? «… og julen varer lige til påske»","Nu er det jul igen","Og så kommer svaret: 'Det var ikke sandt, for der imellem kommer faste'.",["Nu er det jul igen og nu er det jul igen"],"Den synges, når alle løber rundt i hele huset."],
-["Ekspert · Julesang","Hvilken dansk julesang er det? ⬆️ 🌲 💚 🔝","Højt fra træets grønne top","Peter Fabers julesang fra 1848.",["Højt fra træets grønne top stråler juleglansen"],"Peter Faber skrev den."],
-["Ekspert · Julesang","Hvilken dansk julesang er det? 🏠 ⬆️ 🎅 🥣","På loftet sidder nissen","Nissen sidder med sin julegrød – og musene vil gerne have noget.",["Nissen på loftet","På loftet sidder nissen med sin julegrød"],"Han spiser sin julegrød."],
-["Ekspert · Julesang","Hvilken dansk julesang er det? 😎 🎄","Jul, det' cool","MC Einar rappede om julen i 1988 – og sangen er stadig et julehit.",["Jul det er cool","Jul det cool","Jul det' cool"],"Det er dansk rap fra 1988."],
-["Ekspert · Julesang","Hvad hedder den danske udgave af 'Jingle Bells'?","Bjældeklang","'Bjældeklang, bjældeklang, ringer dagen lang …'",["Bjælde klang"],"Den ringer dagen lang."],
-["Ekspert · Julesang","Hvem skrev den danske tekst til 'Glade jul, dejlige jul'?","B.S. Ingemann","Ingemann skrev også 'Dejlig er jorden' og 'I østen stiger solen op'.",["Ingemann","Bernhard Severin Ingemann"],"Han boede i Sorø og skrev også 'Dejlig er jorden'."],
-["Ekspert · Julesang","Hvem skrev julesalmen 'Kimer, I klokker'?","N.F.S. Grundtvig","Grundtvig skrev over 1.500 salmer.",["Grundtvig","NFS Grundtvig"],"Han har skrevet flere salmer end nogen anden dansker."],
-["Ekspert · Sangtitel","Sangtitlen er oversat til dansk: «Kører hjem til jul». Hvad hedder sangen på engelsk?","Driving Home for Christmas","Chris Rea skrev den, mens han sad fast i trafikken på vej hjem.",["Driving Home"],"Sangeren hedder Chris Rea."],
-["Ekspert · Sangtitel","Sangtitlen er oversat til dansk: «Alt, hvad jeg ønsker mig til jul, er dig». Hvad hedder sangen på engelsk?","All I Want for Christmas Is You","Mariah Carey fra 1994 – en af verdens mest spillede julesange.",["All I Want for Christmas"],"Mariah Carey synger den."],
-["Ekspert · Sangtitel","Sangtitlen er oversat til dansk: «Ved de, at det er jul?». Hvad hedder sangen på engelsk?","Do They Know It's Christmas?","Band Aid fra 1984 – Bob Geldof samlede tidens største britiske stjerner.",["Do They Know Its Christmas","Do They Know It's Christmas Time"],"Det er en velgørenhedssang fra 1984."],
-["Ekspert · Sangtitel","Sangtitlen er oversat til dansk: «Glædelig jul (krigen er slut)». Hvad hedder sangen på engelsk?","Happy Xmas (War Is Over)","John Lennon og Yoko Ono fra 1971.",["Happy Christmas War Is Over","Happy Xmas","Happy Christmas"],"John Lennon og Yoko Ono synger den."],
-["Ekspert · Emoji-sang","Hvilken julesang er det? 🔙 🎄 💔 🎁","Last Christmas","Wham! fra 1984: 'Last Christmas I gave you my heart …'",[],"Wham! udgav den i 1984."],
-["Ekspert · Film & TV","Hvad hedder Kjeld og Yvonnes søn i Olsen-banden?","Børge","Spillet af Jes Holtsø.",[],"Han er teenager med langt hår."],
-["Ekspert · Film & TV","Hvilket pengeskab-mærke åbner Egon Olsen gang på gang?","Franz Jäger","Et Franz Jäger fra Berlin – Egon kan åbne det på få minutter.",["Franz Jäger Berlin","Franz Jaeger","Franz Jager"],"Det er tysk – fra Berlin."],
-["Ekspert · Film & TV","Hvad hedder Olsen-bandens ven, som er ekspert i sprængstof?","Dynamit-Harry","Spillet af Preben Kaas.",["Dynamit Harry","Harry"],"Han kan få alt til at sige bang."],
-["Ekspert · Film & TV","Hvem i Olsen-banden siger «Skide godt, Egon!»?","Benny","Benny er altid begejstret, når Egon har en plan.",["Benny Frandsen"],"Han spilles af Morten Grunwald."],
-["Ekspert · Film & TV","Hvilken dansk julekalender fik i 1989 en fortsættelse, hvor nisserne rejste til Grønland?","Nissebanden","Den første 'Nissebanden' kom i 1984 – i 1989 kom 'Nissebanden i Grønland'.",["Nissebanden i Grønland"],"Titlen slutter på '-banden'."],
-["Ekspert · Film & TV","I hvilken DR-julekalender fra 1994 møder vi første gang nissen Pyrus?","Alletiders Jul","Pyrus blev så populær, at han fik flere julekalendere og film.",["Alletiders jul","Alle tiders jul"],"Pyrus fik senere sine egne film og julekalendere."],
-["Ekspert · Film & TV","Hvad hedder Disney-programmet, som DR har vist juleaften kl. 16 i over 50 år?","Fra alle os til alle jer","Juleaften kl. 16 sidder mange danskere klar til Disneys juleshow.",["Fra alle os til jer","Disneys juleshow"],"Titlen er en hilsen fra Disney til seerne."],
-["Ekspert · Film & TV","Hvilken gruppe stod bag TV 2-julekalenderen 'The Julekalender' fra 1991?","De Nattergale","Nisserne taler en blanding af jysk og engelsk – og den bliver stadig genudsendt.",["Nattergalene","Nattergale"],"Gruppen er fra Jylland – og opkaldt efter en fugl."],
-["Ekspert · Jul","Hvad hed postmanden, der fik ideen til julemærket i 1904?","Einar Holbøll","Pengene fra julemærket går til børn, der har det svært.",["Holbøll","Einar Holbøl"],"Fornavnet er Einar."],
-["Ekspert · Film","Hvilken film er citatet fra? «Keep the change, ya filthy animal.»","Alene hjemme","Kevin bruger replikken fra en gangsterfilm til at skræmme pizzabuddet.",["Home Alone"],"Filmen er fra 1990."],
-["Ekspert · Film","Hvilken film er råbet fra? «Yippee-ki-yay …»","Die Hard","Bruce Willis som John McClane til julefest i et højhus.",["Die Hard 1"],"Bruce Willis spiller hovedrollen."],
-["Ekspert · Film","Hvilken film er det fra? En mand står i døren med store papskilte, og på et af dem står: «To me, you are perfect».","Love Actually","Den britiske julefilm fra 2003.",["Love Actually Is All Around"],"Hugh Grant spiller statsminister i filmen."],
-["Ekspert · Film","Hvem siger «Bah! Humbug!» om julen?","Scrooge","Ebenezer Scrooge fra Charles Dickens' 'Et juleeventyr' – Joakim von And hedder Scrooge på engelsk.",["Ebenezer Scrooge","Joakim von And"],"Han er gnier i Charles Dickens' 'Et juleeventyr'."]
-];
-const EX0=WQ.length+YQ.length+TQ.length+JQ.length;
-const Q=[...WQ,...YQ,...TQ,...JQ,...EQ],isMC=q=>Array.isArray(q[2]),isEx=q=>!!q&&/^Ekspert/.test(q[0]);
-const W2=WQ.length+YQ.length,PACKS={ord:[0,WQ.length],aar:[WQ.length,W2],tren:[W2,W2+TQ.length],jul:[W2+TQ.length,EX0],mix:[0,EX0]};
-const pool=()=>{const [a,b]=PACKS[S.pack]||PACKS.ord;return Q.map((_,i)=>i).slice(a,b)};
-const LET=['A','B','C','D'];
-function buildOrder(){
-  const n=shuffle(pool()),e=shuffle(Q.map((_,i)=>i).slice(EX0)),out=[];let ni=0,ei=0;
-  for(let i=0;i<S.n;i++){
-    if(S.expert&&(i+1)%5===0&&ei<e.length)out.push(e[ei++]);
-    else if(ni<n.length)out.push(n[ni++]);
-    else if(S.expert&&ei<e.length)out.push(e[ei++]);
-  }
-  return out;
-}
-const curEx=()=>isEx(Q[S.order[S.qi]]);
-const exChip=q=>`<span class="chip ${isEx(q)?'ex':''}">${esc(q[0])}${isEx(q)?' · dobbelt point':''}</span>`;
-const NOTES={aar:'Året 2026: politik, Grønland, sport og kultur med svarmulighederne A–D.',tren:'Træning: øvelser fra funktionel træning og træningsbegreber med svarmulighederne A–D.',jul:'Jul: risalamande, nisser, julesange og juletraditioner med svarmulighederne A–D.',mix:'Blandet: alle pakker i tilfældig rækkefølge.'};
 let HOST_ID='',HOST_B=0;
 const playUrl=()=>location.origin+location.pathname+'?spil='+encodeURIComponent(HOST_ID)+'&b='+HOST_B;
 const JOIN=new URLSearchParams(location.search).get('spil');
-const COL=['#ff5a5f','#f2b632','#5cc6ec'],DEF=['Nisserne','Rensdyrene','Englene'],KEYS=['A','L','M'],SPEED=[5,3,2],DUR=30;
+const COL=['#ff5a5f','#f2b632','#5cc6ec','#6fdc6f','#b98cff','#ff9440','#ff7ac6','#2ed3b7','#eef2f0','#c6e84a','#6b9bff','#d9a066'],DEF=['Nisserne','Rensdyrene','Englene','Snemændene','Brunkagerne','Pebernødderne','Julestjernerne','Risalamanderne','Gløggholdet','Klejnerne','Juletræerne','Kravlenisserne'],KEYS='1234567890QW'.split(''),MAXT=12,SPEED=[5,3,2],DUR=30;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const main=$('main'),meta=$('meta');
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const rid=()=>Math.random().toString(36).slice(2,10);
-let nConn=0,S,hist=[],sound=true,ac=null,room=null,roomTried=false,player=!!JOIN,online=new Set();
-const fresh=()=>({phase:'setup',mode:'local',nt:3,names:DEF.slice(),n:20,teams:[],order:[],qi:0,hints:0,buzz:null,locked:[],rev:false,won:null,pteams:{},res:{},gid:'',qStart:0,dur:DUR,hintShown:false,kicked:[],expert:true,pack:'ord',perm:[0,1,2,3],hide:[]});
+let S,hist=[],sound=true,ac=null,room=null,roomTried=false,player=!!JOIN,online=new Set();
+const fresh=()=>({fin:true,bets:[],fres:[],frev:false,pbets:{},lid:'',kick:[],cats:null,phase:'setup',mode:'local',nt:3,names:DEF.slice(),n:-10,teams:[],order:[],qi:0,hints:0,buzz:null,locked:[],rev:false,won:null,pteams:{},res:{},gid:'',qStart:0,dur:DUR,hintShown:false});
 const save=()=>store.set('ordnodder',JSON.stringify(S));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const word=q=>isMC(q)?q[2][0]:q[2].replace('|','');
-const shown=(q,t)=>isMC(q)?(q[2][+t]??t):t;
-const pts=()=>Math.max(1,3-S.hints)*(S.order&&S.order.length&&curEx()?2:1);
+const word=q=>q[2].replace('|','');
+const shown=q=>{const t=q[5]&&q[5].t;if(t==='multi')return q[5].items.map((x,i)=>(i+1)+' '+q[5].opts[x[1]]).join(' · ');if(t==='year')return q[5].items.map((x,i)=>(i+1)+': '+x[1]).join(' · ');return q[4]||word(q)};
+const THIS=2026;
+const isSpeed=q=>!q[5];
+function grade(q,text){const t=q[5]&&q[5].t,s=String(text||'');
+  if(t==='order'){const k=word(q).toUpperCase(),a=s.toUpperCase();let n=0;for(let i=0;i<k.length;i++)if(a[i]===k[i])n++;const ok=n===k.length;return{ok,pts:n+(ok?1:0),n,tot:k.length}}
+  if(t==='multi'){const it=q[5].items;let n=0;it.forEach((x,i)=>{if(s[i]===String(x[1]))n++});const ok=n===it.length;return{ok,pts:n+(ok?1:0),n,tot:it.length}}
+  if(t==='year'){const it=q[5].items,v=s.split(',');let n=0,pts=0;it.forEach((x,i)=>{const c=+v[i]||0,Y=x[1];if(!c)return;if(Y===THIS){if(c===THIS){n++;pts+=1}}else if(c!==THIS){pts+=1;if(c===Y){pts+=2;n++}else if(Math.abs(c-Y)===1)pts+=1}});return{ok:n===it.length,pts,n,tot:it.length}}
+  if(t==='pick'||t==='mc'){const ok=s.trim().toUpperCase()===word(q).toUpperCase();return{ok,pts:ok?4:0,n:ok?1:0,tot:1}}
+  const ok=check(s,q);return{ok,pts:0,n:ok?1:0,tot:1}}
+const baseDur=q=>{const t=q&&q[5]&&q[5].t;return t==='year'?90:t==='order'||t==='multi'?75:t==='pick'||t==='mc'?45:q&&q[0]==='Året 2026'?45:40};
+const CATS=[...new Set(Q.map(q=>q[0]))];
+const pool=()=>{const c=(S.cats||[]).filter(x=>CATS.includes(x));const p=Q.map((_,i)=>i).filter(i=>c.includes(Q[i][0]));return p.length?p:Q.map((_,i)=>i)};
+const HARDW=new Set(['Ørentvist','Marsvin','Kattelem','Grønkål','Krudtugle','Ildsjæl','Håndværker','Dagpenge','Løvetand','Fodnote','August','Vimmersvej','Støvledance','Matthesen','Bulgarien','Bangaranga','Torpegaard','Frederikshavn','Firkløver','Pedersen','Herning']);
+const hq=i=>HARDW.has(word(Q[i]));
+const finOn=n=>S.fin!==false&&n>=3;
+const hardAt=(k,n)=>(k+1)%5===0&&!(finOn(n)&&k===n-1);
+const isHard=k=>hardAt(k,S.order.length)&&!(Q[S.order[k]]&&Q[S.order[k]][5]);
+const isFinal=k=>finOn(S.order.length)&&k===S.order.length-1;
+const durFor=k=>isHard(k)||isFinal(k)?75:baseDur(Q[S.order[k]]);
+const estMin=()=>{const p=pool(),n=Math.min(S.n,p.length),avg=p.reduce((a,i)=>a+baseDur(Q[i])+15,0)/Math.max(1,p.length);return Math.max(1,Math.round(n*avg/60))};
+function pickTime(){const p=pool(),T=600,ov=15,cpx=p.filter(i=>Q[i][5]&&/order|multi|year/.test(Q[i][5].t)),hard=shuffle(p.filter(hq)),sh=p.filter(i=>!hq(i)&&!cpx.includes(i));
+  const C=mix(cpx,cpx.length),seen=new Set(),Cf=[],Cr=[];C.forEach(i=>{const k=Q[i][5].t;if(seen.has(k))Cr.push(i);else{seen.add(k);Cf.push(i)}});
+  const CC=Cf.concat(Cr),Sh=mix(sh,sh.length),out=[];let t=0;
+  for(let k=0;k<40;k++){let src;if((k+1)%5===0&&hard.length)src=hard;else if(k%2===1&&CC.length)src=CC;else src=Sh.length?Sh:CC.length?CC:hard;
+    if(!src.length)break;const i=src[0],d=(src===hard?75:baseDur(Q[i]))+ov;if(t+d>T+30&&out.length>=3)break;src.shift();out.push(i);t+=d}
+  if(S.fin!==false&&out.length>=3&&hard.length&&!hq(out[out.length-1]))out[out.length-1]=hard.shift();
+  return out}
+const L='ABCD';
+const itemsHtml=q=>q&&q[5]?`<ol class="items">${q[5].items.map((t,i)=>`<li><b>${/multi|year/.test(q[5].t)?i+1:L[i]}</b>${esc(Array.isArray(t)?t[0]:t)}</li>`).join('')}</ol>`:'';
+const subFor=q=>(q[5]&&({order:'Sæt dem i rækkefølge – svar med bogstaverne, fx BDAC.',pick:'Hvilken påstand er løgn? Svar med bogstavet.',mc:'Vælg det rigtige svar.',multi:'Sandt eller falsk? Tag stilling til hver påstand.',year:'Skete det i 2026 – eller et andet år? Gæt årstallet for ekstra point.'})[q[5].t])||({'Julepop':'Hvilket dansk julehit tænker vi på?','Året 2026':'Hvad husker I fra året, der gik?','Rækkefølge':'Sæt dem i rækkefølge – svar med bogstaverne, fx BDAC.','Find løgnen':'Hvilken påstand er løgn? Svar med bogstavet.'})[q[0]]||'Hvilket ord betyder både det her – og noget helt andet?';
+const nextLbl=()=>S.qi+1<S.order.length?(isFinal(S.qi+1)?'Til finalen →':'Næste spørgsmål →'):'Se vinderen →';
+const HCHIP='<span class="chip" style="background:var(--gold);color:#1d1a16">★ Ekstra svært · 60 sek · dobbelt point</span>';
+function mix(p,n){const g={};p.forEach(i=>(g[Q[i][0]]=g[Q[i][0]]||[]).push(i));
+  const ls=Object.values(g).map(shuffle),out=[];while(out.length<n){for(const l of ls){if(l.length&&out.length<n)out.push(l.pop())}}return shuffle(out)}
+function pick(){if(S.n<0)return pickTime();const p=pool(),n=Math.min(S.n,p.length),sl=k=>hardAt(k,n)||(finOn(n)&&k===n-1);let hs=0;for(let k=0;k<n;k++)if(sl(k))hs++;const hard=shuffle(p.filter(hq)),hp=hard.slice(0,hs),
+  soft=p.filter(i=>!hq(i)),rest=soft.length>=n-hp.length?mix(soft,n-hp.length):mix(soft.concat(hard.slice(hs)),n-hp.length),out=[];let h=0,r=0;
+  for(let k=0;k<n;k++)out.push(sl(k)&&h<hp.length?hp[h++]:r<rest.length?rest[r++]:hp[h++]);return out}
+const ROS=['Det er genialt, det der!','Hold da op – I er jo genier!','Nobelprisen er på vej med posten!','Julemanden har lige skrevet jer øverst på den artige liste!','Så skarpt, at nissen tabte risengrøden!','Einstein ringede – han vil gerne have sin hjerne tilbage!','Ren og skær julemagi!','Det svar burde sendes direkte i TV!','Rensdyrene klapper med hovene!','Selv Kongen nikker anerkendende!','Det svar fortjener sin egen julekalender!','I er klogere end en hel dåse pebernødder!','Så hurtigt – var det trylleri?','Mesterligt! Rent mesterligt!','Hjernerne kører på fuld juledrift!','Lige i julestjernen!','Juletræet lyser op af bar beundring!','Det her bliver fortalt ved julebordet i generationer!','Wikipedia ringer og vil have jer som kilde!','Nissehuen af for jer!'];
+const ros=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return ROS[h%ROS.length]};
+const pts=()=>Math.max(1,3-S.hints)*(S.phase==='play'&&isHard(S.qi)?2:1);
 const norm=s=>String(s).toLowerCase().replace(/aa/g,'å').replace(/[^a-zæøåéü]/g,'');
 function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
   for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
-const check=(t,q)=>{if(isMC(q))return String(t)==='0';if(isEx(q)){const a=norm(t).replace(/xmas/g,'christmas');return !!a&&[q[2],...(q[4]||[])].some(x=>{const w=norm(x);return a===w||lev(a,w)<=Math.max(1,Math.floor(w.length/6))||(a.includes(w)&&a.length<=w.length+12)})}const a=norm(t),w=norm(word(q));return a===w||(w.length>=6&&lev(a,w)<=1)};
+const check=(t,q)=>{const a=norm(t),w=norm(word(q));return a===w||(w.length>=6&&lev(a,w)<=1)||(w.length>=5&&a.includes(w)&&a.length<=w.length+12)};
 
 function tone(f,d,t=0,type='triangle',v=.22){
   if(!sound)return;
@@ -335,13 +336,11 @@ function tone(f,d,t=0,type='triangle',v=.22){
   o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d+.05)}catch(e){}
 }
 const sBuzz=()=>{tone(660,.15);tone(990,.3,.12)};
-const sExpert=()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.25,i*.12,'square',.12));
 const sRight=()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.35,i*.09,'sine'));
 const sWrong=()=>{tone(220,.25,0,'sawtooth',.12);tone(165,.4,.2,'sawtooth',.12)};
 const sEnd=()=>[0,4,7,12].forEach((s,i)=>tone(523*2**(s/12),.5,i*.15,'sine'));
 
 function hintText(q,level){
-  if(isEx(q))return '<i>Hint: '+esc(q[5]||'')+'</i>';
   const [a,b]=q[2].split('|'),w=word(q);
   if(level>=2)return esc(a.toUpperCase())+' + '+'_ '.repeat(b.length).trim();
   return esc(w[0].toUpperCase())+' '+'_ '.repeat(w.length-1).trim()+' <i>('+w.length+' bogstaver)</i>';
@@ -353,33 +352,24 @@ function qrSvg(t){
   return `<svg viewBox="-2 -2 ${n+4} ${n+4}" shape-rendering="crispEdges" role="img" aria-label="QR-kode til spillet"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path d="${d}" fill="#111"/></svg>`;
 }
 const standings=list=>list.slice().sort((x,y)=>y.score-x.score);
-const kx=id=>`<button class="x" data-kick="${esc(id)}" aria-label="Fjern hold">✕</button>`;
-const pod=(list,me,kick)=>`<div class="pod">${standings(list).map(t=>`<div class="${t.id&&t.id===me?'me':''}"><span>${esc(t.name)}</span><span>${t.score} point${kick?kx(t.id):''}</span></div>`).join('')}</div>`;
+const pod=(list,me)=>`<div class="pod">${standings(list).map(t=>`<div class="${t.id&&t.id===me?'me':''}"><span>${esc(t.name)}</span><span>${t.score} point</span></div>`).join('')}</div>`;
 
 /* ---------------- quizmaster ---------------- */
 function render(){
   if(player)return renderPlayer();
   save();
-  const f={setup,play,end,lobby,pq,prev}[S.phase]||setup;
-  try{f()}catch(e){
-    console.error(e);meta.textContent='Noget gik galt';
-    main.innerHTML='<section class="tag"><h2 class="clue s">Ups – siden kunne ikke vises</h2><p class="sub">Tryk for at starte forfra. Holdene skal måske scanne QR-koden igen.</p><div class="row" style="margin-top:16px"><button class="b1 big" id="reset">Start forfra</button></div></section>';
-    $('reset').onclick=()=>{S=fresh();render()};return;
-  }
+  const f={setup,play,end,lobby,pq,prev,bet,fin,pbet}[S.phase]||setup;f();
   bc();
 }
 
 function setup(){
-  meta.textContent='Glædelig jul';
-  const pl=pool().length,nb=[...new Set([12,20,30].filter(n=>n<pl).concat(pl))],ph=S.mode==='phone';if(!nb.includes(S.n))S.n=nb.includes(20)?20:pl;
+  meta.textContent='Find ordet med dobbelt betydning';
+  if(!Array.isArray(S.cats))S.cats=CATS.slice();
+  const P0=pool().length,nb=[-10].concat([12,20].filter(n=>n<P0),[P0]),ph=S.mode==='phone';
   main.innerHTML=`<section class="tag">
   <span class="chip">Sådan spiller I</span>
   <h2 class="clue s">Gæt det sjove ord bag ledetråden</h2>
   <div class="ex">Ledetråd: <i>Honningproducentens arbejde</i> &nbsp;→&nbsp; svar: <b>Bierhverv</b> <span class="split">(bi + erhverv)</span></div>
-  <div class="field"><label>Spørgsmål</label><div class="seg" role="group">${[['ord','Ordnødder ('+WQ.length+')'],['aar','Året 2026 ('+YQ.length+')'],['tren','Træning ('+TQ.length+')'],['jul','Jul ('+JQ.length+')'],['mix','Blandet ('+Q.length+')']].map(([k,t])=>`<button data-pack="${k}" aria-pressed="${S.pack===k}">${t}</button>`).join('')}</div>
-    ${NOTES[S.pack]?'<p class="note">'+NOTES[S.pack]+'</p>':''}</div>
-  <div class="field"><label>Ekspertspørgsmål</label><div class="seg" role="group"><button data-ex="1" aria-pressed="${!!S.expert}">Til – hvert 5. spørgsmål</button><button data-ex="0" aria-pressed="${!S.expert}">Fra</button></div>
-    ${S.expert?'<p class="note">Hvert 5. spørgsmål er et svært ekspertspørgsmål uden svarmuligheder – fx en sangtitel oversat til dansk, en sang i emojis eller et filmcitat. Holdet skal selv finde svaret, så snak sammen! Det giver dobbelt point, og holdene får 1 minut.</p>':''}</div>
   <div class="field"><label>Spilleform</label><div class="seg" role="group">
     <button data-mode="local" aria-pressed="${!ph}">Én skærm med buzzere</button>
     <button data-mode="phone" aria-pressed="${ph}">Holdene svarer på telefonen</button></div>
@@ -387,41 +377,43 @@ function setup(){
   </div>
   ${ph?`<ol class="rules">
    <li>Hvert hold scanner QR-koden med én telefon og skriver sit eget holdnavn.</li>
-   <li>Spørgsmålet står på storskærmen og på telefonerne. Skriv svaret (eller tryk A–D) og send.</li>
-   <li>Hurtigste rigtige svar får 5 point, nr. 2 får 3, nr. 3 får 2, og alle andre rigtige svar får 1 point.</li>
-   <li>Der er ${DUR} sekunder pr. spørgsmål${S.expert?' – 1 minut til ekspertspørgsmål':''}. Halvvejs kommer et hint.</li>
+   <li>Spørgsmålet står på storskærmen og på telefonerne. I kan rette jeres svar, indtil tiden er gået eller I trykker «Lås svar».</li>
+   <li>Ved de korte spørgsmål får hurtigste rigtige svar 5 point, nr. 2 får 3, nr. 3 får 2, og alle andre rigtige svar får 1 point. Ved de lange spørgsmål tæller kun, hvor meget der er rigtigt.</li>
+   <li>Der er 40–90 sekunder pr. spørgsmål – mest til dem, holdet skal diskutere.</li>
+   <li>Der er ingen grænse for, hvor mange hold der kan være med.</li>
+   <li>Hvert 5. spørgsmål er ekstra svært: 60 sekunder og dobbelt point.</li>
+   ${S.fin!==false?'<li>Sidste spørgsmål er finalen: holdene satser point. Rigtigt svar giver indsatsen, forkert svar koster den.</li>':''}
   </ol>`:`<ol class="rules">
-   <li>Quizmasteren læser spørgsmålet højt.</li>
+   <li>Quizmasteren læser ledetråden højt.</li>
    <li>Det hold, der buzzer først (knappen eller tasten), må svare.</li>
    <li>Rigtigt svar giver 3 point. Hvert hint koster 1 point.</li>
    <li>Forkert svar: holdet er ude af den runde, og de andre kan buzze.</li>
+   <li>Hvert 5. spørgsmål er ekstra svært: 60 sekunder og dobbelt point.</li>
+   ${S.fin!==false?'<li>Sidste spørgsmål er finalen: holdene satser point. Rigtigt svar giver indsatsen, forkert svar koster den.</li>':''}
   </ol>
-  <div class="field"><label>Antal hold</label><div class="seg" role="group">${[2,3].map(n=>`<button data-nt="${n}" aria-pressed="${S.nt===n}">${n} hold</button>`).join('')}</div></div>
-  <div class="field"><label>Holdnavne</label><div class="names">${S.names.slice(0,S.nt).map((n,i)=>`<div><span class="dot" style="background:${COL[i]}"></span><input type="text" id="tn${i}" maxlength="24" value="${esc(n)}" aria-label="Navn på hold ${i+1}"></div>`).join('')}</div></div>`}
-  <div class="field"><label>Antal spørgsmål</label><div class="seg" role="group">${nb.map(n=>`<button data-n="${n}" aria-pressed="${S.n===n}">${n===pl?'Alle '+n:n}</button>`).join('')}</div></div>
+  <div class="field"><label>Antal hold (2–${MAXT})</label><div class="row"><button class="b2 stp" data-ntd="-1" aria-label="Færre hold" ${S.nt<=2?'disabled':''}>−</button><span class="ntv">${S.nt} hold</span><button class="b2 stp" data-ntd="1" aria-label="Flere hold" ${S.nt>=MAXT?'disabled':''}>+</button></div></div>
+  <div class="field"><label>Holdnavne</label><div class="names">${Array.from({length:S.nt},(_,i)=>S.names[i]||DEF[i]).map((n,i)=>`<div><span class="dot" style="background:${COL[i]}"></span><input type="text" id="tn${i}" maxlength="24" value="${esc(n)}" aria-label="Navn på hold ${i+1}"></div>`).join('')}</div><div class="row" style="margin-top:8px"><button class="b2" id="rn">Nulstil holdnavne</button></div></div>`}
+  <div class="field"><label>Kategorier</label><div class="seg" role="group">${CATS.map(c=>`<button data-cat="${esc(c)}" aria-pressed="${S.cats.includes(c)}">${esc(c)} (${Q.filter(q=>q[0]===c).length})</button>`).join('')}</div><p class="note">Tryk for at slå en kategori til eller fra. Spørgsmålene fordeles jævnt mellem de valgte.</p></div>
+  <div class="field"><label>Finale med satsning</label><div class="seg" role="group"><button data-fin="1" aria-pressed="${S.fin!==false}">Til</button><button data-fin="0" aria-pressed="${S.fin===false}">Fra</button></div></div>
+  <div class="field"><label>Antal spørgsmål</label><div class="seg" role="group">${nb.map(n=>`<button data-n="${n}" aria-pressed="${n<0?S.n<0:n===P0?S.n>=P0:S.n===n}">${n<0?'Ca. 10 min':n===P0?'Alle '+n:n}</button>`).join('')}</div><p class="note">${S.n<0?'Quizzen vælger en blanding af korte spørgsmål og spørgsmål, holdet skal diskutere – cirka 10 minutter i alt.':'Anslået tid: cirka '+estMin()+' minutter.'}</p></div>
   <div class="row" style="margin-top:22px"><button class="b1 big" id="start" ${ph&&!room?'disabled':''}>${ph?'Åbn for holdene':'Start quizzen'}</button></div>
   </section>`;
-  main.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{keepNames();S.expert=b.dataset.ex==='1';render()});
-  main.querySelectorAll('[data-pack]').forEach(b=>b.onclick=()=>{keepNames();S.pack=b.dataset.pack;render()});
   main.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{keepNames();S.mode=b.dataset.mode;render()});
-  main.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>{keepNames();S.nt=+b.dataset.nt;render()});
-  main.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{keepNames();S.n=+b.dataset.n;render()});
+  main.querySelectorAll('[data-ntd]').forEach(b=>b.onclick=()=>{keepNames();S.nt=Math.max(2,Math.min(MAXT,S.nt+ +b.dataset.ntd));render()});
+  {const rn=$('rn');if(rn)rn.onclick=()=>{S.names=DEF.slice();render()}}
+  main.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{keepNames();S.n=+b.dataset.n===P0?999:+b.dataset.n;render()});
+  main.querySelectorAll('[data-fin]').forEach(b=>b.onclick=()=>{keepNames();S.fin=b.dataset.fin==='1';render()});
+  main.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{keepNames();const c=b.dataset.cat,on=S.cats.includes(c);if(on&&S.cats.length===1)return;S.cats=on?S.cats.filter(x=>x!==c):S.cats.concat(c);render()});
   $('start').onclick=()=>{keepNames();if(ph){S.phase='lobby';S.gid='';tone(523,.2);render()}else start()};
 }
 function keepNames(){for(let i=0;i<S.nt;i++){const el=$('tn'+i);if(el)S.names[i]=el.value.trim()||DEF[i]}}
 
 // ----- én skærm
 function start(){
-  S.teams=Array.from({length:S.nt},(_,i)=>({name:S.names[i],score:0}));
-  S.order=buildOrder();newQ();S.qStart=Date.now();
-  Object.assign(S,{phase:'play',qi:0,hints:0,buzz:null,locked:[],rev:false,won:null});hist=[];
+  S.teams=Array.from({length:S.nt},(_,i)=>({name:S.names[i]||DEF[i],score:0}));
+  S.order=pick();
+  Object.assign(S,{phase:'play',qi:0,hints:0,buzz:null,locked:[],rev:false,won:null,qStart:Date.now(),dur:durFor(0)});hist=[];
   tone(523,.2);render();
-}
-function newQ(){S.perm=shuffle([0,1,2,3]);S.hide=shuffle([1,2,3]).slice(0,2)}
-function opts(q,host){
-  if(!isMC(q))return '';
-  const hid=(host?S.hints>=1:S.hintShown)&&!S.rev&&S.phase!=='prev';
-  return `<div class="opts">${S.perm.map((i,k)=>`<div class="opt ${(S.rev||S.phase==='prev')&&i===0?'right':''} ${hid&&S.hide.includes(i)?'gone':''}"><span>${LET[k]}</span>${esc(q[2][i])}</div>`).join('')}</div>`;
 }
 function snap(){hist.push(JSON.stringify(S));if(hist.length>40)hist.shift()}
 function buzz(i){
@@ -433,12 +425,47 @@ function wrong(){
   if(S.buzz===null)return;snap();S.locked.push(S.buzz);S.buzz=null;sWrong();
   if(S.locked.length>=S.nt)S.rev=true;render();
 }
-function hint(){const q=Q[S.order[S.qi]];if(S.rev||S.hints>=(isMC(q)||isEx(q)?1:2))return;snap();S.hints++;tone(440,.15,0,'sine');render()}
+function hint(){if(S.rev||S.hints>=2||Q[S.order[S.qi]][5])return;snap();S.hints++;tone(440,.15,0,'sine');render()}
 function reveal(){if(S.rev)return;snap();S.rev=true;S.buzz=null;render()}
 function next(){
-  snap();S.qi++;newQ();Object.assign(S,{hints:0,buzz:null,locked:[],rev:false,won:null,qStart:Date.now()});if(S.qi<S.order.length&&curEx())sExpert();
+  snap();S.qi++;Object.assign(S,{hints:0,buzz:null,locked:[],rev:false,won:null,qStart:Date.now(),dur:durFor(S.qi)});
   if(S.qi>=S.order.length){S.phase='end';sEnd()}
+  else if(isFinal(S.qi)){S.phase='bet';S.bets=S.teams.map(()=>0);S.fres=S.teams.map(()=>null);S.frev=false;tone(392,.3,0,'sine');tone(523,.4,.2,'sine')}
   render();
+}
+function bet(){
+  const q=Q[S.order[S.qi]];
+  meta.textContent='Finalen';
+  main.innerHTML=`<section class="tag"><span class="chip">Finale</span>
+    <h2 class="clue s">Hvor meget tør I satse?</h2>
+    <p class="sub">Finalens kategori er <b>${esc(q[0])}</b>. Hvert hold satser fra 0 til alle sine point. Rigtigt svar giver indsatsen, forkert svar koster den.</p></section>
+  <section class="teams ${S.nt>4?'many':''}" style="grid-template-columns:${S.nt<=4?`repeat(${S.nt},minmax(0,1fr))`:'repeat(auto-fill,minmax(min(100%,160px),1fr))'}">
+    ${S.teams.map((t,i)=>`<div class="team" style="--c:${COL[i]}"><span class="tname">${esc(t.name)}</span><span class="sub" style="color:var(--mute)">${t.score} point</span>
+      <div class="bet">${S.bets[i]||0}</div>
+      <div class="badj"><button data-bet="${i}" data-d="-10">−10</button><button data-bet="${i}" data-d="-1">−1</button><button data-bet="${i}" data-d="1">+1</button><button data-bet="${i}" data-d="10">+10</button><button data-bet="${i}" data-d="all">Alt</button></div></div>`).join('')}
+  </section>
+  <section class="host"><button class="b1 big" id="fgo">Vis finalespørgsmålet →</button></section>
+  <div class="small"><button class="b2" id="undo" ${hist.length?'':'disabled'}>Fortryd</button><button class="b2" id="quit">Afslut spillet</button></div>`;
+  main.querySelectorAll('[data-bet]').forEach(b=>b.onclick=()=>{const i=+b.dataset.bet,mx=S.teams[i].score;S.bets[i]=b.dataset.d==='all'?mx:Math.max(0,Math.min(mx,(S.bets[i]||0)+ +b.dataset.d));render()});
+  $('fgo').onclick=()=>{snap();Object.assign(S,{phase:'fin',frev:false,qStart:Date.now(),dur:75});tone(523,.2);render()};
+  bind();
+}
+function fin(){
+  const q=Q[S.order[S.qi]];
+  meta.textContent='Finalen';
+  main.innerHTML=`<section class="tag">
+    <div class="row between"><span class="row"><span class="chip">Finale</span><span class="chip" style="background:var(--gold);color:#1d1a16">${esc(q[0])}</span></span>${S.frev?'':`<span class="cd" id="cd">${left()}</span>`}</div>
+    <h2 class="clue">${esc(q[1])}</h2>${itemsHtml(q)}
+    ${S.frev?answerBox(q)+`<p class="sub" style="margin-top:14px;font-weight:800">Hvem svarede rigtigt?</p>`+S.teams.map((t,i)=>`<div class="frow"><b>${esc(t.name)} <span class="sub">(satser ${S.bets[i]||0})</span></b>
+      <button class="${S.fres[i]===true?'ok':'b2'}" data-fr="${i}" data-v="1">✓ Rigtigt</button><button class="${S.fres[i]===false?'no':'b2'}" data-fr="${i}" data-v="0">✗ Forkert</button></div>`).join('')
+    :`<p class="sub" style="margin-top:10px">${subFor(q)} Alle hold skriver deres svar på et stykke papir.</p>`}
+  </section>
+  <section class="host">${S.frev?`<button class="b1 big" id="fend">Se vinderen →</button>`:`<button class="b1 big" id="frev">Vis svaret</button>`}</section>
+  <div class="small"><button class="b2" id="undo" ${hist.length?'':'disabled'}>Fortryd</button><button class="b2" id="quit">Afslut spillet</button></div>`;
+  const fr=$('frev');if(fr)fr.onclick=()=>{snap();S.frev=true;tone(660,.2);render()};
+  main.querySelectorAll('[data-fr]').forEach(b=>b.onclick=()=>{S.fres[+b.dataset.fr]=b.dataset.v==='1';render()});
+  const fe=$('fend');if(fe)fe.onclick=()=>{snap();S.teams.forEach((t,i)=>{const b=S.bets[i]||0;t.score=Math.max(0,t.score+(S.fres[i]?b:-b))});S.phase='end';sEnd();render()};
+  bind();
 }
 function undo(){if(hist.length){S=JSON.parse(hist.pop());render()}}
 
@@ -446,19 +473,19 @@ function play(){
   const q=Q[S.order[S.qi]];
   meta.textContent=`Spørgsmål ${S.qi+1} af ${S.order.length}`;
   let host;
-  if(S.rev)host=`<div class="now">${S.won!==null?esc(S.teams[S.won].name)+' får '+pts()+' point':'Ingen point i denne runde'}</div>
-    <button class="b1" id="next">${S.qi+1<S.order.length?'Næste spørgsmål →':'Se vinderen →'}</button>`;
+  if(S.rev)host=`${S.won!==null?`<div class="now" style="color:${COL[S.won]};font-size:clamp(26px,4vw,38px)">${esc(ros(S.order[S.qi]+'-'+S.won))}</div>`:''}<div class="now">${S.won!==null?esc(S.teams[S.won].name)+' får '+pts()+' point':'Ingen point i denne runde'}</div>
+    <button class="b1" id="next">${nextLbl()}</button>`;
   else if(S.buzz!==null)host=`<div class="now" style="color:${COL[S.buzz]}">${esc(S.teams[S.buzz].name)} svarer!</div>
     <button class="ok" id="right">Rigtigt (+${pts()})</button><button class="no" id="wrong">Forkert</button>`;
-  else host=(isEx(q)?`<button class="b2" id="hint" ${S.hints>=1?'disabled':''}>${S.hints?'Ikke flere hints':'Hint: et lille praj (−2 point)'}</button>`:isMC(q)?`<button class="b2" id="hint" ${S.hints>=1?'disabled':''}>${S.hints?'Ikke flere hints':'Hint: fjern to forkerte (−1 point)'}</button>`:`<button class="b2" id="hint" ${S.hints>=2?'disabled':''}>${S.hints===0?'Hint: første bogstav (−1 point)':S.hints===1?'Hint: første del af ordet (−1 point)':'Ikke flere hints'}</button>`)+`
+  else host=`<button class="b2" id="hint" ${S.hints>=2||q[5]?'disabled':''}>${q[5]?'Ingen hints her':S.hints===0?'Hint: første bogstav (−1 point)':S.hints===1?'Hint: første del af ordet (−1 point)':'Ikke flere hints'}</button>
     <button class="b2" id="reveal">Vis svaret</button>`;
   main.innerHTML=`<section class="tag">
-    <div class="row between">${exChip(q)}${isEx(q)&&!S.rev?`<span class="cd" id="lcd">${Math.max(0,Math.ceil((S.qStart+60000-Date.now())/1000))}</span>`:`<span class="sub" style="font-weight:800">Værdi: ${pts()} point</span>`}</div>
-    <h2 class="clue">${esc(q[1])}</h2>
-    ${S.hints&&!S.rev&&!isMC(q)?`<p class="hint">${hintText(q,S.hints)}</p>`:''}${opts(q,true)}
-    ${S.rev?answerBox(q):isMC(q)?'':`<p class="sub" style="margin-top:10px">Hvilket ord betyder både det her – og noget helt andet?</p>`}
+    <div class="row between"><span class="row"><span class="chip">${esc(q[0])}</span>${isHard(S.qi)?HCHIP:''}</span><span class="row"><span class="sub" style="font-weight:800">Værdi: ${pts()} point</span>${isHard(S.qi)&&!S.rev?`<span class="cd" id="cd">${left()}</span>`:''}</span></div>
+    <h2 class="clue">${esc(q[1])}</h2>${itemsHtml(q)}
+    ${S.hints&&!S.rev&&!q[5]?`<p class="hint">${hintText(q,S.hints)}</p>`:''}
+    ${S.rev?answerBox(q):`<p class="sub" style="margin-top:10px">${subFor(q)}</p>`}
   </section>
-  <section class="teams" style="grid-template-columns:repeat(${S.nt},minmax(0,1fr))">
+  <section class="teams ${S.nt>4?'many':''}" style="grid-template-columns:${S.nt<=4?`repeat(${S.nt},minmax(0,1fr))`:'repeat(auto-fill,minmax(min(100%,160px),1fr))'}">
     ${S.teams.map((t,i)=>`<div class="team ${S.buzz===i?'on':''} ${S.locked.includes(i)&&!S.rev?'out':''}" style="--c:${COL[i]}">
       <div class="row between"><span class="tname">${esc(t.name)}</span><span class="adj"><button data-adj="${i}" data-d="-1" aria-label="Træk et point fra ${esc(t.name)}">−</button><button data-adj="${i}" data-d="1" aria-label="Giv ${esc(t.name)} et point">+</button></span></div>
       <div class="score">${t.score}</div>
@@ -470,14 +497,13 @@ function play(){
   <p class="mute">Taster: ${KEYS.slice(0,S.nt).join(' / ')} buzz · R rigtigt · F forkert · H hint · S vis svar · Enter næste</p>`;
   bind();
 }
-const answerBox=q=>`<div class="ans"><b>${esc(word(q))}</b><p>${esc(q[3])}</p></div>`;
+const answerBox=q=>{const t=q[5]&&q[5].t;if(t==='multi'||t==='year')return `<div class="ans"><ol class="items">${q[5].items.map((x,i)=>`<li><b>${i+1}</b>${esc(x[0])}<br><span class="split">${esc(String(t==='multi'?q[5].opts[x[1]]:x[1]))}</span></li>`).join('')}</ol><p>${esc(q[3])}</p></div>`;return `<div class="ans"><b>${esc(shown(q))}</b><p>${esc(q[3])}</p></div>`};
 function bind(){
   const on=(id,f)=>{const el=$(id);if(el)el.onclick=f};
   on('next',next);on('right',right);on('wrong',wrong);on('hint',hint);on('reveal',reveal);on('undo',undo);
   on('snd',()=>{sound=!sound;render()});
   on('quit',()=>{snap();S.phase='end';render()});
   on('pnext',pNext);on('preveal',pReveal);on('pmore',()=>{S.dur+=15;render()});
-  bindKick();
   main.querySelectorAll('[data-buzz]').forEach(b=>b.onclick=()=>buzz(+b.dataset.buzz));
   main.querySelectorAll('[data-adj]').forEach(b=>b.onclick=()=>{snap();const t=S.teams[+b.dataset.adj];t.score=Math.max(0,t.score+ +b.dataset.d);render()});
   main.querySelectorAll('[data-tog]').forEach(b=>b.onclick=()=>{const r=S.res[S.qi][+b.dataset.tog];r.ok=!r.ok;render()});
@@ -485,26 +511,32 @@ function bind(){
 
 // ----- telefoner
 const left=()=>Math.max(0,Math.ceil((S.qStart+S.dur*1000-Date.now())/1000));
-function scored(list,k=S.qi){const x=isEx(Q[S.order[k]])?2:1,m=new Map();(list||[]).filter(r=>r.ok).sort((a,b)=>a.at-b.at).forEach((r,i)=>m.set(r.tid,(SPEED[i]??1)*x));return m}
-function totals(){const t={};for(const id in S.pteams)t[id]=0;for(const k in S.res)scored(S.res[k],+k).forEach((p,id)=>t[id]=(t[id]||0)+p);return t}
-const pList=()=>{const t=totals();return Object.entries(S.pteams).map(([id,v])=>({id,name:v.name,score:t[id]||0}))};
-const answered=()=>new Set((S.res[S.qi]||[]).map(r=>r.tid));
-function pBegin(){S.order=buildOrder();S.gid=rid();S.res={};S.qi=0;pAsk()}
-function pAsk(){newQ();Object.assign(S,{phase:'pq',qStart:Date.now(),dur:curEx()?60:DUR,hintShown:false});S.res[S.qi]=[];curEx()?sExpert():tone(523,.2);render()}
+function scored(list,k=S.qi){if(isFinal(+k)){const m=new Map();for(const t in S.pbets){const b=S.pbets[t];if(!b)continue;const r=(list||[]).find(x=>x.tid===t);m.set(t,r&&r.ok?b:-b)}return m}
+  const q=Q[S.order[+k]],x=isHard(+k)?2:1,m=new Map();if(!q)return m;
+  if(isSpeed(q)){(list||[]).filter(r=>r.ok).sort((a,b)=>a.at-b.at).forEach((r,i)=>m.set(r.tid,(SPEED[i]??1)*x));return m}
+  const part=/order|multi|year/.test(q[5].t);(list||[]).forEach(r=>{const p=part?grade(q,r.text).pts:(r.ok?4:0);if(p)m.set(r.tid,p*x)});return m}
+function totals(){const t={};for(const id in S.pteams)t[id]=0;for(const k in S.res)scored(S.res[k],k).forEach((p,id)=>t[id]=(t[id]||0)+p);return t}
+const pList=()=>{const t=totals();return Object.entries(S.pteams).map(([id,v])=>({id,name:v.name,score:Math.max(0,t[id]||0)}))};
+const answered=()=>new Set((S.res[S.qi]||[]).filter(r=>r.lock).map(r=>r.tid));
+function clearTeams(r=true){S.lid=rid();S.pteams={};S.res={};S.kick=[];online=new Set();if(r)render()}
+function pBegin(){S.order=pick();S.pbets={};S.gid=rid();S.res={};S.qi=0;pAsk()}
+function pAsk(){Object.assign(S,{phase:'pq',qStart:Date.now(),dur:durFor(S.qi),hintShown:false});S.res[S.qi]=[];tone(523,.2);render()}
 function pReveal(){if(S.phase!=='pq')return;S.phase='prev';(S.res[S.qi].some(r=>r.ok)?sRight:sWrong)();render()}
-function pNext(){S.qi++;if(S.qi>=S.order.length){S.phase='end';sEnd();render()}else pAsk()}
-
-function kick(tid){
-  if(!S.kicked.includes(tid))S.kicked.push(tid);delete S.pteams[tid];online.delete(tid);
-  for(const k in S.res)S.res[k]=S.res[k].filter(r=>r.tid!==tid);
-  if(S.phase==='pq'){const ids=[...online].filter(id=>S.pteams[id]);if(ids.length&&ids.every(id=>answered().has(id)))return pReveal()}
-  render();
+function pNext(){S.qi++;if(S.qi>=S.order.length){S.phase='end';sEnd();render()}else if(isFinal(S.qi)){S.phase='pbet';S.pbets={};tone(392,.3,0,'sine');tone(523,.4,.2,'sine');render()}else pAsk()}
+function pbet(){
+  const q=Q[S.order[S.qi]],tot=totals(),ids=Object.keys(S.pteams);
+  meta.textContent='Finalen';
+  main.innerHTML=`<section class="tag"><span class="chip">Finale</span>
+    <h2 class="clue s">Holdene satser nu</h2>
+    <p class="sub">Finalens kategori er <b>${esc(q[0])}</b>. Hvert hold satser fra 0 til alle sine point på telefonen. Rigtigt svar giver indsatsen, forkert svar koster den. Hold, der ikke satser, satser 0.</p>
+    <p class="big-msg">${ids.filter(id=>id in S.pbets).length} af ${ids.length} hold har satset</p>
+    <div class="plist">${ids.map(id=>`<span class="pt ${id in S.pbets?'done':''}">${esc(S.pteams[id].name)} · ${tot[id]||0} p</span>`).join('')}</div></section>
+  <section class="host"><button class="b1 big" id="pfgo">Start finalen →</button></section>
+  <div class="small"><button class="b2" id="snd">Lyd: ${sound?'til':'fra'}</button><button class="b2" id="quit">Afslut spillet</button></div>`;
+  $('pfgo').onclick=pAsk;
+  bind();
 }
-function bindKick(){main.querySelectorAll('[data-kick]').forEach(b=>b.onclick=()=>{
-  if(b.dataset.sure)return kick(b.dataset.kick);
-  b.dataset.sure='1';b.textContent='Fjern?';b.classList.add('sure');
-  setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='✕';b.classList.remove('sure')}},3000);
-})}
+
 function lobby(){
   meta.textContent='Holdene melder sig';
   const ids=Object.keys(S.pteams);
@@ -513,43 +545,47 @@ function lobby(){
       <p class="link">${esc(playUrl())}</p><div class="row" style="margin-top:8px"><button class="b2" id="copy">Kopiér link</button></div></div>
     <div><span class="chip">Scan og vær med</span>
       <h2 class="clue s">Ét hold = én telefon</h2>
-      <p class="sub">Scan koden, skriv jeres holdnavn og vent. Ingen login – telefonerne skal bare have internet. Hold denne side åben under hele spillet.</p>
-      <p class="sub" style="margin-top:8px;font-weight:800">${nConn} ${nConn===1?'telefon':'telefoner'} forbundet</p>
+      <p class="sub">Scan koden, skriv jeres holdnavn og vent. Der kræves intet login, og det virker på både wifi og mobilnet. Hold denne side åben under spillet.</p>
       <p class="big-msg">${ids.length?ids.length+(ids.length===1?' hold er klar':' hold er klar'):'Venter på det første hold…'}</p>
-      <div class="plist">${ids.map(id=>`<span class="pt ${online.has(id)?'':'off'}">${esc(S.pteams[id].name)}${kx(id)}</span>`).join('')}</div>
-      <div class="row" style="margin-top:22px"><button class="b1 big" id="go" ${ids.length?'':'disabled'}>Start quizzen</button><button class="b2" id="back">Tilbage</button></div>
+      <div class="plist">${ids.map(id=>`<span class="pt ${online.has(id)?'':'off'}">${esc(S.pteams[id].name)}<button class="x" data-kick="${esc(id)}" aria-label="Fjern ${esc(S.pteams[id].name)}">×</button></span>`).join('')}</div>
+      <div class="row" style="margin-top:22px"><button class="b1 big" id="go" ${ids.length?'':'disabled'}>Start quizzen</button><button class="b2" id="back">Tilbage</button>${ids.length?'<button class="b2" id="clr">Fjern alle hold</button>':''}</div>
     </div></div></section>`;
-  $('go').onclick=pBegin;bindKick();
+  $('go').onclick=pBegin;
   $('back').onclick=()=>{S.phase='setup';render()};
+  const clr=$('clr');if(clr)clr.onclick=()=>clearTeams();
+  main.querySelectorAll('[data-kick]').forEach(b=>b.onclick=()=>{const t=b.dataset.kick;delete S.pteams[t];S.kick=(S.kick||[]).concat(t);render()});
   $('copy').onclick=e=>{navigator.clipboard?.writeText(playUrl()).then(()=>{e.target.textContent='Kopieret'},()=>{e.target.textContent='Kunne ikke kopiere'})};
 }
 function pq(){
-  const q=Q[S.order[S.qi]],done=answered(),ids=Object.keys(S.pteams);
+  const q=Q[S.order[S.qi]],list=S.res[S.qi]||[],lk=new Set(list.filter(r=>r.lock).map(r=>r.tid)),dr=new Set(list.filter(r=>!r.lock).map(r=>r.tid)),ids=Object.keys(S.pteams),l=left();
   meta.textContent=`Spørgsmål ${S.qi+1} af ${S.order.length}`;
   main.innerHTML=`<section class="tag">
-    <div class="row between">${exChip(q)}<span class="cd" id="cd">${left()}</span></div>
-    <h2 class="clue">${esc(q[1])}</h2>
-    ${isMC(q)?opts(q,false):''}
-    ${isMC(q)?`<p class="sub" style="margin-top:10px">Vælg A, B, C eller D på telefonen.${S.hintShown?'':' Om '+Math.ceil(S.dur/2)+' sekunder forsvinder to forkerte svar.'}</p>`:S.hintShown?`<p class="hint">${hintText(q,1)}</p>`:`<p class="sub" style="margin-top:10px">Skriv svaret på telefonen. Hint om ${Math.ceil(S.dur/2)} sekunder.</p>`}
-    <p class="big-msg">${done.size} af ${ids.length} hold har svaret</p>
-    <div class="plist">${ids.map(id=>`<span class="pt ${done.has(id)?'done':''}">${esc(S.pteams[id].name)}${kx(id)}</span>`).join('')}</div>
+    <div class="row between"><span class="row">${isFinal(S.qi)?'<span class="chip">Finale</span>':''}<span class="chip">${esc(q[0])}</span>${isHard(S.qi)?HCHIP:''}</span><span class="cd ${l<=10?'low':''}" id="cd">${l}</span></div>
+    <div class="tbar ${l<=10?'low':''}"><i id="tb" style="width:${Math.min(100,100*l/S.dur)}%"></i></div>
+    <h2 class="clue">${esc(q[1])}</h2>${itemsHtml(q)}
+    ${q[5]?`<p class="sub" style="margin-top:10px">${subFor(q)} Svar på telefonen.</p>`:S.hintShown?`<p class="hint">${hintText(q,1)}</p>`:`<p class="sub" style="margin-top:10px">Skriv svaret på telefonen. Hint om ${Math.ceil(S.dur/2)} sekunder.</p>`}
+    <p class="big-msg">${lk.size} af ${ids.length} hold har låst${dr.size?` · ${dr.size} er i gang`:''}</p>
+    <div class="plist">${ids.map(id=>`<span class="pt ${lk.has(id)?'done':dr.has(id)?'draft':''}">${lk.has(id)?'✓ ':''}${esc(S.pteams[id].name)}</span>`).join('')}</div>
   </section>
   <section class="host"><button class="b1" id="preveal">Vis svaret nu</button><button class="b2" id="pmore">+15 sekunder</button></section>
   <div class="small"><button class="b2" id="snd">Lyd: ${sound?'til':'fra'}</button><button class="b2" id="quit">Afslut spillet</button></div>`;
   bind();
 }
 function prev(){
-  const q=Q[S.order[S.qi]],list=(S.res[S.qi]||[]).slice().sort((a,b)=>a.at-b.at),m=scored(list),all=S.res[S.qi];
+  const q=Q[S.order[S.qi]],list=(S.res[S.qi]||[]).slice().sort((a,b)=>a.at-b.at),m=scored(list),all=S.res[S.qi],t=q[5]&&q[5].t,part=/order|multi|year/.test(t||''),sp=isSpeed(q);
+  const best=part?list.filter(r=>(m.get(r.tid)||0)>0).sort((a,b)=>(m.get(b.tid)||0)-(m.get(a.tid)||0))[0]:list.find(r=>r.ok);
+  const fp=v=>v>0?'+'+v:v<0?'−'+(-v):'0';
   meta.textContent=`Spørgsmål ${S.qi+1} af ${S.order.length}`;
   main.innerHTML=`<section class="tag">
-    <div class="row between">${exChip(q)}<span class="sub" style="font-weight:800">${esc(q[1])}</span></div>
-    ${opts(q,false)}${answerBox(q)}
-    <div class="res">${list.length?list.map((r,i)=>`<div><span>${i+1}.</span><b>${esc(S.pteams[r.tid]?.name||'Hold')}</b><em>«${esc(shown(q,r.text))}»</em><span class="tm">${(r.at/1000).toFixed(1).replace('.',',')} s</span>
-      <button class="${r.ok?'ok':'no'}" data-tog="${all.indexOf(r)}" aria-label="Skift rigtigt eller forkert">${r.ok?'✓ Rigtigt':'✗ Forkert'}</button><span class="p">${r.ok?'+'+m.get(r.tid):'0'}</span></div>`).join(''):'<p class="sub">Ingen hold nåede at svare.</p>'}</div>
-    <p class="note" style="margin-top:8px">Tryk på Rigtigt/Forkert for at rette, hvis et svar er stavet lidt forkert.</p>
+    <div class="row between"><span class="chip">${esc(q[0])}</span><span class="sub" style="font-weight:800">${esc(q[1])}</span></div>
+    ${answerBox(q)}
+    ${best?`<p class="big-msg" style="color:var(--green)">${esc(S.pteams[best.tid]?.name||'Hold')}: ${esc(ros(S.gid+S.qi+best.tid))}</p>`:''}
+    <div class="res">${list.length?list.map((r,i)=>{const g=grade(q,r.text),v=m.get(r.tid)||0;return `<div><span>${i+1}.</span><b>${esc(S.pteams[r.tid]?.name||'Hold')}</b><em>${t==='multi'||t==='year'?`${g.n} af ${g.tot} helt rigtige`:'«'+esc(r.text)+'»'}</em><span class="tm">${sp?(r.at/1000).toFixed(1).replace('.',',')+' s':''}</span>
+      ${part?`<span class="pp">${t==='order'?g.n+'/'+g.tot+' på plads':''}</span>`:`<button class="${r.ok?'ok':'no'}" data-tog="${all.indexOf(r)}" aria-label="Skift rigtigt eller forkert">${r.ok?'✓ Rigtigt':'✗ Forkert'}</button>`}<span class="p">${fp(v)}</span></div>`}).join(''):'<p class="sub">Ingen hold nåede at svare.</p>'}</div>
+    <p class="note" style="margin-top:8px">${t==='order'?'1 point pr. ord på den rigtige plads, +1 hvis alle er rigtige.':t==='multi'?'1 point pr. rigtigt svar, +1 hvis alle er rigtige.':t==='year'?'1 point pr. rigtigt «i år / ikke i år», +2 for præcist årstal og +1 hvis årstallet er ét år ved siden af.':'Tryk på Rigtigt/Forkert for at rette, hvis et svar er stavet lidt forkert.'}</p>
   </section>
-  <section class="host"><button class="b1 big" id="pnext">${S.qi+1<S.order.length?'Næste spørgsmål →':'Se vinderen →'}</button></section>
-  <section class="tag"><span class="chip">Stillingen</span>${pod(pList(),null,true)}</section>
+  <section class="host"><button class="b1 big" id="pnext">${nextLbl()}</button></section>
+  <section class="tag"><span class="chip">Stillingen</span>${pod(pList())}</section>
   <div class="small"><button class="b2" id="snd">Lyd: ${sound?'til':'fra'}</button><button class="b2" id="quit">Afslut spillet</button></div>`;
   bind();
 }
@@ -562,31 +598,36 @@ function end(){
     <span class="chip">${winners.length>1?'Uafgjort!':'Glædelig jul'}</span>
     <h2 class="clue">${!r.length?'Ingen hold':winners.length>1?winners.map(t=>esc(t.name)).join(' og ')+' deler sejren':esc(r[0].name)+' vinder!'}</h2>
     ${pod(list)}
-    <details><summary>Se alle svarene fra spillet</summary><div class="recap">${played.map(i=>`<p><b>${esc(word(Q[i]))}</b> – ${esc(Q[i][1])}</p>`).join('')}</div></details>
+    <details><summary>Se alle ordene fra spillet</summary><div class="recap">${played.map(i=>`<p><b>${esc(shown(Q[i]))}</b> – ${esc(Q[i][1])}</p>`).join('')}</div></details>
     <div class="row" style="margin-top:20px"><button class="b1" id="again">Spil igen med nye ord</button><button class="b2" id="new">Ny opsætning</button>${!ph&&hist.length?'<button class="b2" id="undo">Fortryd</button>':''}</div>
   </section>`;
   $('again').onclick=()=>ph?pBegin():start();
-  $('new').onclick=()=>{S.phase='setup';render()};
+  $('new').onclick=()=>{if(ph)clearTeams(false);S.phase='setup';render()};
   const u=$('undo');if(u)u.onclick=undo;
 }
 
 function pub(){
-  const o={kick:S.kicked.slice(-60),g:S.gid,p:S.phase,qi:S.qi,n:S.order.length,sc:pList().sort((a,b)=>b.score-a.score).slice(0,30).map(t=>({t:t.id,n:t.name,s:t.score}))};
-  if(S.phase==='pq'||S.phase==='prev'){const q=Q[S.order[S.qi]];Object.assign(o,{cat:q[0]+(isEx(q)?' · dobbelt point':''),ex:isEx(q)?1:0,clue:q[1],left:left(),done:[...answered()]});if(isMC(q))o.opts=S.perm.map(i=>({i,t:q[2][i],x:S.hintShown&&S.hide.includes(i)?1:0}));else if(S.hintShown)o.hint=hintText(q,1);
-    if(S.phase==='prev'){const m=scored(S.res[S.qi]);Object.assign(o,{ans:word(q),exp:q[3],res:S.res[S.qi].map(r=>({t:r.tid,ok:r.ok,p:m.get(r.tid)||0}))})}}
+  const o={lid:S.lid||'',kick:S.kick||[],g:S.gid,p:S.phase,qi:S.qi,n:S.order.length,sc:pList().sort((a,b)=>b.score-a.score).slice(0,30).map(t=>({t:t.id,n:t.name,s:t.score}))};
+  if(S.phase==='pbet'){const q=Q[S.order[S.qi]];Object.assign(o,{cat:q[0],bets:Object.keys(S.pbets)})}
+  if(S.phase==='pq'||S.phase==='prev'){const q=Q[S.order[S.qi]];if(q[5])Object.assign(o,{items:q[5].items.map(x=>Array.isArray(x)?x[0]:x),kind:q[5].t,opts:q[5].opts||null});o.dur=S.dur;Object.assign(o,{fin:isFinal(S.qi),hard:isHard(S.qi),cat:q[0],clue:q[1],left:left(),done:[...answered()]});if(S.hintShown&&!q[5])o.hint=hintText(q,1);
+    if(S.phase==='prev'){const m=scored(S.res[S.qi]);if(q[5])o.mk=q[5].items.map(x=>Array.isArray(x)?x[1]:null);Object.assign(o,{ans:shown(q),exp:q[3],res:S.res[S.qi].map(r=>({t:r.tid,ok:r.ok,p:m.get(r.tid)||0}))})}}
   return o;
 }
-function bc(){if(room&&!player&&S.mode==='phone'&&['lobby','pq','prev','end'].includes(S.phase))room.emit('state',pub()).catch(()=>{})}
+function bc(){if(room&&!player&&S.mode==='phone'&&['lobby','pq','prev','end','pbet'].includes(S.phase))room.emit('state',pub()).catch(()=>{})}
 
 function onPeersHost(ch){
   if(player)return;let changed=false;online=new Set();
   for(const p of ch.peers){
     const pr=p.presence||{};if(pr.role!=='team'||typeof pr.tid!=='string')continue;
-    const tid=pr.tid.slice(0,24),name=String(pr.name||'').trim().slice(0,24)||'Hold';if(S.kicked.includes(tid))continue;online.add(tid);
+    if((S.kick||[]).includes(pr.tid.slice(0,24))||(S.lid&&pr.lid!==S.lid))continue;
+    const tid=pr.tid.slice(0,24),name=String(pr.name||'').trim().slice(0,24)||'Hold';online.add(tid);
     if(!S.pteams[tid]||S.pteams[tid].name!==name){S.pteams[tid]={name};changed=true}
+    const bt=pr.bet;
+    if(S.phase==='pbet'&&bt&&bt.g===S.gid&&bt.q===S.qi){const v=Math.max(0,Math.min(totals()[tid]||0,Math.floor(+bt.v||0)));if(S.pbets[tid]!==v){S.pbets[tid]=v;changed=true}}
     const a=pr.ans;
-    if(S.phase==='pq'&&a&&a.g===S.gid&&a.q===S.qi&&left()>0&&!answered().has(tid)){
-      const text=String(a.text||'').slice(0,60);S.res[S.qi].push({tid,text,at:Date.now()-S.qStart,ok:check(text,Q[S.order[S.qi]])});changed=true;tone(880,.08,0,'sine',.12);
+    if(S.phase==='pq'&&a&&a.g===S.gid&&a.q===S.qi&&left()>0){
+      const text=String(a.text||'').slice(0,80),lk=!!a.lock,list=S.res[S.qi];let r=list.find(x=>x.tid===tid);
+      if(!r||(!r.lock&&(r.text!==text||lk))){const g=grade(Q[S.order[S.qi]],text);if(!r){r={tid};list.push(r)}Object.assign(r,{text,at:Date.now()-S.qStart,ok:g.ok,lock:lk});changed=true;if(lk)tone(880,.08,0,'sine',.12)}
     }
   }
   if(S.phase==='pq'&&changed){const ids=[...online];if(ids.length&&ids.every(id=>answered().has(id)))return pReveal()}
@@ -595,74 +636,100 @@ function onPeersHost(ch){
 }
 
 /* ---------------- hold (telefon) ---------------- */
-const NET={server:'Forbinder til spil-serveren…',search:'Leder efter quizmasteren…',ok:'Forbundet til quizmasteren ✓',nohost:'Kan ikke finde quizmasteren. Er quizmasterens side åben på "Åbn for holdene"? Scan QR-koden igen.',fail:'Telefonen kan ikke få forbindelse til quizmasteren. Tjek internettet på telefonen.',noserver:'Ingen forbindelse til spil-serveren. Tjek internettet på telefonen.'};
-const HOSTLINK='<p class="mute"><a class="hl" href="'+location.pathname+'">Er du quizmaster? Gå til startsiden</a></p>';
-const P={net:'',tid:store.get('ordnodder-tid')||rid(),name:store.get('ordnodder-name')||'',st:null,dl:0,key:'',sent:{}};
+const P={tid:store.get('ordnodder-tid')||rid(),name:store.get('ordnodder-name')||'',st:null,dl:0,key:'',sent:{},lid:null,msg:'',bet:{},seq:[],seqk:'',lockd:{},ms:[],ys:[],vib:''};
 store.set('ordnodder-tid',P.tid);
-function joinRoom(){if(room&&P.name)room.presence({role:'team',tid:P.tid,name:P.name}).catch(()=>{})}
+function joinRoom(){if(room&&P.name)room.presence({role:'team',tid:P.tid,name:P.name,lid:P.lid||''}).catch(()=>{})}
 function onState(m){
   if(!player||!m.data||typeof m.data!=='object')return;
-  const d=m.data;P.st=d;P.dl=Date.now()+(+d.left||0)*1000;
+  const d=m.data;
+  if((d.kick||[]).includes(P.tid)){P.tid=rid();store.set('ordnodder-tid',P.tid);P.name='';P.msg='Quizmasteren har fjernet jeres hold. Meld jer til igen.';P.st=d;P.key='';renderPlayer();return}
+  if(P.lid===null){P.lid=d.lid||'';if(P.name)joinRoom()}
+  else if((d.lid||'')!==P.lid){P.lid=d.lid||'';if(P.name){P.name='';P.msg='Quizmasteren har startet forfra. Meld jeres hold til igen.'}P.key=''}
+  P.st=d;P.dl=Date.now()+(+d.left||0)*1000;
   const {left:_,...rest}=d,key=JSON.stringify(rest);
   if(key!==P.key){P.key=key;if(d.p==='pq'&&!P.sent[d.g+d.qi])tone(523,.15,0,'sine',.12);renderPlayer()}
 }
 function renderPlayer(){
-  const d=P.st,inp=$('pans'),keep=inp?inp.value:'',focus=document.activeElement===inp;
-  meta.textContent=P.name?'Hold: '+P.name:'Glædelig jul';
+  document.body.classList.add('pl');
+  const d=P.st,inp=$('pans'),keep=inp?inp.value:'',focus=document.activeElement===inp,bvi=$('bv'),bkeep=bvi?bvi.value:null,bfocus=document.activeElement===bvi;
+  meta.textContent=P.name?'Hold: '+P.name:'Find ordet med dobbelt betydning';
   if(!P.name){
-    const jn=$('jn'),jv=jn?jn.value:null,jf=document.activeElement===jn;
-    main.innerHTML=`<section class="tag"><span class="chip">Vær med</span><h2 class="clue s">Hvad hedder jeres hold?</h2>
+    main.innerHTML=`<section class="tag"><span class="chip">Vær med</span><h2 class="clue s">Hvad hedder jeres hold?</h2>${P.msg?`<p class="sub" style="margin-bottom:12px">${esc(P.msg)}</p>`:''}
       <form id="jf"><input type="text" id="jn" maxlength="24" placeholder="Fx Gløggholdet" autocomplete="off" aria-label="Holdnavn" value="${esc(store.get('ordnodder-last')||'')}">
       <div class="row" style="margin-top:14px"><button class="b1 big">Vær med</button></div></form>
-      ${roomTried&&!room?'<p class="note" style="margin-top:12px">Kunne ikke forbinde til spillet. Tjek internetforbindelsen og scan QR-koden igen.</p>':''}
-      ${P.net?`<p class="note" style="margin-top:12px">${esc(NET[P.net]||'')}</p>`:''}</section>${P.net==='nohost'?HOSTLINK:''}`;
-    if(jv!==null){$('jn').value=jv;if(jf)$('jn').focus()}
-    $('jf').onsubmit=e=>{e.preventDefault();const v=$('jn').value.trim().slice(0,24);if(!v)return;P.name=v;store.set('ordnodder-name',v);store.set('ordnodder-last',v);joinRoom();renderPlayer()};
+      ${roomTried&&!room?'<p class="note" style="margin-top:12px">Kunne ikke forbinde til spillet. Tjek internetforbindelsen og scan QR-koden igen.</p>':''}</section>`;
+    $('jf').onsubmit=e=>{e.preventDefault();const v=$('jn').value.trim().slice(0,24);if(!v)return;P.msg='';P.name=v;store.set('ordnodder-name',v);store.set('ordnodder-last',v);joinRoom();renderPlayer()};
     return;
   }
   const me=d&&d.sc?d.sc.findIndex(t=>t.t===P.tid):-1,my=me>-1?d.sc[me]:null;
   const board=d&&d.sc?`<section class="tag"><span class="chip">Stillingen</span>${pod(d.sc.map(t=>({id:t.t,name:t.n,score:t.s})),P.tid)}</section>`:'';
   const tools=`<div class="small"><button class="b2" id="rename">Skift holdnavn</button></div>`;
   let h;
-  if(d&&Array.isArray(d.kick)&&d.kick.includes(P.tid)){
-    main.innerHTML=`<section class="tag"><span class="chip">Fjernet</span><h2 class="clue s">Quizmasteren har fjernet jeres hold</h2><p class="sub">Vil I være med igen, kan I melde jer til med et nyt holdnavn.</p>
-      <div class="row" style="margin-top:16px"><button class="b1 big" id="rejoin">Meld os til igen</button></div></section>`;
-    $('rejoin').onclick=()=>{room.presence({role:null}).catch(()=>{});P.tid=rid();store.set('ordnodder-tid',P.tid);P.name='';P.key='';renderPlayer()};
-    return;
-  }
   if(!room)h=`<section class="tag"><h2 class="clue s">${roomTried?'Ingen forbindelse':'Forbinder…'}</h2><p class="sub">${roomTried?'Tjek internetforbindelsen og scan QR-koden igen.':'Et øjeblik.'}</p></section>`;
-  else if(P.net!=='ok'&&(!d||d.p==='lobby'))h=`<section class="tag"><span class="chip">Ikke forbundet endnu</span><h2 class="clue s">Hej ${esc(P.name)}!</h2><p class="sub">Jeres hold er ikke nået frem til quizmasteren endnu. Telefonen prøver igen af sig selv.</p><p class="big-msg" style="font-size:20px">${esc(NET[P.net]||'Forbinder…')}</p></section>${tools}`;
   else if(!d||d.p==='lobby')h=`<section class="tag"><span class="chip">I er med</span><h2 class="clue s">Hej ${esc(P.name)}!</h2><p class="sub">Venter på at quizmasteren starter. Hold telefonen klar.</p>
     ${d&&d.sc?`<div class="plist">${d.sc.map(t=>`<span class="pt ${t.t===P.tid?'done':''}">${esc(t.n)}</span>`).join('')}</div>`:''}</section>${tools}`;
   else if(d.p==='pq'){
-    const sent=P.sent[d.g+d.qi]??null,done=sent!==null||(d.done||[]).includes(P.tid);
-    h=`<section class="tag"><div class="row between"><span class="chip ${d.ex?'ex':''}">${esc(d.cat)}</span><span class="cd" id="cd">${Math.max(0,Math.ceil((P.dl-Date.now())/1000))}</span></div>
+    const key=d.g+d.qi,lk=!!P.lockd[key]||(d.done||[]).includes(P.tid),cur=P.sent[key]??null,its=d.items||null,kd=d.kind||'';
+    if(P.seqk!==key){P.seqk=key;P.seq=[];P.ms=[];P.ys=[]}
+    const LB=l=>`<span class="lb">${l}</span>`,l=Math.max(0,Math.ceil((P.dl-Date.now())/1000)),D=+d.dur||30;
+    let body='';
+    if(lk)body=`<p class="big-msg">✓ Svar låst${cur!==null&&!/multi|year/.test(kd)?': «'+esc(cur)+'»':''}</p><p class="sub">Venter på de andre hold…</p>`;
+    else if(kd==='pick'||kd==='mc')body=`<p class="sub" style="margin-top:12px">${kd==='pick'?'Tryk på den påstand, I tror er løgn:':'Tryk på det rigtige svar:'}</p>${its.map((t,i)=>`<button class="b2 opt ${cur===L[i]?'sel':''}" data-pick="${L[i]}">${LB(L[i])}<span>${esc(t)}</span></button>`).join('')}`;
+    else if(kd==='order')body=`<p class="seq">${P.seq.join(' ')||(cur||'&nbsp;')}</p><p class="sub">Tryk på dem i rigtig rækkefølge – den første først:</p>${its.map((t,i)=>P.seq.includes(L[i])?'':`<button class="b2 opt" data-ord="${L[i]}">${LB(L[i])}<span>${esc(t)}</span></button>`).join('')}${P.seq.length?'<div class="row" style="margin-top:10px"><button class="b2" id="oclr">Start forfra</button></div>':''}`;
+    else if(kd==='multi')body=its.map((t,i)=>`<div class="mrow"><p>${i+1}. ${esc(t)}</p><div class="mbtn">${(d.opts||[]).map((o,j)=>`<button class="${P.ms[i]===j?'b1':'b2'}" data-mi="${i}" data-mj="${j}">${P.ms[i]===j?'✓ ':''}${esc(o)}</button>`).join('')}</div></div>`).join('');
+    else if(kd==='year')body=its.map((t,i)=>{const v=P.ys[i];return `<div class="mrow"><p>${i+1}. ${esc(t)}</p><div class="mbtn"><button class="${v===THIS?'b1':'b2'}" data-yi="${i}" data-yv="now">${v===THIS?'✓ ':''}${THIS}</button><button class="${v&&v!==THIS?'b1':'b2'}" data-yi="${i}" data-yv="other">${v&&v!==THIS?'✓ ':''}Et andet år</button></div>${v&&v!==THIS?`<div class="yr"><button class="b2" data-ys="${i}" data-d="-10">−10</button><button class="b2" data-ys="${i}" data-d="-1">−1</button><b>${v}</b><button class="b2" data-ys="${i}" data-d="1">+1</button><button class="b2" data-ys="${i}" data-d="10">+10</button></div>`:''}</div>`}).join('');
+    else body=`<form id="af" style="margin-top:16px"><input type="text" id="pans" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Skriv jeres svar" aria-label="Jeres svar"><div class="row" style="margin-top:12px"><button class="b1 big">${cur!==null?'Gem rettelse':'Gem svar'}</button></div></form>`;
+    const full=kd==='order'?(P.seq.length===its.length||(cur&&!P.seq.length)):kd==='multi'?its.every((_,i)=>P.ms[i]!=null):kd==='year'?its.every((_,i)=>P.ys[i]):true;
+    const ready=!lk&&cur!==null&&full;
+    const lockRow=lk?'':`<div class="lockrow">${cur!==null?`<p class="sub">Gemt${kd?'':': «'+esc(cur)+'»'} – I kan rette, indtil tiden er gået.</p>`:''}<button class="b1 big" id="plock" ${ready?'':'disabled'}>Lås svar</button></div>`;
+    h=`<section class="tag"><div class="row between"><span class="row">${d.fin?'<span class="chip">Finale</span>':''}<span class="chip">${esc(d.cat)}</span>${d.hard?HCHIP:''}</span><span class="cd ${l<=10?'low':''}" id="cd">${l}</span></div>
+      <div class="tbar ${l<=10?'low':''}"><i id="tb" style="width:${Math.min(100,100*(P.dl-Date.now())/(D*1000))}%"></i></div>
       <p class="sub" style="margin-top:8px">Spørgsmål ${d.qi+1} af ${d.n}</p>
       <h2 class="clue">${esc(d.clue)}</h2>${d.hint?`<p class="hint">${d.hint}</p>`:''}
-      ${d.opts&&!done?`<div class="opts pick">${d.opts.map((o,k)=>`<button class="opt ${o.x?'gone':''}" data-pick="${o.i}" ${o.x?'disabled':''}><span>${LET[k]}</span>${esc(o.t)}</button>`).join('')}</div>`:''}
-      ${d.opts&&!done?'':done?`<p class="big-msg">Svar sendt${sent!==null?': «'+esc(sent)+'»':''}</p><p class="sub">Venter på de andre hold…</p>`:
-      `<form id="af" style="margin-top:16px"><input type="text" id="pans" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Skriv jeres svar" aria-label="Jeres svar">
-      <div class="row" style="margin-top:12px"><button class="b1 big">Send svar</button></div></form>`}</section>`;
+      ${body}${lockRow}</section>`;
   }else if(d.p==='prev'){
-    const r=(d.res||[]).find(x=>x.t===P.tid),sent=P.sent[d.g+d.qi];
-    h=`<section class="tag"><span class="chip ${d.ex?'ex':''}">${esc(d.cat)}</span><p class="sub" style="margin-top:8px">${esc(d.clue)}</p>
-      <div class="ans"><b>${esc(d.ans)}</b><p>${esc(d.exp)}</p></div>
-      <p class="big-msg" style="color:${r&&r.ok?'#1e9e5a':'var(--red)'}">${r?(r.ok?'Rigtigt! +'+r.p+' point':'Desværre, ikke rigtigt'):'I nåede ikke at svare'}</p>
-      ${sent&&r&&!r.ok?`<p class="sub">I svarede «${esc(sent)}»</p>`:''}
+    const r=(d.res||[]).find(x=>x.t===P.tid),sent=P.sent[d.g+d.qi],my2=/multi|year/.test(d.kind||'');
+    let det='';
+    if(my2&&d.items&&d.mk){const mine=d.kind==='multi'?String(sent||'').split(''):String(sent||'').split(',');
+      det=`<ol class="items">${d.items.map((t,i)=>{const c=d.mk[i],m=mine[i],right=d.kind==='multi'?m===String(c):(+m===c),lab=d.kind==='multi'?d.opts[c]:c,ml=d.kind==='multi'?((d.opts||[])[m]||'–'):(m||'–');return `<li><b>${right?'✓':'✗'}</b>${esc(t)}<br><span class="split">${esc(String(lab))}</span>${right?'':` <span class="sub">(I svarede: ${esc(String(ml))})</span>`}</li>`}).join('')}</ol>`}
+    const msg=r?(r.p>0?(r.ok?'✓ Rigtigt! +':'Delvist rigtigt: +')+r.p+' point':r.p<0?'✗ Desværre – I mister '+(-r.p)+' point':'✗ Desværre, ikke rigtigt'):'I nåede ikke at svare';
+    h=`<section class="tag"><span class="chip">${esc(d.cat)}</span><p class="sub" style="margin-top:8px">${esc(d.clue)}</p>
+      ${det?det+`<p class="sub" style="margin-top:8px">${esc(d.exp)}</p>`:`<div class="ans"><b>${esc(d.ans)}</b><p>${esc(d.exp)}</p></div>`}
+      <p class="big-msg" style="color:${r&&r.p>0?'#1e9e5a':'var(--red)'}">${msg}</p>
+      ${r&&r.ok?`<p class="big-msg" style="margin-top:6px">${esc(ros(d.g+d.qi+P.tid))}</p>`:''}
+      ${sent&&r&&!r.ok&&!det?`<p class="sub">I svarede «${esc(sent)}»</p>`:''}
       ${my?`<p class="sub" style="margin-top:6px;font-weight:800">I har ${my.s} point og ligger nr. ${me+1}</p>`:''}</section>${board}`;
+  }else if(d.p==='pbet'){
+    const sb=P.bet[d.g+d.qi],mx=my?my.s:0;
+    h=`<section class="tag"><span class="chip">Finale</span><h2 class="clue s">Hvor meget satser I?</h2>
+      <p class="sub">Kategori: <b>${esc(d.cat)}</b>. I har ${mx} point. Rigtigt svar giver indsatsen, forkert svar koster den.</p>
+      ${sb!=null?`<p class="big-msg">Indsats sendt: ${sb} point</p><p class="sub">Venter på at quizmasteren starter finalen…</p>`:
+      `<form id="bf" style="margin-top:16px"><input type="number" id="bv" min="0" max="${mx}" step="1" value="0" inputmode="numeric" aria-label="Indsats">
+      <div class="row" style="margin-top:12px"><button class="b1 big">Send indsats</button><button type="button" class="b2" id="ball">Satser alt (${mx})</button></div></form>`}</section>${board}`;
   }else if(d.p==='end'){
     const top=d.sc.length?d.sc[0].s:0,w=d.sc.filter(t=>t.s===top);
     h=`<section class="tag"><span class="chip">Glædelig jul</span><h2 class="clue">${w.some(t=>t.t===P.tid)?'I vandt!':esc(w.map(t=>t.n).join(' og '))+' vinder'}</h2>
       ${pod(d.sc.map(t=>({id:t.t,name:t.n,score:t.s})),P.tid)}</section>${tools}`;
   }else h=`<section class="tag"><h2 class="clue s">Venter på quizmasteren…</h2></section>${tools}`;
-  if(P.net&&P.net!=='ok'&&d&&d.p!=='lobby')h+=`<p class="mute" style="font-size:15px">${esc(NET[P.net]||'')}</p>`;
-  if(P.net==='nohost')h+=HOSTLINK;
+  if(P.name&&room&&P.net&&P.net!=='ok')h=`<p class="mute" style="color:var(--gold);font-weight:800">${P.net==='nohost'?'Kan ikke finde quizmasterens skærm – er siden åben?':P.net==='noserver'?'Ingen forbindelse til spil-serveren – tjek nettet.':'Forbinder til spillet…'}</p>`+h;
   main.innerHTML=h;
+  function sendAns(v,lock){const k=d.g+d.qi;P.sent[k]=v;if(lock)P.lockd[k]=true;room.presence({ans:{g:d.g,q:d.qi,text:v,lock:!!lock}}).catch(()=>{});tone(lock?990:880,.1,0,'sine');renderPlayer()}
   const af=$('af');
   if(af){const i=$('pans');i.value=keep;if(focus)i.focus();
-    af.onsubmit=e=>{e.preventDefault();const v=i.value.trim().slice(0,40);if(!v)return;P.sent[d.g+d.qi]=v;room.presence({ans:{g:d.g,q:d.qi,text:v}}).catch(()=>{});tone(880,.12,0,'sine');renderPlayer()}}
-  main.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const t=b.textContent.slice(1);P.sent[d.g+d.qi]=t;room.presence({ans:{g:d.g,q:d.qi,text:b.dataset.pick}}).catch(()=>{});tone(880,.12,0,'sine');renderPlayer()});
+    af.onsubmit=e=>{e.preventDefault();const v=i.value.trim().slice(0,40);if(!v)return;sendAns(v,false)}}
   const rn=$('rename');if(rn)rn.onclick=()=>{P.name='';renderPlayer()};
+  main.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>sendAns(b.dataset.pick,false));
+  main.querySelectorAll('[data-ord]').forEach(b=>b.onclick=()=>{P.seq.push(b.dataset.ord);tone(700,.06,0,'sine',.1);if(d.items&&P.seq.length===d.items.length)sendAns(P.seq.join(''),false);else renderPlayer()});
+  {const oc=$('oclr');if(oc)oc.onclick=()=>{P.seq=[];renderPlayer()}}
+  main.querySelectorAll('[data-mi]').forEach(b=>b.onclick=()=>{P.ms[+b.dataset.mi]=+b.dataset.mj;sendAns(d.items.map((_,k)=>P.ms[k]??'-').join(''),false)});
+  const sendYr=()=>sendAns(d.items.map((_,k)=>P.ys[k]||'').join(','),false);
+  main.querySelectorAll('[data-yi]').forEach(b=>b.onclick=()=>{const i=+b.dataset.yi;P.ys[i]=b.dataset.yv==='now'?THIS:(P.ys[i]&&P.ys[i]!==THIS?P.ys[i]:THIS-1);sendYr()});
+  main.querySelectorAll('[data-ys]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ys;P.ys[i]=Math.max(1900,Math.min(THIS-1,(P.ys[i]||THIS-1)+ +b.dataset.d));sendYr()});
+  {const pl=$('plock');if(pl)pl.onclick=()=>sendAns(P.sent[d.g+d.qi],true)}
+  const bf=$('bf');
+  if(bf&&bkeep!==null){$('bv').value=bkeep;if(bfocus)$('bv').focus()}
+  if(bf){const mx=Math.max(0,+$('bv').max||0),sendBet=v=>{v=Math.max(0,Math.min(mx,Math.floor(+v||0)));P.bet[d.g+d.qi]=v;room.presence({bet:{g:d.g,q:d.qi,v}}).catch(()=>{});tone(880,.12,0,'sine');renderPlayer()};
+    bf.onsubmit=e=>{e.preventDefault();sendBet($('bv').value)};$('ball').onclick=()=>sendBet(mx)}
 }
 
 /* ---------------- fælles ---------------- */
@@ -679,14 +746,24 @@ document.addEventListener('keydown',e=>{
 });
 setInterval(()=>{
   const el=$('cd');
-  if(player){if(el&&P.st)el.textContent=Math.max(0,Math.ceil((P.dl-Date.now())/1000));return}
-  if(S&&S.phase==='play'){const lc=$('lcd');if(lc){const v=Math.max(0,Math.ceil((S.qStart+60000-Date.now())/1000));if(lc.textContent!==String(v)){lc.textContent=v;if(v===0)sWrong()}}return}
+  if(player){if(P.st&&P.st.p==='pq'){const l=Math.max(0,Math.ceil((P.dl-Date.now())/1000)),D=+P.st.dur||30,tb=$('tb');
+      if(el){el.textContent=l;el.classList.toggle('low',l<=10)}
+      if(tb){tb.style.width=Math.max(0,Math.min(100,100*(P.dl-Date.now())/(D*1000)))+'%';tb.parentNode.classList.toggle('low',l<=10)}
+      const vk=P.st.g+P.st.qi;if(l<=10&&l>0&&P.vib!==vk){P.vib=vk;try{navigator.vibrate&&navigator.vibrate(250)}catch(e){}}}
+    else if(el&&P.st)el.textContent=Math.max(0,Math.ceil((P.dl-Date.now())/1000));return}
+  if(S&&S.phase==='fin'&&!S.frev){if(el)el.textContent=left();return}
+  if(S&&S.phase==='play'&&isHard(S.qi)&&!S.rev){const l=left();if(el)el.textContent=l;if(l<=0&&S.buzz===null)reveal();return}
   if(!S||S.phase!=='pq')return;
-  const l=left();if(el)el.textContent=l;
+  const l=left(),tb=$('tb');if(el){el.textContent=l;el.classList.toggle('low',l<=10)}
+  if(tb){tb.style.width=Math.min(100,100*l/S.dur)+'%';tb.parentNode.classList.toggle('low',l<=10)}
+  if(l===10&&S.beep!==S.qi){S.beep=S.qi;tone(330,.25,0,'sine')}
   if(l<=0)return pReveal();
-  if(!S.hintShown&&l<=S.dur/2){S.hintShown=true;tone(440,.15,0,'sine');render()}
+  if(!S.hintShown&&l<=S.dur/2&&!Q[S.order[S.qi]][5]){S.hintShown=true;tone(440,.15,0,'sine');render()}
 },250);
 setInterval(bc,2000);
+// hold skærmen vågen under spillet
+let wl=null;const awake=()=>{try{if(navigator.wakeLock&&!wl&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(x=>{wl=x;x.addEventListener('release',()=>{wl=null})}).catch(()=>{})}catch(e){}};
+document.addEventListener('click',awake);document.addEventListener('visibilitychange',awake);
 
 // sne
 const cv=$('snow'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -722,7 +799,7 @@ function hostRoom(){return new Promise(async res=>{
   if(!c)return res(null);
   HOST_ID=id;HOST_B=bi;store.set('ordnodder-host',id);store.set('ordnodder-broker',String(bi));
   const teams=new Map();let pf=null;
-  const fire=(joined,left)=>{nConn=teams.size;pf&&pf({peers:[...teams.values()].map(p=>({presence:p})),joined,left,updated:[]})};
+  const fire=(joined,left)=>{pf&&pf({peers:[...teams.values()].map(p=>({presence:p})),joined,left,updated:[]})};
   c.on('message',(t,m)=>{
     const tid=t.split('/').pop();let p=null;try{p=m.length?JSON.parse(m.toString()):null}catch(e){}
     if(p&&typeof p==='object'){const isNew=!teams.has(tid);teams.set(tid,p);fire(isNew?[p]:[],[])}
@@ -732,7 +809,7 @@ function hostRoom(){return new Promise(async res=>{
   c.subscribe(topic(id,'p/+'));
   res({emit(t,d){c.publish(topic(id,'s'),JSON.stringify(d),{retain:true});return Promise.resolve()},onPeers(f){pf=f},on(){},presence(){return Promise.resolve()}});
 })}
-function setNet(x){if(P.net!==x){P.net=x;renderPlayer()}}
+function setNet(x){if(P.net!==x){P.net=x;if(player)renderPlayer()}}
 function playerRoom(hostId,bi){
   let my={},c=null,last=0;const hs=[];
   const mine=()=>topic(hostId,'p/'+P.tid);
@@ -745,7 +822,8 @@ function playerRoom(hostId,bi){
   setInterval(()=>{if(c.connected&&Date.now()-last>10000)setNet('nohost')},2000);
   return {on(t,f){hs.push(f)},presence(p){
     if(p.role===null){c.publish(mine(),'',{retain:true});my={};return Promise.resolve()}
-    my={...my,...p};c.publish(mine(),JSON.stringify(my),{retain:true});return Promise.resolve()},onPeers(){},emit(){return Promise.resolve()}};
+    if(my.tid&&p.tid&&p.tid!==my.tid){c.publish(mine(),'',{retain:true});my={}}
+    my={...my,...p};c.publish(topic(hostId,'p/'+(my.tid||P.tid)),JSON.stringify(my),{retain:true});return Promise.resolve()},onPeers(){},emit(){return Promise.resolve()}};
 }
 (async()=>{
   if(typeof mqtt==='undefined'){roomTried=true;return render()}
