@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>Kransekagepoker</title>
+<meta name="description" content="Dansk nytårsspil for 3-8 spillere på hver sin telefon. Scan en QR-kode, og spil med. Intet login.">
+<meta property="og:title" content="Kransekagepoker">
+<meta property="og:description" content="Byd, gæt, mim og fald over tigerskindet. Nytårsspil på hver sin telefon, uden login.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--red:#c4182f;--deep:#7d0c20;--ink:#3a0711;--cream:#fff3dc;--cake:#d9943f;--pink:#ffc2b8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--red)}
+body{margin:0;min-height:100vh;background:var(--red);color:var(--cream);font:17px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}
+h1,h2,.num{font-family:Chango,"Arial Black",sans-serif;font-weight:400;line-height:1.1}
+.w{width:100%;max-width:680px;margin:auto;padding:0 16px}
+button,input{font:inherit;color:inherit}
+button{min-height:48px;border:0;border-radius:14px;padding:10px 16px;font-weight:800;cursor:pointer;background:var(--deep);color:var(--cream)}
+button.go{width:100%;min-height:58px;background:var(--cream);color:var(--ink);font-size:19px}
+button:disabled{opacity:.5}
+button.txt{background:none;text-decoration:underline;text-underline-offset:4px;padding:8px;font-size:15px}
+input{width:100%;min-height:52px;border:0;border-radius:12px;padding:10px 14px;background:#fffaf0;color:var(--ink);box-shadow:inset 0 0 0 2px var(--cake)}
+input::placeholder{color:#8d5a55;opacity:1}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.paper{background:var(--cream);color:var(--ink);border-radius:20px;padding:20px}
+.order{background:var(--deep);border-radius:18px;padding:15px 18px}
+.order>b:first-child{display:block;font-size:19px;margin-bottom:3px}
+.say{background:var(--pink);color:var(--ink);border-radius:18px;padding:13px 18px;font-weight:600}
+.row{display:flex;gap:10px}.row>*{flex:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="w" id="hero">
+<style>
+#hero{text-align:center;padding-top:22px;padding-bottom:18px}
+#hero h1{font-size:clamp(32px,9.6vw,58px)}
+#hero p{max-width:30em;margin:8px auto 0}
+#hero svg{display:block;width:100%;max-width:340px;height:auto;margin:4px auto 0}
+</style>
+<h1>Kransekage&shy;poker</h1>
+<p>Byd på det, du ved noget om. Gæt tættest på, og tag puljen.</p>
+<svg id="cake" viewBox="0 0 400 300" role="img" aria-label="Kransekage med flag og pokerchips"></svg>
+</header>
+<main>
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px 6px}
+.top svg{width:54px;height:50px;flex:none}.top b{display:block;font-size:18px}
+.pot{font-family:Chango,"Arial Black",sans-serif;font-size:27px;line-height:1;text-align:center}.pot span{display:block;font:600 14px Figtree,system-ui,sans-serif;margin-bottom:4px}
+#seats{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:12px}
+.seat{background:var(--deep);border-radius:14px;padding:8px 12px;display:grid;grid-template-columns:1fr auto;column-gap:8px;line-height:1.3}
+.seat b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seat span{font-size:14px}.seat .bet{color:var(--pink);font-weight:800}
+.seat.turn{background:var(--cake);color:var(--ink)}.seat.turn .bet{color:var(--ink)}
+.seat.out{background:none;box-shadow:inset 0 0 0 2px var(--deep)}
+#stage{display:grid;gap:12px;align-content:start;padding-bottom:22px}
+#stage h2{font-size:clamp(21px,5.9vw,30px);overflow-wrap:break-word}
+.role{font-size:16px;margin-bottom:10px}
+.hint{border-top:2px dashed var(--cake);margin-top:13px;padding-top:10px;font-weight:600}
+.num{font-size:clamp(34px,11vw,60px);color:var(--red);margin:6px 0;overflow-wrap:anywhere}
+.mine{background:var(--cream);color:var(--ink);border-radius:20px;padding:14px;display:grid;gap:10px;position:sticky;bottom:8px;box-shadow:0 0 0 4px var(--cake)}
+.step{display:grid;grid-template-columns:52px 1fr 52px 1fr;gap:8px;align-items:center;text-align:center}
+.step strong{font-size:22px}
+.mine .call{background:var(--red)}
+.mine .fold{background:none;color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep)}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--deep);border-radius:12px;padding:8px 14px;min-height:48px;overflow-wrap:anywhere}
+.paper .list li{background:#ffe2c0}
+.paper .list .win{background:var(--cake);font-weight:800}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seg [aria-pressed=true]{background:var(--cream);color:var(--ink)}
+.clock{display:flex;align-items:center;gap:14px}.clock .num{margin:0;color:var(--cream);font-size:38px;min-width:3.2em;font-variant-numeric:tabular-nums}
+#steps{list-style:none;margin:0 auto;padding-bottom:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;font-size:14px;font-weight:800}
+#steps li{border-top:5px solid var(--deep);padding-top:4px;color:var(--pink)}#steps [aria-current]{border-color:var(--cream);color:#fff}
+.how{margin:4px 0 0;padding-left:1.4em;display:grid;gap:6px}.how b{font-weight:800}
+button small{display:block;font-weight:600;font-size:13px;line-height:1.2}
+summary{min-height:48px;display:list-item;padding:12px 0;font-weight:800;cursor:pointer}.opts{display:grid;gap:10px}
+.chip::before{content:"";display:inline-block;width:13px;height:13px;margin-right:5px;border-radius:50%;border:3px dashed var(--cream);background:var(--cake);vertical-align:-1px}.turn .chip::before{background:var(--red)}
+.seat.due{box-shadow:inset 0 0 0 2px var(--pink)}.seat.due .st{color:var(--pink);font-weight:800}
+.bids{position:static;scroll-margin:10px;gap:8px}.opt{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:8px 14px;min-height:56px}
+.opt span b{font-size:19px}.opt small{font-size:14px;margin-top:2px}.opt i{font-style:normal;font-size:20px;white-space:nowrap}
+.up{background:#ffe2c0;border-radius:16px;padding:10px;display:grid;gap:10px}.up .step{grid-template-columns:1fr 46px 40px 46px 56px}.up .step b{text-align:left;font-size:15px}.up .step button{padding:4px}
+.up .opt{background:var(--deep)}
+.next{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 4px;font-size:14px;font-weight:600}
+.next li{padding:3px 10px;border-radius:20px;border:2px solid var(--cake)}.next li+li{margin-left:14px;position:relative}.next li+li::before{content:"›";position:absolute;left:-14px;font-weight:800}
+.next .now{background:var(--cake);color:var(--ink)}.next .goal{background:var(--pink);border-color:var(--pink);color:var(--ink)}.own{margin-top:10px}
+#bowl{text-align:center;padding-bottom:12px}#bowl svg{display:block;width:100%;max-width:330px;height:auto;margin:auto;overflow:visible;transition:max-width .4s}#bowl.small svg{max-width:210px}
+#bowl p{font-weight:800;font-size:19px;min-height:44px}#count{font:400 36px/1 Chango,"Arial Black",sans-serif}
+.drop{animation:drop .55s cubic-bezier(.4,0,.7,1) both}@keyframes drop{0%{transform:translateY(-190px);opacity:0}15%{opacity:1}78%{transform:none}88%{transform:translateY(-7px)}100%{transform:none}}
+.empty .j{animation:out .8s ease-in .5s both}@keyframes out{to{transform:translateY(230px);opacity:0}}
+#clock{height:7px;border-radius:4px;background:var(--cream);transform-origin:left;}@keyframes run{to{transform:scaleX(0)}}
+.bidrow{display:flex;gap:8px;justify-content:space-between}.bidrow button{flex:1;aspect-ratio:1;max-width:92px;padding:0;border-radius:50%;background:var(--red);border:6px dashed var(--cream);box-shadow:0 0 0 3px var(--red);margin:3px;line-height:1.05}.bidrow strong{font-size:25px}.bidrow small{font-size:13px}
+.bidrow [aria-pressed=true]{background:var(--cake);box-shadow:0 0 0 5px var(--ink);color:var(--ink)}
+.seat i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;box-shadow:0 0 0 1.5px var(--cream)}
+.me{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:end;background:var(--deep);border-radius:16px;padding:10px 16px;margin-bottom:12px}.me p{display:grid;line-height:1.15}.me span{font-size:14px;font-weight:600}.me strong{font:400 34px/1 Chango,"Arial Black",sans-serif}.me svg{width:100%;height:52px;display:block}.me .r{text-align:right}.me .r b{font-size:21px}
+.mid{text-align:center}.big{text-align:center;padding:30px 20px}.big h2{font-size:clamp(26px,8vw,40px)!important}
+.ans{color:var(--red);margin:6px 0}
+.dots::after{content:" …";animation:dots 1s steps(1) infinite}@keyframes dots{50%{opacity:0}}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pick.one{grid-template-columns:1fr}.pick button{min-height:60px;overflow-wrap:anywhere;background:var(--cream);color:var(--ink)}
+.mt{font-size:clamp(32px,10vw,50px)}.tog{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.tog button{text-align:left;padding:12px 14px;display:grid;align-content:start;gap:3px;line-height:1.25}.cats{display:flex;flex-wrap:wrap;gap:8px}
+.tog button,.cats button{box-shadow:inset 0 0 0 2px var(--deep);background:none;color:var(--cream)}.tog [aria-pressed=true],.cats [aria-pressed=true]{background:var(--cream);color:var(--ink);box-shadow:none}.tog [aria-pressed=false] b,.cats [aria-pressed=false]{text-decoration:line-through}
+.paper .list{margin-top:8px}.inv{display:grid;gap:12px;text-align:center}.inv svg{width:min(240px,100%);margin:auto;border-radius:12px}#stage .list li>:first-child{flex:none;max-width:55%}#stage .list li>span:last-child{text-align:right}
+ol.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:6px solid var(--cake);display:grid;gap:6px}
+.tl li{position:relative;background:var(--cream);color:var(--ink);border-radius:12px;padding:9px 14px;display:grid;grid-template-columns:4.2em 1fr;gap:8px}
+.tl li::before{content:"";position:absolute;left:-28px;top:13px;width:14px;height:14px;border-radius:50%;background:var(--cream)}
+.tl .new{background:var(--pink)}.tl .edge,.tl .slot{background:none;color:var(--cream);padding:0;display:block}.tl .slot::before{display:none}.tl .edge{font-weight:800}.tl .edge::before{top:5px;background:var(--cake)}
+.tl .slot button{width:100%;min-height:44px;padding:6px;box-shadow:inset 0 0 0 2px var(--cake)}.tl .slot [aria-pressed=true]{background:var(--cake);color:var(--ink)}
+#foot{background:var(--deep);padding:6px 0}#foot .w{display:flex;justify-content:space-between;flex-wrap:wrap}
+dialog{border:0;border-radius:20px;background:var(--cream);color:var(--ink);padding:22px;width:min(440px,calc(100vw - 32px))}
+dialog::backdrop{background:#3a0711cc}dialog h2{font-size:23px;margin-bottom:10px}#db p+p,#db button{margin-top:10px}#dno{margin-top:16px;width:100%}
+#db button{width:100%}
+</style>
+<div class="w top" id="top" hidden><div><b id="rt"></b><span id="rs"></span></div></div>
+<ol class="w" id="steps" hidden></ol>
+<div class="w" id="bowl" hidden><svg viewBox="50 72 260 116" aria-hidden="true"><ellipse cx="180" cy="178" rx="92" ry="7" fill="#7d0c20"/><path d="M58 96q8 78 98 78h48q90 0 98-78z" fill="#7d0c20"/><g id="pile"></g><path d="M58 96q8 78 98 78h48q90 0 98-78z" fill="#ffc2b8" opacity=".2"/><path d="M58 96q8 78 98 78h48q90 0 98-78" fill="none" stroke="#fff3dc" stroke-width="5" stroke-linecap="round"/><path d="M74 108q6 36 32 50" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/></svg><p role="status"><strong id="count">0</strong> <span id="potl"></span></p><div id="clock" hidden></div></div>
+<div class="w" id="mig" hidden></div>
+<div class="w" id="stage"></div>
+<div class="w" id="seats"></div>
+</main>
+<footer id="foot" hidden><div class="w"><button class="txt" id="rules">Regler</button><button class="txt" id="help">Styr spillet</button></div></footer>
+<dialog id="dlg"><h2 id="dt"></h2><div id="db"></div><button id="dno">Luk</button></dialog>
+
+<script src="mqtt.min.js"></script>
+<script src="qrcode.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- Indhold: ret og tilføj frit ---------- */
+// q spørgsmål, a svar, u enhed, h to hints, n kommentar efter svaret
+const FACTS=[
+{q:'Hvor mange gange snubler butleren James over tigerhovedet i Dinner for One?',a:'11',u:'gange',h:['Det er flere gange, end der er retter på menuen.','Tallet ligger mellem 7 og 16.'],n:'Same procedure as every year. Tigeren har stadig ikke fået en undskyldning.'},
+{q:'Hvor mange kilo vejer Den Lille Havfrue?',a:'175',u:'kg',h:['Hun er kun 1,25 meter høj, men hun er af bronze.','Tallet ligger mellem 100 og 260.'],n:'Hun har siddet på en sten siden 1913. Det ville vi andre også tage på af.'},
+{q:'På hvor mange måder kan man sætte seks ens 2x4-LEGO-klodser sammen?',a:'915.103.765',u:'måder',h:['Med to klodser er der 24 måder.','Tallet har ni cifre.'],n:'Og alligevel ender det altid med et tårn.'},
+{q:'Hvor mange kilo vejede den første nytårskugle på Times Square i 1907?',a:'318',u:'kg (700 pund)',h:['Den var af jern og træ og havde 100 elpærer.','Tallet ligger mellem 200 og 500.'],n:'Vi andre hopper bare ned fra en stol.'},
+{q:'Hvor mange meter over gaden ligger udsigtsplatformen på Rundetårn?',a:'34,8',u:'meter',h:['Tårnet stod færdigt i 1642.','Tallet ligger mellem 25 og 50.'],n:'Nu ved I, hvor meget noget er, når avisen siger "tre Rundetårne".'},
+{q:'Hvor mange meter er der mellem de to pyloner på Storebæltsbroen?',a:'1.624',u:'meter',h:['Selve pylonerne er 254 meter høje.','Tallet ligger mellem 1.200 og 2.100.'],n:'Det føles længere, når man skal tisse.'},
+{q:'Hvor mange knogler har et voksent menneske normalt?',a:'206',u:'knogler',h:['Et nyfødt barn har flere.','Over halvdelen sidder i hænder og fødder.'],n:'Og dagen efter nytår kan man mærke dem alle sammen.'},
+{q:'Hvor mange meter over havet er Møllehøj, Danmarks højeste naturlige punkt?',a:'170,86',u:'meter',h:['Himmelbjerget er 147 meter.','Tallet ligger mellem 150 og 200.'],n:'Husk ilt.'},
+{q:'I hvilket år åbnede Tivoli i København?',a:'1843',u:'',h:['Det var før Grundloven i 1849.','Det var efter 1825.'],n:'Køen til Rutschebanen har stået der lige siden.'},
+{q:'Hvor mange Olsen-banden-film blev der lavet med den originale danske trio?',a:'14',u:'film',h:['Den første kom i 1968, den sidste i 1998.','Tallet ligger mellem 9 og 20.'],n:'Fjorten planer. Alle var genialt timet.'},
+{q:'Hvor mange afsnit er der af Matador?',a:'24',u:'afsnit',h:['Serien fik premiere i 1978.','Tallet ligger mellem 15 og 35.'],n:'Mindst én ved bordet kan alle replikkerne. Lad være med at spørge.'},
+{q:'Hvor mange tangenter har et almindeligt klaver?',a:'88',u:'tangenter',h:['Der er flere hvide end sorte.','52 af dem er hvide.'],n:'De fleste af os bruger de samme otte.'},
+{q:'Hvor mange kvadrater i alle størrelser kan man finde på et skakbræt?',a:'204',u:'kvadrater',h:['Der er 64 små. Men der er også større.','Der er 49 på 2 gange 2 felter.'],n:'Hvis du svarede 64, er du i godt og stort selskab.'},
+{q:'Hvor mange timer går der, fra det første sted på Jorden går ind i det nye år, til det sidste gør?',a:'26',u:'timer',h:['Først er en ø i Kiribati. Sidst er de ubeboede øer Baker og Howland.','Det er mere end et døgn.'],n:'Teoretisk kan man altså være for sent på den i 26 timer.'},
+{q:'Hvor mange måneder er en afrikansk elefant drægtig?',a:'22',u:'måneder (cirka)',h:['Det er længere end hos nogen andre pattedyr på land.','Tallet ligger mellem 15 og 30.'],n:'Vis respekt næste gang, du klager over ventetid.'},
+{q:'Hvor mange minutter er der i hele 2026? Lommeregner er snyd!',a:'525.600',u:'minutter',h:['Et døgn har 1.440 minutter.','Tallet ligger mellem 450.000 og 600.000.'],n:'Tænk over, hvor mange af dem du brugte på at lede efter fjernbetjeningen.'},
+{q:'Hvor mange øer består Færøerne af?',a:'18',u:'øer',h:['Kun én af dem er ubeboet.','Tallet ligger mellem 10 og 30.'],n:'Der er langt flere får end øer. Til gengæld er fårene dårlige til poker.'},
+{q:'Hvor mange meter højt er Eiffeltårnet med antenner?',a:'330',u:'meter',h:['Det åbnede i 1889.','Tallet ligger mellem 250 og 420.'],n:'Eller ni et halvt Rundetårn, hvis man er dansk.'},
+{q:'Hvor mange gange flyver Den Internationale Rumstation rundt om Jorden på et døgn?',a:'16',u:'gange (cirka)',h:['Den flyver med cirka 28.000 km i timen.','En tur tager omkring 90 minutter.'],n:'Så mange solopgange på én dag. Og ingen sovebriller er gode nok.'},
+{q:'Hvor mange meter er et maratonløb?',a:'42.195',u:'meter',h:['En halvmaraton er præcis det halve. Selv tak.','Tallet ligger mellem 40.000 og 45.000.'],n:'Nogen ved bordet har netop fået et nytårsforsæt. Det holder til den 4. januar.'},
+{q:'Hvor mange brikker er der i et almindeligt dominospil?',a:'28',u:'brikker',h:['Den højeste brik er dobbelt-6.','Tallet ligger mellem 20 og 40.'],n:'Plus den ene, der altid ligger under sofaen.'},
+{q:'I hvilket år faldt Dannebrog ned fra himlen, ifølge sagnet?',a:'1219',u:'',h:['Det skete under et slag i Estland.','Det var i 1200-tallet.'],n:'Siden er det kommet på alt fra lagkager til hunde.'}
+];
+// t: ur (sekunder tælles op) eller cd: nedtælling. {A} er forsøgspersonen
+const LIVE=[
+{q:'Hvor mange sekunder kan {A} stå på ét ben med lukkede øjne?',h:['{A} viser sin startposition og forklarer, hvorfor det går godt.','Sidemanden giver {A} en ærlig vurdering.'],d:'Stå ved siden af en stol. Uret stopper, når foden eller en hånd rører noget. Maks. 60 sekunder.',t:1,n:'Det var smukt. På en måde.'},
+{q:'Hvor mange sekunder kan {A} holde den samme tone?',h:['{A} må varme stemmen op i fem sekunder.','{A} fortæller om sin musikalske karriere.'],d:'En dyb indånding, og så afsted. Uret stopper, når tonen gør.',t:1,n:'Naboerne beder om et ekstranummer. Et andet sted.'},
+{q:'{A} lukker øjnene og siger stop efter 30 sekunder. Hvor mange sekunder er der gået?',h:['{A} fortæller, om vedkommende plejer at komme til tiden.','De andre må tælle højt og forkert, mens uret går.'],d:'Skjul uret for {A}. Resten må gerne forstyrre.',t:1,n:'Nu ved vi, hvorfor maden altid bliver sen.'},
+{q:'Hvor mange dyr kan {A} nævne på 20 sekunder?',h:['{A} nævner sit yndlingsdyr. Det tæller ikke med.','Bordet beslutter, om fabeldyr tæller.'],d:'Tæl højt i kor, hver gang der kommer et nyt dyr.',cd:20,n:'Zoologisk set var det en oplevelse.'},
+{q:'Hvor mange gange kan {A} sige "rødgrød med fløde" tydeligt på 15 sekunder?',h:['{A} siger det én gang som prøve.','Bordet aftaler, hvad tydeligt betyder.'],d:'Kun de tydelige tæller. Bordet er dommer.',cd:15,n:'Alle udlændinge i en radius af to kilometer føler sig hævnet.'},
+{q:'Hvad giver alles skostørrelser tilsammen?',h:['Oplæseren afslører sin egen størrelse.','Alle løfter en fod, så bordet kan se den.'],d:'Gå bordet rundt, og læg sammen. Alle tæller med, også dem der sidder over.',all:1,n:'Det er et stort fodaftryk for så lille et selskab.'},
+{q:'Hvor mange nøgler har I med tilsammen, i lommer, jakker og tasker?',h:['Alle gætter på, hvem der har flest, og peger på tre.','Oplæseren henter sine egne og tæller højt.'],d:'Hent nøglerne, og læg dem på bordet. Kun rigtige nøgler tæller.',all:1,n:'Halvdelen passer til noget, ingen kan huske.'},
+{q:'Hvor mange lande har I besøgt tilsammen? Samme land tæller for hver person.',h:['Oplæseren fortæller sit eget tal.','Den mest berejste rækker hånden op og ser beskeden ud.'],d:'Danmark tæller med. Mellemlandinger tæller ikke. Læg alles tal sammen.',all:1,n:'Og alligevel endte I her. Godt valg.'}
+];
+/* ---------- Emne og hint, som I byder ud fra. Samme rækkefølge som spørgsmålene ovenfor ---------- */
+[['Nytårs-tv','En butler, en middag og et tigerskind.'],['København','Hun sidder på en sten og kigger ud over vandet.'],['Legetøj','Seks små klodser kan mere, end man tror.'],['Nytår i New York','Noget rundt, der falder ned ved midnat.'],['Gamle bygninger','Et tårn uden trapper det meste af vejen op.'],['Danske broer','Øst for Sprogø bliver der langt mellem pylonerne.'],['Kroppen','Du har dem alle sammen med i aften.'],['Danmarks natur','Vores svar på et bjerg.'],['Forlystelser','Rutschebane, lys og candyfloss midt i byen.'],['Danske film','En mand med bowlerhat har en plan.'],['Danske tv-serier','Livet i Korsbæk.'],['Musik','Sort og hvidt og god plads til ti fingre.'],['Brætspil','Der er flere felter på brættet, end man lige ser.'],['Nytår i hele verden','Ikke alle skåler på samme tid.'],['Dyr','Lang snabel og endnu længere ventetid.'],['Tid','Et helt år, skåret i små stykker.'],['Nordatlanten','Får, klipper og masser af vind.'],['Paris','Højt, af jern og fuldt af turister.'],['Rummet','De har travlt deroppe, runde efter runde.'],['Sport','Meget langt i løbesko.'],['Spil','Små brikker med prikker.'],['Danmarkshistorie','Noget rødt og hvidt faldt ned fra himlen.']].forEach(([e,t],i)=>{FACTS[i].e=e;FACTS[i].t2=t});
+[['Balance','{A} skal stå på ét ben.'],['Sang','{A} skal holde en tone.'],['Tidsfornemmelse','{A} skal tælle inde i hovedet.'],['Hurtig hjerne','{A} skal nævne dyr på tid.'],['Tungen lige i munden','{A} skal sige noget med rødgrød.'],['Jeres fødder','Alle ved bordet tæller med.'],['Lommer og tasker','Noget, der rasler.'],['Rejser','Hvor berejste er I tilsammen?']].forEach(([e,t],i)=>{LIVE[i].e=e;LIVE[i].t2=t});
+FACTS[2].q+=' Tallet har ni cifre.';
+
+/* ---------- Kategorier og flere danske spørgsmål ---------- */
+const CATS=['Danmark','Film og tv','Mad og drikke','Historie','Sport og leg','Nytår','Ud i verden'];
+[5,0,4,5,0,0,6,0,3,1,1,6,4,5,6,5,0,6,6,4,4,3].forEach((c,i)=>{FACTS[i].c=c});
+// [kategori, emne, hint, spørgsmål, svar, enhed, kommentar]
+FACTS.push(...[
+[0,'Øer','Klipper, røgede sild og et sprog for sig.','Hvor mange kvadratkilometer er Bornholm?','588','km²','Plads til alle, også når de røgede sild er taget fra.'],
+[0,'Kommuner','Der var engang mange flere.','Hvor mange kommuner er der i Danmark?','98','kommuner','Og hver af dem har en rundkørsel, de er stolte af.'],
+[0,'Vand, der løber','Danmarks længste å.','Hvor mange kilometer er Gudenåen?','158','km (cirka)','Randers Kommune kalder den Danmarks eneste flod. Vi lader dem have den.'],
+[0,'Det danske sprog','Et ord, man skal trække vejret midt i.','Hvor mange bogstaver er der i ordet speciallægepraksisplanlægningsstabiliseringsperiode? Ingen må tælle højt!','51','bogstaver','Held og lykke i Wordfeud.'],
+[0,'Alfabetet','Vi har nogle, de andre ikke har.','Hvor mange bogstaver er der i det danske alfabet?','29','bogstaver','Tre af dem er grunden til, at udlændinge giver op.'],
+[1,'Folkekomedie','En ejendom på Amagergade.','Hvor mange afsnit er der af Huset på Christianshavn?','84','afsnit','I alt cirka 40 timer med øl i gården.'],
+[1,'Sommer ved Vesterhavet','Fru Andersen tager imod gæsterne.','Hvor mange afsnit er der af Badehotellet?','64','afsnit','Og hver sommer kom de samme gæster igen. Same procedure.'],
+[1,'Dansk krimi','En striktrøje fra Færøerne løser sagen.','Hvor mange afsnit er der af Forbrydelsen?','40','afsnit','Trøjen var med i de fleste.'],
+[1,'Danske film','Det gyldne øjeblik i Los Angeles.','Hvor mange danske film har vundet en Oscar for bedste internationale film?','4','film','Babettes gæstebud, Pelle Erobreren, Hævnen og Druk. Mad, slid, vrede og snaps.'],
+[2,'Morgenbitter','Den bliver serveret til runde fødselsdage klokken otte.','Hvor mange urter, krydderier og blomster er der i Gammel Dansk?','29','ingredienser','De smager alle sammen af det samme.'],
+[2,'Gadekøkken','Rød, med det hele, på et hjørne.','I hvilket år kom de første pølsevogne på gaden i København?','1921','','En pølse kostede 25 øre. Brødet var 5 øre ekstra.'],
+[2,'Kakaomælk','Kun tre ingredienser og en glasflaske.','I hvilket år blev Cocio opfundet?','1951','','Mælk, kakao og sukker. Videnskab.'],
+[2,'Sodavand','Grøn dåse og en sportstaske.','I hvilket år kom Faxe Kondi på markedet?','1971','','Den har reddet flere tømmermænd end lægerne.'],
+[2,'Øl','En brygger opkaldte det efter sin søn og en bakke.','I hvilket år blev Carlsberg grundlagt?','1847','','Sønnen hed Carl. Heldigvis ikke Preben.'],
+[3,'Penge','Før det kom, skrev man checks.','I hvilket år kunne man for første gang betale med Dankort?','1983','','Det første køb var et par sko.'],
+[3,'Valg','Halvdelen af befolkningen ventede længe.','I hvilket år fik danske kvinder valgret til Folketinget?','1915','','Kun 66 år efter Grundloven. Det hastede åbenbart ikke.'],
+[3,'Europa','Vi stemte ja til noget med seks stater.','I hvilket år blev Danmark medlem af EF?','1973','','Vi har diskuteret det lige siden.'],
+[3,'Kongehuset','Hun røg, malede og regerede længe.','Hvor mange hele år nåede dronning Margrethe at være på tronen?','52','år','Fra 1972 til 2024. Hun sagde op i en nytårstale. Det slår alle andre nytårsforsæt.'],
+[3,'Fristaden','En kaserne fik nye beboere.','I hvilket år opstod Christiania?','1971','','Midlertidigt, naturligvis.'],
+[3,'Eventyr','Han fra Odense kom langt omkring.','Til hvor mange sprog er H.C. Andersens eventyr oversat?','160','sprog (cirka)','Kejseren er altså nøgen på 160 måder.'],
+[3,'Broer','Farvel til bilfærgen og en bøf på vandet.','I hvilket år kunne man køre i bil over Storebæltsbroen for første gang?','1998','','Folk savner stadig færgens rundstykker.'],
+[4,'Landsholdet','Højtråbende mand med store handsker.','Hvor mange landskampe spillede Peter Schmeichel for Danmark?','129','kampe','Han scorede ét mål. Han nævner det gerne.'],
+[4,'Tennis','En dansk pige på toppen af verden.','Hvor mange uger var Caroline Wozniacki nummer ét i verden?','71','uger','De fleste af os har ikke engang været nummer ét i familien.'],
+[4,'Håndbold','Herrerne gjorde det til en vane.','Hvor mange gange har Danmark vundet VM i håndbold for herrer?','4','gange','2019, 2021, 2023 og 2025. Hold øje med januar.'],
+[4,'Cykling','Ørnen fra Herning.','I hvilket år vandt Bjarne Riis Tour de France?','1996','','Hele landet sad i sofaen. Han sad på cyklen.'],
+[4,'Terninger','Fem af dem, et bæger og en blyant.','Hvad er det højeste antal point, man kan få i dansk yatzy?','374','point','Bedstemor påstår, at hun har fået 380.']
+].map(([c,e,t2,q,a,u,n])=>({c,e,t2,q,a,u,n})));
+LIVE.push(...[
+['Geografi på tid','{A} skal nævne danske byer.','Hvor mange danske byer kan {A} nævne på 20 sekunder?','Tæl højt i kor. Den samme by tæller kun én gang.',0,20,'Der var vist en enkelt svensk imellem.'],
+['Leverpostej','{A} skal holde en tale.','Hvor mange sekunder kan {A} tale om leverpostej uden at sige øh eller gå i stå?','Uret stopper ved det første øh eller en lang pause. Højst 60 sekunder.',1,0,'Sjældent er så lidt blevet sagt så grundigt.'],
+['Alvor','{A} må ikke grine.','Hvor mange sekunder går der, før {A} smiler, mens I andre gør alt for at få det til at ske?','Ingen må røre {A}. Uret stopper ved det mindste smil. Højst 90 sekunder.',1,0,'Det var de sidste ti sekunder, der gjorde ondt at se på.'],
+['Sange','{A} skal nævne titler på tid.','Hvor mange danske julesange og salmer kan {A} nævne på 20 sekunder?','Titlen er nok. Bordet er dommer.',0,20,'Nu har alle Højt fra træets grønne top på hjernen.'],
+['Mønter','{A} skal snurre noget.','Hvor mange sekunder kan {A} få en mønt til at snurre på bordet?','Ét forsøg til øvelse. Uret stopper, når mønten ligger stille.',1,0,'Plat eller krone var aldrig så spændende.'],
+['Skridt','{A} skal ud at gå.','Hvor mange skridt tager {A} fra sin plads til hoveddøren og tilbage igen?','Gå normalt. Resten tæller højt.',0,0,'Dagens motion er overstået.'],
+['Pålæg','{A} skal nævne noget, man kan lægge på rugbrød.','Hvor mange slags pålæg kan {A} nævne på 20 sekunder?','Bordet afgør, om det kan ligge på rugbrød.',0,20,'Nogen bør tjekke {A}s køleskab.'],
+].map(([e,t2,q,d,t,cd,n])=>({e,t2,q,d,t,cd,n})));
+// [ord, rigtig betydning, forkert, forkert]
+const WORDS=[
+['Klamphugger','En, der laver dårligt håndværk','En, der sælger brænde ved døren','En smed, der laver hestesko'],
+['Pernittengryn','En meget pertentlig person','En ret med gryn og pærer','En lille perle på en festkjole'],
+['Bjæsk','En bitter, krydret snaps','Et skænderi mellem naboer','En våd og kold efterårsdag'],
+['Ravnekrog','Et afsides og kedeligt sted','Et søm til at hænge fugle på','En skjult lomme i en frakke'],
+['Natmand','En, der fjernede døde dyr og tømte latriner','En, der tændte gadelygterne','En vægter på et slot'],
+['Lurendrejer','En svindler','En, der bygger blæseinstrumenter','En dovenlars, der sover længe'],
+['Kramsfugl','En drossel, man fangede for at spise','En meget kælen person','En pyntefugl på juletræet'],
+['Bissekræmmer','En omrejsende handelsmand','En vred mand på et marked','En, der reparerer paraplyer'],
+['Døgenigt','En doven og uduelig person','En, der er vågen hele natten','Et ur, der går for langsomt'],
+['Kvababbelse','En fornemmelse af utilpashed','En stor portion gelé','En lang og ligegyldig samtale'],
+['Skvadderhoved','En dumrian','En lille haj i Kattegat','Den øverste del af en vandpumpe'],
+['Spytslikker','En, der indsmigrer sig hos chefen','En, der sætter frimærker på breve','En hund, der hilser på alle']
+];
+const WHO=['Hvem ville først sende maden retur på en restaurant?','Hvem ville klare sig bedst alene på en øde ø?','Hvem sover først nytårsnat?','Hvem har flest uåbnede e-mails?','Hvem ville tale sig ud af en parkeringsbøde?','Hvem læser brugsanvisningen, før skabet bliver samlet?','Hvem græder til tv-reklamer?','Hvem kommer altid ti minutter for sent?','Hvem kunne skjule en hemmelighed længst?','Hvem ville vinde Vild med dans?','Hvem har den mest rodede bil eller taske?','Hvem fryser altid og skruer op for varmen?','Hvem kan ikke gå forbi en slikskål?','Hvem ville blive genkendt af en ekspedient i et byggemarked?','Hvem siger "vi skal snart hjem" og bliver to timer mere?','Hvem ville være den bedste statsminister for en dag?','Hvem har mest styr på, hvornår skraldespanden bliver tømt?','Hvem ville først tale med de fremmede på en campingplads?'];
+const DUEL=[
+['Stirreduel','{A} og {B} ser hinanden i øjnene. Den, der blinker eller griner først, taber.'],
+['Danske øer','{A} og {B} nævner på skift en dansk ø. Den, der går i stå eller gentager, taber.'],
+['Skeen på næsen','{A} og {B} hænger hver en teske på næsen. Den, der taber skeen først, taber.'],
+['Sten, saks, papir','{A} mod {B}. Først til tre sejre.'],
+['På ét ben','{A} og {B} står på ét ben med armene over kors. Den, der sætter foden i gulvet først, taber.'],
+['Tommelfingerkamp','{A} og {B} låser fingrene. Først til to sejre.'],
+['Smørrebrød','{A} og {B} nævner på skift et stykke smørrebrød eller pålæg. Den, der går i stå, taber.'],
+['Tårnet','{A} og {B} stabler ting fra bordet i 45 sekunder. Det højeste tårn, der bliver stående, vinder.'],
+['Den længste tone','{A} og {B} synger den samme tone på samme tid. Den, der stopper først, taber.']
+];
+const MIME=['Kransekage','En pølsevogn','Den Lille Havfrue','En vinterbader','At slå katten af tønden','En kolonihave','Et sankthansbål','At danse om juletræet','En kø til færgen','At hejse Dannebrog','Et loppemarked','Dronningens nytårstale','En grillmester i regnvejr','At samle et skab fra IKEA','En cykeltur i modvind','Ringridning'];
+const ALL=[
+['Øjemål','Find en ting, der er præcis 20 cm lang. Ingen må måle, før alle er tilbage. Tættest på vinder.'],
+['Danmarkskortet','Tegn Danmark efter hukommelsen på 45 sekunder. Quizmasteren kårer det bedste kort.'],
+['Statuer','Alle fryser midt i en bevægelse. Den, der rører sig sidst, vinder.'],
+['Blind gris','Tegn en gris med lukkede øjne. Bordet kårer den flotteste.'],
+['Serviethatten','Fold en hat af en serviet på ét minut, og tag den på. Bordet kårer den bedste.'],
+['Det ældste','Find den ældste ting, du kan nå på ét minut. Den ældste ting vinder.'],
+['Mågen','Alle efterligner på skift en sulten måge i Skagen Havn. Bordet kårer den bedste.'],
+['Plet i glasset','Krøl en serviet sammen, og kast den efter et tomt glas på skift. Den første, der rammer, vinder.'],
+['Nytårstalen','Alle holder på skift en nytårstale på én sætning. Bordet kårer den mest højtidelige.'],
+['Farvejagten','Hent noget rødt og noget hvidt. Den første, der sidder ned igen med begge dele, vinder.']
+];
+const TYPES=[
+{id:'num',n:'Talquiz',d:'Gæt et tal. Tættest på vinder.',m:3.5},
+{id:'word',n:'Sære ord',d:'Hvad betyder det sære danske ord?',m:3},
+{id:'who',n:'Hvem ved bordet?',d:'Peg på en af jer. Vælg det samme som flertallet.',m:3},
+{id:'live',n:'Prøven',d:'Én skal gøre noget. Resten gætter på resultatet.',m:4.5},
+{id:'duel',n:'Duellen',d:'To kæmper. Resten gætter på vinderen.',m:4.5},
+{id:'mime',n:'Mime',d:'Én mimer noget dansk. Første rigtige gæt vinder.',m:4},
+{id:'all',n:'Alle mod alle',d:'Hele bordet er på arbejde. Én vinder.',m:5},
+{id:'tl',n:'Tidslinjen',d:'Læg begivenheder fra 2026 i rækkefølge. Den sidste vinder.',m:6}
+];
+
+/* ---------- Tidslinjer over 2026: [måned*100+dag, tekst] ---------- */
+const DECKS=[
+{c:'Sport',e:[[201,'Danmark vinder EM-guld i herrehåndbold i Herning'],[206,'Vinter-OL i Milano og Cortina åbner'],[208,'Seattle Seahawks vinder Super Bowl'],[308,'Formel 1-sæsonen begynder i Australien'],[315,'Jonas Vingegaard vinder Paris-Nice'],[412,'Wout van Aert vinder Paris-Roubaix'],[426,'Sabastian Sawe løber London Marathon på under to timer'],[508,'Giro d\'Italia begynder'],[530,'Paris Saint-Germain vinder Champions League'],[611,'VM i fodbold begynder i Nordamerika'],[704,'Tour de France begynder'],[712,'Jannik Sinner vinder Wimbledon'],[719,'Spanien vinder VM-finalen i fodbold'],[726,'Tadej Pogačar vinder Tour de France'],[913,'Alexander Zverev vinder US Open i tennis'],[1101,'Kimi Antonelli bliver Formel 1\'s yngste verdensmester'],[1203,'EM i kvindehåndbold begynder'],[1220,'Frankrig vinder EM i kvindehåndbold']]},
+{c:'Danmark',e:[[117,'Tusinder demonstrerer for Grønland i flere danske byer'],[121,'Et defekt søkabel mørklægger Bornholm'],[201,'Herrelandsholdet slår Tyskland i EM-finalen i håndbold'],[214,'Søren Torpegaard Lund vinder Dansk Melodi Grand Prix'],[218,'Kong Frederik ankommer til Nuuk på et tredagesbesøg'],[226,'Mette Frederiksen udskriver folketingsvalg'],[313,'Mathias Gidsel kåres til årets håndboldspiller i verden for tredje gang'],[324,'Danskerne stemmer til folketingsvalget'],[402,'Vikingeskibsmuseet fortæller om fundet af krigsskibet Dannebroge'],[424,'Thomas & Uber Cup i badminton begynder i Horsens'],[603,'En ny regering med S, SF, Radikale og Moderaterne præsenteres'],[624,'Copenhell begynder på Refshaleøen'],[627,'Ødum måler 37 grader, den højeste temperatur i Danmark nogensinde'],[918,'Danmark, Grønland og USA offentliggør en sikkerhedsaftale om Grønland'],[1104,'Studerende demonstrerer mod nedskæringer i SU\'en'],[1130,'Danske Mette Lyster Knudsen vælges til dommer ved Den Internationale Straffedomstol'],[1216,'TV 2 holder showet De Største Øjeblikke i Dansehallerne']]},
+{c:'Verden og popkultur',e:[[101,'Bulgarien går over til euroen'],[111,'Golden Globes uddeles'],[128,'Sarah Mullally bliver Englands første kvindelige ærkebiskop af Canterbury'],[208,'Bad Bunny giver halvlegsshow til Super Bowl'],[315,'Oscar-uddelingen løber af stablen'],[401,'Artemis II sendes af sted mod Månen'],[410,'Artemis II-besætningen lander i havet ud for San Diego'],[516,'Bulgarien vinder Eurovision'],[610,'Paven velsigner det højeste tårn på Sagrada Família'],[612,'Elon Musk bliver den første med en formue på over tusind milliarder dollar'],[619,'Toy Story 5 får premiere i USA'],[703,'Taylor Swift og Travis Kelce bliver gift'],[720,'Andy Burnham bliver britisk premierminister'],[731,'Spider-Man: Brand New Day får premiere i USA'],[812,'En total solformørkelse kan ses i dele af Europa'],[830,'NASA opsender Roman-rumteleskopet'],[902,'Filmfestivalen i Venedig åbner'],[1119,'Grand Theft Auto VI udkommer']]}
+];
+const day=n=>`${n%100}. ${['jan.','feb.','mar.','apr.','maj','juni','juli','aug.','sep.','okt.','nov.','dec.'][Math.floor(n/100)-1]}`;
+
+/* ---------- Nytår og 2026 ---------- */
+CATS.push('Året 2026');
+FACTS.push(...[
+[7,'Folketingsvalget','Marts, plakater og meget kaffe.','Hvor mange procent af vælgerne stemte ved folketingsvalget i 2026?','83,98','procent','Resten siger, at de var på vej.'],
+[7,'Folketingsvalget','Der var trængsel på stemmesedlen.','Hvor mange partier stillede op til folketingsvalget i 2026?','12','partier','Det svarer til to for hver type pålæg i køleskabet.'],
+[7,'Regeringen','Der blev drukket meget vand på Marienborg.','Hvor mange dage gik der fra valget til den nye regering blev præsenteret?','69','dage','Danmarkshistoriens længste forhandlinger. En kransekage kan ikke holde sig så længe.'],
+[7,'Unge vælgere','De skulle finde valgstedet for første gang.','Hvor mange førstegangsvælgere kunne stemme til folketingsvalget i 2026?','224.644','vælgere','Og alle blev spurgt af en bedstemor, om de nu huskede det.'],
+[7,'EM i håndbold','Februar i Herning. Hele landet stod op.','Hvor mange mål scorede Danmark i EM-finalen mod Tyskland i 2026?','34','mål','34-27. Det føltes som to timer og et halvt liv.'],
+[7,'Mathias Gidsel','Han løber altid og scorer næsten altid.','Hvor mange mål scorede Mathias Gidsel i alt ved EM i 2026?','68','mål','Turneringens topscorer. Vi andre blev forpustede af at se på.'],
+[7,'Eurovision','Før vi går hjem.','Hvilken placering fik Danmark i Eurovision-finalen i 2026?','7','. plads','Den bedste danske placering i 13 år.'],
+[7,'Eurovision','Et bulgarsk brag.','Hvor mange point fik vinderen Bulgarien i Eurovision i 2026?','516','point','Sangen hed Bangaranga. Nu har I den på hjernen.'],
+[7,'Sommervejr','Juni, sved og udsolgte ventilatorer.','Hvor mange grader blev det, da Danmark satte varmerekord i 2026?','37','grader','Og samme aften kom der hagl. Klassisk.'],
+[7,'Vejrhistorie','En gammel rekord faldt i juni.','Fra hvilket år var den gamle danske varmerekord, som blev slået i 2026?','1975','','Den holdt i 51 år. Det gør ingen havemøbler.'],
+[7,'Månen','Fire astronauter tog den lange vej rundt.','Hvor mange kilometer fra Jorden var Artemis II, da den var længst væk?','406.771','km','Så langt har ingen mennesker været hjemmefra før.'],
+[7,'Vinter-OL','Danskere i sne. Det sker.','Hvor mange danske atleter var med til vinter-OL i 2026?','39','atleter','25 af dem spillede ishockey.'],
+[7,'Vinter-OL','Naboen mod nord blev ved.','Hvor mange guldmedaljer vandt Norge ved vinter-OL i 2026?','18','guld','De har også nævnt det et par gange.'],
+[7,'Cykling','Italien i lyserødt.','Hvor mange etaper vandt Jonas Vingegaard på vej til sejren i Giro d\'Italia i 2026?','5','etaper','Den første dansker, der har vundet løbet.'],
+[7,'VM i fodbold','Finalen trak ud.','I hvilket minut scorede Spanien det eneste mål i VM-finalen i 2026?','106','. minut','Halvdelen af Danmark var gået i seng.'],
+[7,'Årets ord','Det har de kåret længe.','I hvilket år blev årets ord i Danmark kåret for første gang?','2006','','Vinderen var ommer. I 2026 blev det menneskeskabt.'],
+[7,'Kalenderen','Ikke alle år er lige lange på den måde.','Hvor mange kalenderuger er der i 2026?','53','uger','Så hvis året føltes langt, har du ret.'],
+[7,'Uheld','Pas på sorte katte.','Hvor mange gange faldt den 13. på en fredag i 2026?','3','gange','Februar, marts og november. Så ved du, hvem der har skylden.'],
+[5,'Nytårstalen','Gud bevare Danmark.','I hvilket år blev den kongelige nytårstale vist på tv for første gang?','1958','','Det var Frederik 9. Folk rejste sig op foran apparatet.'],
+[5,'Nytårstalen','Stauning satte sig ved mikrofonen.','I hvilket år holdt en dansk statsminister nytårstale for første gang?','1940','','Siden har den handlet om, at det går godt, men at vi skal passe på.'],
+[5,'Champagne','Derfor skal du ikke pege den mod svigermor.','Hvor mange bar er trykket i en flaske champagne?','6','bar (cirka)','Det er omkring tre gange så meget som i et bildæk.'],
+[5,'Nytårsaften','Klokkerne på Rådhuset ringer.','Hvor mange sekunder er der i nytårsaftens sidste time?','3.600','sekunder','Halvdelen går med at finde glas til alle.']
+].map(([c,e,t2,q,a,u,n])=>({c,e,t2,q,a,u,n})));
+const NY=new Set();
+const add=(list,items)=>items.forEach(x=>{list.push(x);NY.add(x)});
+// [påstand, sandt?, forklaring]
+const TF=[];add(TF,[
+['Larven egeprocessionsspinder var med i kampen om at blive årets ord.',1,'Den tabte til menneskeskabt. Larven tog det pænt.'],
+['Årets ord 2026 blev problemulv.',0,'Det blev menneskeskabt. Problemulv røg ud i semifinalen.'],
+['Danmark tabte en kamp ved EM i håndbold og vandt alligevel guld.',1,'Portugal vandt 31-29 i gruppespillet. Det taler vi ikke om.'],
+['Danmark vandt EM-finalen i håndbold med ét mål.',0,'Det blev 34-27. Syv mål. Vi havde råd til at trække vejret.'],
+['Storbritannien fik nul point af seerne i Eurovision.',1,'Juryerne gav dem ét point. Så de slap for den helt store ydmygelse.'],
+['Bulgarien vandt Eurovision for tredje gang.',0,'Det var første gang.'],
+['Giro d\'Italia begyndte i Bulgarien.',1,'Italiens rundtur begyndte i et andet land. Det er lidt ligesom en ferie til Billund via Oslo.'],
+['Jonas Vingegaard vandt både Giro d\'Italia og Tour de France.',0,'Han vandt i Italien, men måtte udgå af Touren efter et styrt.'],
+['Artemis II landede på Månen.',0,'De fløj rundt om den og hjem igen. En lang tur uden at stå af.'],
+['Artemis II havde det første rigtige toilet med så langt ud i rummet.',1,'Et lille skridt for et menneske, når det haster.'],
+['Danmarks nye varmerekord blev målt to steder på samme dag.',1,'Både ved Ødum og Beldringe. Så kan Jylland og Fyn skændes om den.'],
+['Den nye varmerekord blev sat på Bornholm.',0,'Det var Ødum ved Aarhus og Beldringe ved Odense.'],
+['Danmark vandt en medalje ved vinter-OL.',1,'Sølv til speedskateren Viktor Hald Thorup. Den første i 28 år.'],
+['Sverige vandt flest guldmedaljer ved vinter-OL.',0,'Det var Norge, med 18.'],
+['Madonna og Shakira optrådte i pausen ved VM-finalen i fodbold.',1,'Sammen med Justin Bieber og BTS. Der blev også spillet lidt fodbold.'],
+['VM-finalen i fodbold blev afgjort på straffespark.',0,'Spanien vandt 1-0 i den forlængede spilletid.'],
+['Danmarks nye regering har flere kvinder end mænd.',1,'Det er første gang i Danmarkshistorien.'],
+['Danmark var den første sang i Eurovision-finalen.',1,'Søren Torpegaard Lund åbnede showet.'],
+['Avengers og Dune: Del 3 fik dansk biografpremiere på samme dag.',1,'Popcornmaskinen har ikke været sig selv siden.'],
+['Dronning Margrethe holder nytårstalen igen i år.',0,'Det er kong Frederiks opgave nu.']
+]);
+add(WHO,['Hvem havde det vildeste 2026?','Hvem bryder sit nytårsforsæt først?','Hvem har lavet noget i 2026, som vi ikke skal nævne højt?','Hvem kan genkende flest sange fra 2026?','Hvem står altid med stjernekasteren alt for længe?','Hvem græder, når klokkerne ringer kl. 12?','Hvem falder, når vi hopper ind i 2027?','Hvem spiser det sidste stykke kransekage uden at spørge?','Hvem klagede mest over varmen i sommer?','Hvem råbte højest under EM i håndbold?','Hvem får mest ud af 2027?','Hvem har allerede glemt, hvad de lavede i januar?']);
+add(MIME,['At hoppe ind i det nye år','Butleren og tigerskindet','En champagneprop, der ikke vil ud','Kongens nytårstale','En raket, der ikke vil lette','Den varmeste dag nogensinde','En problemulv','At vinde EM i håndbold','Et nytårsforsæt, der varer to dage','En astronaut på vej til Månen','En stjernekaster','Dagen derpå']);
+add(DUEL,[['Året der gik','{A} og {B} nævner på skift noget, der skete i 2026. Den, der går i stå, taber.'],['Raketten','{A} og {B} laver lyden af en nytårsraket fra start til brag. Bordet kårer den flotteste.'],['Nytårsforsæt','{A} og {B} finder på skift på et nytårsforsæt til hinanden. Den, der griner først, taber.'],['Bordbomben','{A} og {B} laver den bedste forskrækkede mine. Bordet stemmer ved at klappe.']]);
+add(ALL,[['Same procedure','Alle går på skift som butleren og snubler over et usynligt tigerskind. Bordet kårer den bedste.'],['Springet','Alle hopper på skift ind i 2027 fra gulvet. Bordet kårer den mest elegante landing.'],['Nedtællingen','Alle lukker øjnene og rejser sig, når de tror, der er gået præcis 60 sekunder. Quizmasteren tager tid. Tættest på vinder.'],['Årets øjeblik','Alle beskriver deres 2026 med præcis tre ord. Bordet kårer det bedste.'],['Rakettegning','Tegn en raket med den forkerte hånd på 30 sekunder. Bordet kårer den flotteste.']]);
+add(LIVE,[
+['Året der gik','{A} skal huske.','Hvor mange ting, der skete i 2026, kan {A} nævne på 30 sekunder?','Store og små ting tæller. Bordet er dommer.',0,30,'Resten af året må vi læse om.'],
+['Nytårstalen','{A} skal tale til nationen.','Hvor mange sekunder kan {A} holde nytårstale uden at sige og?','Uret stopper ved det første og. Højst 60 sekunder.',1,0,'Gud bevare Danmark. Og os.'],
+['Forsætter','{A} skal love en hel masse.','Hvor mange nytårsforsætter kan {A} finde på i løbet af 20 sekunder?','Alt tæller, også de urealistiske.',0,20,'Vi har skrevet dem ned.'],
+['Stjernekaster','{A} skal stå helt stille.','Hvor mange sekunder kan {A} stå med strakt arm som en stjernekaster?','Uret stopper, når armen synker. Højst 90 sekunder.',1,0,'Den lyste næsten hele vejen.']
+].map(([e,t2,q,d,t,cd,n])=>({e,t2,q,d,t,cd,n})));
+add(WORDS,[
+['Egeprocessionsspinder','En larve med irriterende hår','En, der leder optoget ved en begravelse','Et gammelt møbel af eg'],
+['Dunkelflaute','En tid med hverken sol eller vind','En fløjte med dyb klang','En kedelig fest'],
+['Staldblind','Når man ikke længere ser fejlene hos sig selv','En hest med skyklapper','En, der ikke kan finde sin bil'],
+['Overflødighedshorn','Kransekage formet som et horn med godter i','Et ekstra horn på en gammel bil','En gæst, der taler for meget']
+]);
+DECKS.push({c:'Danske øjeblikke',e:[[120,'Danmark taber til Portugal ved EM i håndbold'],[205,'Klassefesten 4 får premiere'],[222,'Vinter-OL slutter'],[319,'De forbandede år 3 får premiere'],[406,'Artemis II kommer længere væk fra Jorden end nogen før'],[516,'Søren Torpegaard Lund bliver nummer syv i Eurovision'],[531,'Jonas Vingegaard vinder Giro d\'Italia'],[627,'Danmark får sin varmeste dag nogensinde'],[719,'Jonas Vingegaard må udgå af Tour de France'],[1201,'DR\'s julekalender Den Store Julefortælling begynder'],[1210,'Filmen Markens grøde får dansk premiere'],[1214,'Menneskeskabt kåres som årets ord'],[1216,'Avengers: Doomsday får dansk premiere'],[1225,'Jumanji får dansk premiere']]});
+TYPES.splice(2,0,{id:'tf',n:'2026 eller fantasi',d:'Skete det i år, eller har vi fundet på det?',m:3});
+FACTS.forEach(f=>{if(f.c===5||f.c===7)NY.add(f)});
+// Med nytårstema kommer to ting om nytår og 2026 for hver almindelig. Der trækkes fra enden.
+const tilt=(l,on)=>{if(!on)return mix(l);const a=mix(l.filter(x=>NY.has(x))),b=mix(l.filter(x=>!NY.has(x))),o=[];while(a.length||b.length){o.push(...a.splice(0,2),...b.splice(0,1))}return o.reverse()};
+
+/* ---------- Kransekage ---------- */
+function cake(el,left,total,big){
+ let g='';const N=total,H=big?170:165,base=big?236:214,rh=H/N;
+ if(big)g+='<ellipse cx="200" cy="262" rx="188" ry="30" fill="#7d0c20"/><ellipse cx="200" cy="246" rx="142" ry="22" fill="#fff3dc"/><ellipse cx="200" cy="242" rx="118" ry="15" fill="#ffc2b8"/>';
+ for(let i=0;i<left;i++){
+  const w=100-i*(78/N),y=base-i*rh,h=rh*1.12;
+  g+=`<rect x="${200-w}" y="${y-h}" width="${2*w}" height="${h}" rx="${h/2}" fill="#d9943f"/><path d="M${200+w*.35} ${y-h}h${w*.65-h/2}a${h/2} ${h/2} 0 0 1 0 ${h}h${-(w*.65-h/2)}z" fill="#b8702a"/>`;
+  const k=Math.max(3,Math.round(w/11)),st=2*(w-h/2)/k;let d=`M${200-w+h/2} ${y-h*.72}`;
+  for(let j=0;j<k;j++)d+=`q${st/2} ${h*.95} ${st} 0`;
+  g+=`<path d="${d}" fill="none" stroke="#fffaf0" stroke-width="${Math.max(2.6,h*.17)}" stroke-linecap="round"/>`;
+ }
+ const flag=(x,y,s,r)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 0V-46" stroke="#3a0711" stroke-width="2.5"/><path d="M1-46h36v25H1z" fill="#e8304a" stroke="#fff3dc" stroke-width="1.5"/><path d="M13-46v25M1-33.500h36" stroke="#fff" stroke-width="5"/></g>`;
+ const ty=base-left*rh;
+ if(left)g+=flag(200,ty+4,big?.9:.8,0);
+ if(big){g+=flag(262,170,.7,24)+`<g transform="translate(138 170) scale(-1 1)">${flag(0,0,.7,24)}</g>`;
+  const chip=(x,y,c)=>`<g transform="translate(${x} ${y})"><path d="M-27 0v9a27 11 0 0 0 54 0V0z" fill="#3a0711"/><ellipse rx="27" ry="11" fill="${c}"/><ellipse rx="25" ry="9.500" fill="none" stroke="#fff3dc" stroke-width="4" stroke-dasharray="9 9"/><ellipse rx="14" ry="5.500" fill="#fff3dc"/></g>`;
+  for(let i=0;i<5;i++)g+=chip(46+(i%2)*3,262-i*10,i%2?'#d9943f':'#e8304a');
+  for(let i=0;i<3;i++)g+=chip(354-(i%2)*3,264-i*10,i%2?'#e8304a':'#d9943f');
+  g+=chip(96,276,'#d9943f');
+  [[40,60,'#ffc2b8'],[88,28,'#fff3dc'],[66,120,'#d9943f'],[330,40,'#fff3dc'],[362,96,'#ffc2b8'],[306,92,'#d9943f'],[118,84,'#ffc2b8'],[284,22,'#ffc2b8'],[26,150,'#fff3dc'],[376,160,'#d9943f']].forEach(([x,y,c],i)=>g+=`<rect x="${x}" y="${y}" width="8" height="16" rx="2" fill="${c}" transform="rotate(${i*37} ${x} ${y})"/>`);
+ }
+ el.innerHTML=g;
+}
+
+/* ---------- Tal ---------- */
+const num=t=>{t=String(t).trim().replace(/\s/g,'');if(!t)return null;
+ if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'');
+ const n=Number(t);return Number.isFinite(n)?n:null};
+const year=q=>/^I hvilket år/i.test(q.q);
+const fmt=(v,q)=>v==null?'intet gæt':year(q)?String(v):v.toLocaleString('da-DK',{maximumFractionDigits:2});
+
+/* ---------- Indstillinger ---------- */
+const DEF={mins:40,types:TYPES.map(t=>t.id),cats:CATS.map((_,i)=>i),pace:1,play:true,theme:true,cv:2};
+const cfg=(s=S)=>{const c={...DEF,...(s.cfg||{})};return s.cfg&&s.cfg.cv!==2?{...c,types:[...c.types,'tf'],cats:[...c.cats,7],cv:2}:c};
+const START=50,MIN=2,BIDS=[2,5,10,20],LOAN=15,FEE=5;
+const roundMin=c=>{const o=TYPES.filter(t=>c.types.includes(t.id)),q=o.find(t=>t.id==='num'),x=o.filter(t=>t!==q),a=x.reduce((n,t)=>n+t.m,0)/(x.length||1);return(q&&x.length?(q.m+a)/2:q?q.m:a)*(c.pace<1?.8:1)};
+
+/* ---------- Spillets regler. Rene funktioner på en kopi af tilstanden ---------- */
+const isBot=p=>p.startsWith('bot'),playing=s=>s.order.filter(p=>!s.sit.includes(p));
+const pot=s=>Object.values(s.tot||{}).reduce((a,b)=>a+b,0);
+const next=(s,from,ok)=>{const i=s.order.indexOf(from);for(let k=1;k<=s.order.length;k++){const p=s.order[(i+k+s.order.length)%s.order.length];if(ok(p))return p}return null};
+function startGame(old,all,host){
+ const c=cfg(old),pl=c.play?all:all.filter(p=>p.id!==host),order=mix(pl.map(p=>p.id)),s={seq:old.seq||0,v:4,cfg:c,host,t0:Date.now(),order,names:{},chips:{},loans:{},r:0};
+ all.forEach(p=>s.names[p.id]=p.name);order.forEach(p=>{s.chips[p]=START;s.loans[p]=0});
+ let turn=order.filter(p=>!isBot(p));if(!turn.length)turn=[...order];
+ const who=(not)=>{const i=turn.findIndex(p=>p!==not),p=i<0?order.find(x=>x!==not):turn.splice(i,1)[0];if(i>=0)turn.push(p);return p};
+ const own=mix(pl.flatMap(p=>(p.own||[]).map(o=>({k:'num',q:o.q,a:String(o.a),u:'',by:p.id,e:'Om '+p.name,t2:p.name+' har selv skrevet spørgsmålet.',n:'Det bliver ført til referat.'}))));
+ const pool={num:[...tilt(FACTS.filter(f=>c.cats.includes(f.c)),c.theme).map(f=>({k:'num',q:f.q,a:f.a,u:f.u,e:f.e,t2:f.t2,n:f.n})),...own],
+  live:tilt(LIVE,c.theme).map(l=>({k:'live',q:l.q,e:l.e,t2:l.t2,d:l.d,t:l.t||0,cd:l.cd||0,all:l.all||0,n:l.n})),
+  word:tilt(WORDS,c.theme).map(w=>{const o=mix(w.slice(1));return{k:'word',q:'Hvad betyder ordet '+w[0].toLowerCase()+'?',e:NY.has(w)?'Et ord til nytår':'Et gammelt ord',t2:NY.has(w)?'Du har hørt det i år. Måske.':'Dine bedsteforældre ville kende det.',o,a:o.indexOf(w[1])}}),
+  tf:mix(TF).map(x=>({k:'tf',e:'Året 2026',t2:'Skete det, eller har vi fundet på det?',q:x[0],o:['Det skete','Ren fantasi'],a:x[1]?0:1,n:x[2]})),
+  who:tilt(WHO,c.theme).map(q=>({k:'who',q,e:'Jer selv',t2:'Hvor godt kender I hinanden?'})),
+  duel:order.length<4?[]:tilt(DUEL,c.theme).map(d=>({k:'duel',e:d[0],t2:'{A} mod {B}.',q:'Hvem vinder: {A} eller {B}?',d:d[1]})),
+  mime:tilt(MIME,c.theme).map(w=>({k:'mime',e:'Noget dansk uden ord',t2:'{A} skal mime.',q:'Hvad mimer {A}?',w})),
+  all:tilt(ALL,c.theme).map(a=>({k:'all',e:a[0],t2:'Alle skal i gang.',q:a[0],d:a[1]})),
+  tl:mix(DECKS.map((_,i)=>i)).map(i=>({k:'tl',c:i,e:DECKS[i].c+' i 2026',t2:'Hvor godt husker du året?',q:DECKS[i].c+' i 2026'}))};
+ s.plan=[];let sum=0,bag=[],quiz=c.types.includes('num');const oth=c.types.filter(t=>t!=='num');
+ while(sum<c.mins*1.6&&s.plan.length<60){
+  let t=null;const wantQ=quiz&&pool.num.length&&(s.plan.length%2===0||!oth.some(x=>pool[x].length));
+  if(wantQ)t='num';else{if(!bag.some(x=>pool[x].length))bag=mix(oth.filter(x=>pool[x].length));while(bag.length&&!t){const x=bag.pop();if(pool[x].length)t=x}}
+  if(!t){if(quiz&&pool.num.length)t='num';else break}
+  const q=pool[t].pop(),r={q,sit:[],A:null,B:null};
+  if(q.by)r.sit=[q.by];else if((t==='live'&&!q.all)||t==='mime'){r.A=who();r.sit=[r.A]}else if(t==='duel'){r.A=who();r.B=who(r.A);r.sit=[r.A,r.B]}
+  s.plan.push(r);sum+=TYPES.find(x=>x.id===t).m*(c.pace<1?.8:1);
+ }
+ s.last=s.plan.length===1;return newRound(s);
+}
+// Alle byder samtidig ud fra emne og hint. Bud og gæt ligger hos hver spiller, til runden lukkes.
+function newRound(s){
+ const r=s.plan[s.r],q=r.q;s.sit=r.sit;s.tot={};s.turn=null;s.res=null;s.ph='bid';s.lent=[];s.bg={};s.bb={};s.tl=null;
+ r.sit.forEach(p=>s.chips[p]+=FEE);
+ playing(s).forEach(p=>{if(s.chips[p]<MIN){s.chips[p]+=LOAN;s.loans[p]++;s.lent.push(p)}
+  if(isBot(p)){const a=num(q.a??'');s.bb[p]=mix(BIDS.slice(0,3))[0];
+   s.bg[p]=q.o?Math.floor(Math.random()*q.o.length):q.k==='who'?mix(s.order)[0]:q.k==='duel'?mix([r.A,r.B])[0]:a==null?5+Math.floor(Math.random()*40):Math.round(year(q)?a+(Math.random()-.5)*80:a*(.5+Math.random()*1.2))}});
+ return s;
+}
+function closeBids(s,b){
+ playing(s).forEach(p=>{const n=Math.min(Math.max(MIN,b[p]||0),s.chips[p]);s.chips[p]-=n;s.tot[p]=n});
+ const k=s.plan[s.r].q.k;if(k==='tl')return beginPlace(s);
+ s.ph=k==='mime'||k==='all'?'measure':'guess';return s;
+}
+const closeGuess=s=>{s.ph=['live','duel'].includes(s.plan[s.r].q.k)?'measure':'drum';return s};
+const D=(s,i)=>DECKS[s.tl.c].e[i][0],inn=s=>playing(s).filter(p=>!s.tl.out.includes(p));
+function beginPlace(s){
+ const c=s.plan[s.r].q.c,d=mix(DECKS[c].e.map((_,i)=>i));
+ s.tl={c,line:[d[0]],deck:d.slice(1),out:[],msg:null};s.ph='place';s.turn=next(s,s.order[s.r%s.order.length],p=>inn(s).includes(p));return s;
+}
+// Forkert plads: du er ude. Kortet ender altid det rette sted. Den sidste vinder.
+function place(s,p,pos){
+ const t=s.tl,e=t.deck.shift(),L=t.line,x=D(s,e),ok=pos>=0&&(!pos||D(s,L[pos-1])<=x)&&(pos===L.length||D(s,L[pos])>=x);
+ let k=L.findIndex(i=>D(s,i)>x);if(k<0)k=L.length;L.splice(ok?pos:k,0,e);t.msg={p,ok,e};if(!ok)t.out.push(p);
+ const left=inn(s);
+ if(left.length>1&&t.deck.length){s.turn=next(s,p,q=>left.includes(q));return s}
+ s.turn=null;return resolve(s,Object.fromEntries(playing(s).map(q=>[q,left.includes(q)?0:1])),{},null);
+}
+// Vinderen tager højst sit eget bud fra hver af de andre. Resten går tilbage. Rammer ingen, får alle deres bud igen.
+function resolve(s,dist,g,ans,exact=true){
+ const all=playing(s),d=p=>dist[p]??Infinity,best=Math.min(...all.map(d)),none=best===Infinity||exact&&best>0,W=none?[]:all.filter(p=>d(p)===best),won={},back={};
+ W.forEach(p=>won[p]=s.tot[p]);
+ all.filter(p=>!W.includes(p)).forEach(p=>{let left=s.tot[p];W.forEach(w=>{const n=Math.floor(Math.min(s.tot[p],s.tot[w])/W.length);won[w]+=n;left-=n});if(left)back[p]=left});
+ for(const p in won)s.chips[p]+=won[p];for(const p in back)s.chips[p]+=back[p];
+ s.res={won,back,ans,none,rows:[...all].sort((a,b)=>d(a)-d(b)).map(p=>({p,g:g[p]??null}))};s.ph='result';return s;
+}
+function reveal(s,ans){
+ const k=s.plan[s.r].q.k,ps=playing(s),g=Object.fromEntries(ps.map(p=>[p,guessOf(s,p)])),d={};
+ if(k==='num'||k==='live'){ps.forEach(p=>{if(g[p]!=null)d[p]=Math.abs(g[p]-ans)});return resolve(s,d,g,ans,false)}
+ if(k==='mime'||k==='all'){ps.forEach(p=>d[p]=p===ans?0:1);return resolve(s,d,{},ans)}
+ if(k==='who'){const c={};ps.forEach(p=>{if(g[p]!=null)c[g[p]]=(c[g[p]]||0)+1});const m=Math.max(0,...Object.values(c));ans=Object.keys(c).filter(x=>c[x]===m)}
+ ps.forEach(p=>{if(g[p]!=null)d[p]=(Array.isArray(ans)?ans.includes(g[p]):g[p]===ans)?0:1});return resolve(s,d,g,ans);
+}
+// Spillet holder selv øje med tiden og melder sidste runde.
+function nextRound(s){
+ if(s.last||s.r>=s.plan.length-1){s.ph='end';return s}
+ s.r++;const el=(Date.now()-s.t0)/60000;if(cfg(s).mins-el<el/s.r*1.4||s.r===s.plan.length-1)s.last=true;return newRound(s);
+}
+const total=(s,p)=>s.chips[p]-s.loans[p]*LOAN;
+
+/* ---------- Net: telefonerne taler sammen via en offentlig beskedserver (MQTT over WebSocket), uden login ----------
+   Koden i linket er både adresse og nøgle: beskederne er krypteret, så serveren og andre på den ikke kan læse dem. */
+const BROKERS=window.BROKERS||['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081'];
+const url=()=>new URLSearchParams(location.search),rnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');
+const dial=i=>new Promise(res=>{
+ let c,ok=false;try{c=mqtt.connect(BROKERS[i],{clientId:'kp-'+rnd(12),reconnectPeriod:2000,connectTimeout:8000,clean:true})}catch(e){return res(null)}
+ const t=setTimeout(()=>{if(!ok){c.end(true);res(null)}},9000);c.on('error',()=>{});c.once('connect',()=>{ok=true;clearTimeout(t);res(c)});
+});
+// Et nyt spil tager den første server, der svarer. Den skrives i linket, så alle havner samme sted.
+async function firstServer(){return new Promise(done=>{let n=0,won=false;BROKERS.forEach((_,i)=>dial(i).then(c=>{n++;if(c&&!won){won=true;done([c,i])}else if(c)c.end(true);if(n===BROKERS.length&&!won)done([null,0])}))})}
+async function openNet(){
+ if(typeof mqtt==='undefined'||!self.crypto?.subtle)return null;
+ let code=url().get('spil'),c,b;
+ if(code){b=+(url().get('b')||0);if(!BROKERS[b])b=0;c=await dial(b);while(!c){conn='slow';render();c=await dial(b)}}
+ else{[c,b]=await firstServer();if(!c)return null;code=rnd(12);history.replaceState(null,'','?spil='+code+'&b='+b)}
+ const enc=new TextEncoder,sha=x=>crypto.subtle.digest('SHA-256',enc.encode(x));
+ const key=await crypto.subtle.importKey('raw',await sha('kransekagepoker-n:'+code),'AES-GCM',false,['encrypt','decrypt']);
+ const base='kransekagepoker/'+[...new Uint8Array(await sha('kransekagepoker-t:'+code))].slice(0,12).map(x=>x.toString(16).padStart(2,'0')).join('')+'/';
+ const docs={},subs=[];let ready=false,q=Promise.resolve();
+ const snap=p=>({id:p.split('/').pop(),exists:p in docs,data:()=>docs[p],metadata:{fromCache:false,hasPendingWrites:false}});
+ const tell=()=>{if(ready)subs.forEach(f=>f())};
+ const send=async(p,d)=>{const iv=crypto.getRandomValues(new Uint8Array(12)),x=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(p)},key,enc.encode(JSON.stringify(d)))),m=new Uint8Array(12+x.length);m.set(iv);m.set(x,12);
+  if(!c.connected)throw Error('offline');
+  await new Promise((ok,no)=>{const t=setTimeout(()=>no(Error('timeout')),9000);c.publish(base+p,m,{retain:true,qos:1},e=>{clearTimeout(t);e?no(e):ok()})})};
+ // Mister serveren noget, eller kommer en gammel besked igennem, sender de andre telefoner det nyeste igen.
+ const share=()=>{if(docs['game/state'])send('game/state',docs['game/state']).catch(()=>{});for(const p in docs)if(p==='players/'+me)send(p,docs[p]).catch(()=>{})};
+ c.on('message',(t,m)=>{const p=t.slice(base.length);
+  if(p==='hi'){setTimeout(share,300+Math.random()*1200);return}
+  q=q.then(async()=>{try{
+   const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:m.slice(0,12),additionalData:enc.encode(p)},key,m.slice(12))));
+   if(p==='game/state'&&docs[p]&&d.seq<docs[p].seq){if(S.host===me)share();return}
+   docs[p]=d;tell()}catch(e){}})});
+ const join=()=>c.subscribe(base+'#',{qos:1},()=>{c.publish(base+'hi','1');if(!ready)setTimeout(()=>{ready=true;tell()},1500)});
+ c.on('connect',()=>{lost=false;join();render()});c.on('close',()=>{if(!lost){lost=true;setTimeout(render,2500)}});join();
+ return{doc:p=>({set:d=>send(p,d),onSnapshot:f=>{const g=()=>f(snap(p));subs.push(g);if(ready)g()}}),
+  collection:n=>({onSnapshot:f=>{const g=()=>f({docs:Object.keys(docs).filter(p=>p.startsWith(n+'/')).map(snap),metadata:{fromCache:false}});subs.push(g);if(ready)g()}})};
+}
+let lost=false;
+const link=()=>location.origin+location.pathname+'?spil='+url().get('spil')+'&b='+(url().get('b')||0);
+const qr=()=>{if(typeof qrcode!=='function')return '';const q=qrcode(0,'M');q.addData(link());q.make();const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x} ${y}h1v1h-1z`;return `<svg viewBox="-3 -3 ${n+6} ${n+6}" role="img" aria-label="QR-kode til spillet" shape-rendering="crispEdges"><path fill="#fff" d="M-3-3h${n+6}v${n+6}h-${n+6}z"/><path fill="#3a0711" d="${d}"/></svg>`};
+const invite=()=>conn==='on'?`<div class="paper inv"><h2>Få de andre med</h2>${qr()}<p>Scan koden med kameraet, og skriv dit navn. Der kræves intet login.</p><button data-a="share">Del linket</button></div>`:'';
+
+
+/* ---------- Forbindelse ---------- */
+let S={seq:0,ph:'lobby'},conf=S,P={},me=null,DB=null,conn='home',sel=null,t0=0,err='',timer=null,beat=null,tick=null,master=false,take=false;
+const nm=p=>S.names?.[p]||P[p]?.name||'En gæst';
+const fill=(t,o)=>esc(t).replace(/\{([AB])\}/g,(m,k)=>o[k]==null?'':esc(nm(o[k])));
+const DENY='Det blev ikke sendt. Tjek nettet, og prøv igen.';
+async function put(fn){
+ const seq=S.seq,s=fn(JSON.parse(JSON.stringify(S)));if(!s)return;s.seq=seq+1;S=s;err='';render();
+ if(!DB){conf=s;return}
+ try{await DB.doc('game/state').set(s)}catch(e){if(S===s){S=conf;err=DENY;render()}}
+}
+async function putMe(x,id=me){
+ const old=P[id],d={...old,...x};P={...P,[id]:d};err='';render();
+ if(!DB)return;
+ try{await DB.doc('players/'+id).set(d)}catch(e){P={...P};if(old)P[id]=old;else delete P[id];err=DENY;render()}
+}
+const lobby=()=>Object.entries(P).filter(([,p])=>p.on).map(([id,p])=>({...p,id})).sort((a,b)=>(a.t||0)-(b.t||0));
+const rk=s=>s.host+'-'+s.gid+'-'+s.r;
+const guessOf=(s,p)=>isBot(p)?s.bg[p]:P[p]?.g?.k===rk(s)?P[p].g.v:null;
+
+/* ---------- Tempo: hvert trin har pauser, som telefonen selv holder ---------- */
+const pc=()=>cfg().pace,SECS=()=>pc()<1?35:60;
+const beats=()=>({bid:[5000],guess:[3200],measure:[3200],place:S.tl?.msg?[2200,5600]:[3200],result:[2800,5200,7200,8800]}[S.ph]||[]).map(x=>x*pc());
+const B=()=>beats().filter(x=>Date.now()-t0>=x).length;
+const bidOpen=()=>5000*pc();
+const bidOf=(s,p)=>isBot(p)?(Date.now()-t0>bidOpen()+1500*(1+s.order.indexOf(p))?Math.min(s.bb[p],s.chips[p]):null):P[p]?.b?.k===rk(s)?Math.min(P[p].b.n,s.chips[p]):null;
+const bidsNow=s=>Object.fromEntries(s.order.map(p=>[p,s.sit.includes(p)?0:s.ph==='bid'?bidOf(s,p)||0:s.tot[p]||0]));
+// Jetoner, som de skal vises lige nu: bud er trukket fra, og gevinsten kommer først, når skålen tømmes.
+const shown=p=>S.chips[p]-(S.ph==='bid'?bidsNow(S)[p]:S.ph==='result'&&B()<3?(S.res.won[p]||0)+(S.res.back[p]||0):0);
+
+/* ---------- Visning ---------- */
+const last={};
+const html=(id,h)=>{if(last[id]===h)return;last[id]=h;const f=document.activeElement?.id,o=$('more')?.open,v=[...$(id).querySelectorAll('input')].map(e=>[e.id,e.value]);$(id).innerHTML=h;v.forEach(([i,x])=>{const e=$(i);if(e)e.value=x});if(o&&$('more'))$('more').open=true;if(f&&$(f)&&$(id).contains($(f)))$(f).focus({preventScroll:true})};
+const inGame=()=>S.order?.includes(me),ctl=()=>S.host===me||take;
+const lead=(t,a)=>ctl()?`<button class="go" data-a="${a}">${t}</button>`:wait('fører spillet videre');
+const wait=x=>`<p class="mid"><b>${esc(nm(S.host))}</b> ${x}.</p><button class="txt" data-a="take">Overtag for ${esc(nm(S.host))}</button>`;
+const COL=['#ffd34d','#ffffff','#ff9d8a','#5b1fb0','#2f9bd8','#1d1d1d','#ff7a1a','#7fd6c2'],col=p=>COL[S.order.indexOf(p)%COL.length];
+const outNow=()=>{const t=S.tl;return !t?[]:t.msg&&!t.msg.ok&&B()<1?t.out.filter(p=>p!==t.msg.p):t.out};
+function status(p){
+ const s=S,b=B(),r=s.plan[s.r];
+ if(s.sit.includes(p))return r.q.by===p?'Kender svaret':'Skal på gulvet';
+ if(outNow().includes(p))return 'Røg ud';
+ if(s.ph==='bid')return bidOf(s,p)?'✓ Har budt':'Tænker …';
+ if(s.ph==='guess')return guessOf(s,p)!=null?'✓ Har gættet':'Gætter …';
+ if(s.ph==='place')return s.turn===p&&b>=beats().length?(p===me?'Din tur':'Vælger nu'):'Er stadig med';
+ if(s.ph==='result'&&b>=2&&s.res.won[p])return 'Vandt';
+ return '';
+}
+const seat=p=>{const b=bidsNow(S)[p],t=S.ph==='place'&&S.turn===p&&B()>=beats().length;return `<div class="seat${t?' turn':''}${S.sit.includes(p)||outNow().includes(p)?' out':''}"><b><i style="background:${col(p)}"></i>${esc(nm(p))}</b><b>${shown(p)}</b><span class="st">${status(p)}</span><span class="bet">${b?'bød '+b:''}</span></div>`};
+/* Din egen stak: tårne med ti jetoner i hvert */
+function mine(){
+ if(!inGame())return '';
+ const n=shown(me),b=bidsNow(S)[me],k=Math.min(14,Math.ceil(n/10)),c=col(me),dn=S.ph==='result'&&B()>=3?(S.res.won[me]||0)+(S.res.back[me]||0)-(S.tot[me]||0):null;let g='';
+ for(let i=0;i<k;i++)for(let j=0;j<Math.min(10,n-i*10);j++)g+=`<g transform="translate(${13+i*25} ${49-j*4.4})"><path d="M-11 0v4a11 4 0 0 0 22 0V0z" fill="${c}"/><path d="M-11 0v4a11 4 0 0 0 22 0V0z" fill="#3a0711" opacity=".4"/><ellipse rx="11" ry="4" fill="${c}" stroke="#3a0711"/></g>`;
+ return `<div class="me"><p><span>Dine jetoner</span><strong>${n}</strong></p><svg viewBox="0 0 ${Math.max(150,k*25+2)} 58" preserveAspectRatio="xMinYMax meet" aria-hidden="true">${g}</svg><p class="r">${dn!=null&&!S.sit.includes(me)?`<b>${dn>0?'+':dn<0?'−':''}${Math.abs(dn)}</b><span>i denne runde</span>`:b?`<b>${b}</b><span>i skålen</span>`:`<span>${status(me)}</span>`}</p></div>`;
+}
+let pile=[],shownId='';
+const spot=i=>{let row=0,c=8;while(i>=c){i-=c;row++;c=Math.min(8+row,12)}return[180+(i-(c-1)/2)*17+(row%2?2:-2),159-row*7]};
+const jeton=(p,i,d)=>{const [x,y]=spot(i),c=col(p);return `<g class="j${d==null?'':' drop'}" style="${d==null?'':`animation-delay:${d}ms`}"><g transform="translate(${x} ${y})"><path d="M-11 0v5a11 4.500 0 0 0 22 0V0z" fill="${c}"/><path d="M-11 0v5a11 4.500 0 0 0 22 0V0z" fill="#3a0711" opacity=".38"/><ellipse rx="11" ry="4.500" fill="${c}" stroke="#3a0711" stroke-width="1"/><ellipse rx="6" ry="2.200" fill="none" stroke="#3a0711" stroke-width="1" opacity=".55"/></g></g>`};
+
+function bowl(){
+ const want=bidsNow(S),sum=Object.values(want).reduce((a,b)=>a+b,0),id=S.gid+'-'+S.r,g=$('pile'),done=S.ph==='result'&&B()>=3;
+ if(shownId!==id){shownId=id;pile=[];g.innerHTML='';const c=$('clock');c.style.animation='none';void c.offsetWidth;c.style.animation=`run ${SECS()}s linear ${bidOpen()}ms both`}
+ const have={};pile.forEach(p=>have[p]=(have[p]||0)+1);
+ let less=false,add=[];S.order.forEach(p=>{let d=want[p]-(have[p]||0);if(d<0){less=true;pile=pile.filter(x=>x!==p||d++>=0)}for(;d>0;d--)add.push(p)});
+ if(less)g.innerHTML=pile.map((p,i)=>jeton(p,i)).join('');
+ if(add.length){const n=pile.length,gap=Math.min(110,1400/add.length);pile.push(...add);if(!done)g.insertAdjacentHTML('beforeend',add.map((p,k)=>jeton(p,n+k,k*gap)).join(''));try{navigator.vibrate?.(30)}catch(e){}}
+ $('bowl').classList.toggle('empty',done);$('bowl').classList.toggle('small',S.ph!=='bid');
+ $('count').textContent=done?'':sum;$('potl').textContent=!done?(sum?'jetoner i skålen':'Skålen er tom'):S.res.none?'Alle får deres bud tilbage':Object.entries(S.res.won).map(([p,n])=>`${nm(p)} får ${n}`).join(' · ');
+ $('clock').hidden=S.ph!=='bid'||B()<1;
+}
+function render(){
+ clearTimeout(timer);clearTimeout(beat);
+ const L=S.ph==='lobby',mid=!L&&S.ph!=='end';
+ $('hero').hidden=!L||master;$('top').hidden=L;$('foot').hidden=L;$('cake').style.display=P[me]?.on?'none':'';
+ for(const i of['steps','bowl','seats','mig'])$(i).hidden=!mid;
+ const e=(lost&&conn==='on'?'<p class="say" role="status">Forbindelsen røg. Prøver igen …</p>':'')+(err?`<p class="say" role="alert">${esc(err)}</p>`:'');
+ if(L){if(last.key!=='L'+master){last.key='L'+master;scrollTo(0,0)}html('stage',e+(master?masterHtml():lobbyHtml()));return}
+ const key=[S.gid,S.r,S.ph,S.tl?.line.length].join();if(last.key!==key){last.key=key;t0=Date.now();clearInterval(tick);tick=null;sel=null;take=false;master=false;scrollTo(0,0);if(S.ph==='place'&&S.turn===me)try{navigator.vibrate?.(120)}catch(x){}}
+ if(mid){
+  const k=S.plan[S.r].q.k,left=cfg().mins-(Date.now()-S.t0)/60000,st=k==='tl'?['Byd','Placér','Vinder']:k==='mime'||k==='all'?['Byd','I gang','Vinder']:['Byd','Gæt','Svar'],on={bid:0,guess:1,place:1,measure:1}[S.ph]??2;
+  $('rt').textContent=S.last?'Sidste runde':`Runde ${S.r+1}`;$('rs').textContent=S.last?'':`cirka ${Math.max(5,Math.round(left/5)*5)} min tilbage`;
+  html('steps',st.map((x,i)=>`<li${i===on?' aria-current="step"':''}>${x}</li>`).join(''));bowl();html('mig',mine());html('seats',S.order.filter(p=>p!==me).map(seat).join(''));
+ }else{$('rt').textContent='Finalen';$('rs').textContent=''}
+ html('stage',e+(mid&&!inGame()&&S.host!==me?'<p class="order">Spillet er i gang. Du kigger med og kan være med næste gang.</p>':'')+({bid,guess,place:placing,drum,measure,result,end})[S.ph]());
+ const d=beats().find(x=>Date.now()-t0<x);if(d)beat=setTimeout(render,d-(Date.now()-t0)+20);
+ auto();
+}
+const HOW=`<ol class="how"><li><b>Byd</b> jetoner, når du ser emnet og et hint.</li><li><b>Løs opgaven.</b> Det kan være at gætte, mime, huske eller stå på ét ben.</li><li><b>Vind</b> jetonerne i skålen. Flest jetoner til sidst vinder spillet.</li></ol>`;
+function lobbyHtml(){
+ const pl=lobby(),on=P[me]?.on,own=P[me]?.own||[],c=cfg();
+ if(conn==='home')return '<button class="go" data-a="create">Start et nyt spil</button><p class="mid">Skal du være med i et spil, der er i gang? Scan QR-koden på en af de andres telefon.</p>'+HOW+'<button class="txt" data-a="solo">Øv dig alene mod robotter</button>';
+ if(conn==='wait')return '<p class="order">Forbinder til bordet …</p>';
+ if(conn==='slow')return '<p class="order"><b>Der er ikke hul igennem endnu</b>Tjek nettet, og lad siden stå åben. Den prøver selv igen.</p>';
+ let h=conn==='off'?'<p class="order"><b>Øvetilstand</b>Her er du alene med robotterne. Vil I spille sammen, så genindlæs siden, og start et nyt spil.</p>':'';
+ if(!on)h+=`<div class="paper" style="display:grid;gap:12px"><h2>Hvad hedder du?</h2><input id="nick" maxlength="14" autocomplete="off" placeholder="Navn eller kælenavn" aria-label="Dit navn"><button class="go" data-a="join" style="background:var(--red);color:var(--cream)">Sæt mig ved bordet</button></div>`;
+ if(on)h+=invite();
+ h+=`<h2>Ved bordet</h2>${pl.length?`<ul class="list">${pl.map(p=>`<li><b>${esc(p.name)}${p.id===me?' (dig)':''}</b><button class="txt" data-a="kick" data-p="${esc(p.id)}">${p.id===me?'Gå fra bordet':'Fjern'}</button></li>`).join('')}</ul>`:'<p>Der sidder ingen endnu. Vær den første.</p>'}`;
+ if(!on)return h+HOW;
+ h+=`<div class="order" style="display:grid;gap:10px"><b>Én af jer er quizmaster</b><span>Quizmasteren vælger opgaver og varighed og starter spillet. Lige nu: ${c.mins} minutter og ${c.types.length} slags opgaver.</span><button class="go" data-a="master">Jeg er quizmaster</button></div>`+HOW;
+ return h+`<details id="more"><summary>Skriv et spørgsmål om dig selv</summary><div class="opts"><p>Svaret skal være et tal. Du sidder over i den runde og får ${FEE} jetoner.</p><input id="oq" maxlength="180" autocomplete="off" placeholder="Hvor mange …?" aria-label="Dit spørgsmål"><div class="row"><input id="oa" inputmode="decimal" autocomplete="off" placeholder="Svar" aria-label="Svar som tal"><button data-a="own">Gem</button></div>${own.length?`<ul class="list">${own.map((o,i)=>`<li><span>${esc(o.q)} <b>${esc(o.a)}</b></span><button class="txt" data-a="unown" data-i="${i}">Slet</button></li>`).join('')}</ul>`:''}</div></details>`;
+}
+function masterHtml(){
+ const c=cfg(),pl=lobby(),n=pl.length-(c.play?0:1),seg=(k,o)=>`<div class="seg" style="grid-template-columns:repeat(${o.length},1fr)">${o.map(([v,t])=>`<button data-a="set" data-k="${k}" data-v="${v}" aria-pressed="${c[k]===v}">${t}</button>`).join('')}</div>`,rounds=Math.max(1,Math.round(c.mins/roundMin(c)));
+ return `<div><button class="txt" data-a="unmaster" style="padding-left:0">Tilbage til bordet</button><h1 class="mt">Quizmaster</h1></div>
+ <h2>Hvor længe?</h2>${seg('mins',[[20,'20'],[40,'40'],[60,'60'],[90,'90']])}<p>Minutter i alt. Det bliver til cirka ${rounds} runder, og appen siger selv til, når det er sidste runde.</p>
+ <h2>Tempo</h2>${seg('pace',[[1,'Roligt<small>god tid til snak</small>'],[.65,'Kvikt<small>korte pauser</small>']])}
+ <h2>Indhold</h2>${seg('theme',[[true,'Mest nytår og 2026'],[false,'Lidt af hvert']])}
+ <h2>Opgaver</h2><div class="tog">${TYPES.map(t=>`<button data-a="tog" data-k="types" data-v="${t.id}" aria-pressed="${c.types.includes(t.id)}"><b>${t.n}</b><small>${t.d}</small></button>`).join('')}</div>
+ ${c.types.includes('num')?`<h2>Kategorier i talquizzen</h2><div class="cats">${CATS.map((t,i)=>`<button data-a="tog" data-k="cats" data-v="${i}" aria-pressed="${c.cats.includes(i)}">${t}</button>`).join('')}</div>`:''}
+ <h2>Spiller du selv med?</h2>${seg('play',[[true,'Ja'],[false,'Nej, jeg styrer']])}
+ <h2>Ved bordet: ${pl.length}</h2><button data-a="bot" ${pl.length>=8?'disabled':''}>Tilføj en robot at øve mod</button>
+ <button class="go" data-a="start" ${n<3?'disabled':''}>${n<3?`Mangler ${3-n} mere for at starte`:'Start spillet'}</button>`;
+}
+const names=(ps,du)=>{const x=(du&&ps.includes(me)?[me,...ps.filter(p=>p!==me)]:ps).map(p=>du&&p===me?'Du':esc(nm(p)));return x.length<2?x.join(''):x.slice(0,-1).join(', ')+' og '+x.at(-1)};
+const R=()=>S.plan[S.r],T=x=>fill(x,R()),type=()=>TYPES.find(t=>t.id===R().q.k);
+const hold=()=>`<div class="paper big"><p class="role">Buddene ligger</p><h2>${pot(S)} jetoner i skålen</h2><p class="hint">Læn jer frem. Nu kommer opgaven.</p></div>`;
+const quest=()=>`<div class="paper"><p class="role">${T(R().q.e)}</p><h2>${T(R().q.q)}</h2></div>`;
+const val=v=>{const q=R().q;return v==null?'intet gæt':q.o?esc(q.o[v]):q.k==='who'||q.k==='duel'?esc(nm(v)):fmt(v,q)};
+const sitBox=()=>{const r=R();return `<div class="order"><b>Du får ${FEE} jetoner for det her</b>${r.q.by===me?'Du kender svaret, så du sidder over og holder masken.':'Det er dig, der skal på gulvet. Varm op.'}</div>`};
+function bid(){
+ const r=R(),q=r.q,my=inGame()?bidOf(S,me):null;
+ if(B()<1)return `<div class="paper big"><p class="role">${S.last?'Sidste runde':'Runde '+(S.r+1)}</p><h2>${type().n}</h2><p class="hint">${type().d}</p></div>${S.lent.length?`<p class="mid">Banken har lånt ${names(S.lent)} ${LOAN} jetoner.</p>`:''}`;
+ const h=`<div class="paper"><p class="role">Emne</p><h2>${T(q.e)}</h2><p class="hint">${T(q.t2)}</p></div>`;
+ if(!inGame())return h;if(S.sit.includes(me))return h+sitBox();
+ return h+`<div class="mine"><p><b>${my==null?'Hvor mange jetoner tør du byde?':`Du har budt ${my}.`}</b> ${my==null?'Jo mere du byder, jo mere kan du vinde.':'Du kan ændre det, til alle har budt.'}</p><div class="bidrow">${BIDS.filter(n=>n<=S.chips[me]).map(n=>`<button data-a="bid" data-n="${n}" aria-pressed="${my===n}"><strong>${n}</strong>${n===MIN?'<small>min.</small>':''}</button>`).join('')}</div></div>`;
+}
+function guess(){
+ if(B()<1)return hold();
+ const r=R(),q=r.q,g=guessOf(S,me);let h=quest();
+ if(q.k==='duel'||q.k==='live'&&q.d)h=`<div class="paper"><p class="role">${T(q.e)}</p><h2>${T(q.k==='duel'?q.d:q.q)}</h2>${q.k==='duel'?`<p class="hint">${T(q.q)}</p>`:''}</div>`;
+ if(!inGame())return h+skipG();if(S.sit.includes(me))return h+sitBox()+skipG();
+ if(g!=null)return h+`<div class="order"><b>Dit gæt: ${val(g)}</b>Hold det for dig selv. Venter på de andre.</div>`+skipG();
+ const o=q.o?q.o.map((t,i)=>[i,esc(t)]):q.k==='who'?S.order.map(p=>[p,esc(nm(p))]):q.k==='duel'?[r.A,r.B].map(p=>[p,esc(nm(p))]):null;
+ return h+(o?`<div class="pick${q.k==='word'?' one':''}">${o.map(([v,t])=>`<button data-a="choose" data-v="${esc(v)}">${t}</button>`).join('')}</div>`:`<div class="mine"><label for="gi"><b>Dit hemmelige gæt</b></label><div class="row"><input id="gi" inputmode="decimal" autocomplete="off" placeholder="Et tal"><button class="call" data-a="guess">Lås gættet</button></div></div>`);
+}
+const skipG=()=>ctl()?'<button class="txt" data-a="closeg">Gå videre uden dem, der mangler</button>':'';
+const guesses=()=>`<ul class="list">${playing(S).map(p=>`<li><b>${esc(nm(p))}</b><span>${val(guessOf(S,p))}</span></li>`).join('')}</ul>`;
+function drum(){
+ if(R().q.k==='who')return quest()+`<div class="order"><b>Læg telefonerne</b>Tæl højt til tre, og peg så alle sammen på den, I har valgt.</div>`+lead('Vis flertallet','reveal');
+ return quest()+`<h2>Sådan gættede I</h2>${guesses()}`+lead('Afslør svaret','reveal');
+}
+function measure(){
+ if(B()<1&&(R().q.k==='mime'||R().q.k==='all'))return hold();
+ const r=R(),q=r.q,host=ctl();let h='';
+ if(q.k==='mime')h=`<div class="paper"><p class="role">Første rigtige gæt vinder</p><h2>${r.A===me||host&&!inGame()?`${r.A===me?'Du skal mime':esc(nm(r.A))+' mimer'}: ${esc(q.w)}`:esc(nm(r.A))+' mimer noget dansk'}</h2><p class="hint">Ingen ord og ingen lyde. Resten råber løs.</p></div>`;
+ else if(q.k==='all')h=`<div class="paper"><p class="role">${esc(q.e)}</p><h2>${esc(q.d)}</h2></div>`;
+ else if(q.k==='duel')h=`<div class="paper"><p class="role">Nu gælder det</p><h2>${T(q.d)}</h2></div>${guesses()}`;
+ else h=`<div class="paper"><p class="role">Nu gælder det</p><h2>${T(q.q)}</h2><p class="hint">${T(q.d)}</p></div>${q.t||q.cd?`<div class="order clock"><span class="num" id="num">${q.cd||0},0</span><button data-a="clk">Start uret</button></div>`:''}${guesses()}`;
+ if(!host)return h+wait(q.k==='live'?'skriver resultatet':'vælger vinderen');
+ if(q.k==='live')return h+'<div class="mine"><label for="mi"><b>Skriv resultatet</b></label><div class="row"><input id="mi" inputmode="decimal" autocomplete="off" placeholder="Et tal"><button class="call" data-a="measured">Færdig</button></div></div>';
+ return h+`<h2>Hvem vandt?</h2><div class="pick">${(q.k==='duel'?[r.A,r.B]:playing(S)).map(p=>`<button data-a="winner" data-p="${esc(p)}">${esc(nm(p))}</button>`).join('')}</div>${q.k==='duel'?'':'<button class="txt" data-a="winner" data-p="">Ingen vandt</button>'}`;
+}
+const card=(i,c='')=>`<li class="${c}"><b>${day(D(S,i))}</b><span>${esc(DECKS[S.tl.c].e[i][1])}</span></li>`;
+const told=()=>{const m=S.tl.msg,e=esc(DECKS[S.tl.c].e[m.e][1]);return B()<1?`<div class="paper big"><p class="role">${m.p===me?'Du':esc(nm(m.p))} lagde</p><h2>${e}</h2><p class="hint">Er det rigtigt<span class="dots"></span></p></div>`:`<div class="paper big"><p class="role">${e}</p><h2>${m.ok?'Rigtigt!':'Forkert!'}</h2><p class="num">${day(D(S,m.e))}</p><p class="hint">${m.p===me?'Du':esc(nm(m.p))} er ${m.ok?'stadig med':'ude'}.</p></div>`};
+function placing(){
+ const t=S.tl,my=S.turn===me,b=B();
+ if(!t.msg&&b<1)return hold();if(t.msg&&b<2)return told();
+ const e=DECKS[t.c].e[t.deck[0]],slot=i=>my?`<li class="slot"><button data-a="slot" data-i="${i}" aria-pressed="${sel===i}">${sel===i?'Her':'Læg her'}</button></li>`:'';
+ return `<div class="paper"><p class="role">${my?'<b>Din tur.</b> Hvornår skete det? Tryk på en plads.':`<b>${esc(nm(S.turn))}</b> skal placere:`}</p><h2>${esc(e[1])}</h2></div>
+ <ol class="tl"><li class="edge">Januar 2026</li>${slot(0)}${t.line.map((x,i)=>card(x,t.msg?.e===x?'new':'')+slot(i+1)).join('')}<li class="edge">December 2026</li></ol>${my&&sel!=null?'<div class="mine"><button class="call" data-a="place">Lås pladsen</button></div>':''}`;
+}
+function result(){
+ const r=R(),x=S.res,q=r.q,b=B(),W=Object.keys(x.won);let h='';
+ if(q.k==='tl'){if(b<2)return told();h=`<div class="paper big"><p class="role">Tilbage på tidslinjen</p><h2>${names(W)}</h2></div>${b>=4?`<ol class="tl">${S.tl.line.map(i=>card(i)).join('')}</ol>`:''}`}
+ else{
+  const lab={num:'Svaret er',live:'Resultatet er',word:'Det betyder',tf:'Sandheden er',who:'Flertallet peger på',duel:'Vinderen er',mime:'Først med det rigtige',all:'Vinderen er'}[q.k];
+  const a=q.k==='num'||q.k==='live'?`<p class="num">${fmt(x.ans,q)}</p>${q.u?`<b>${esc(q.u)}</b>`:''}`:`<h2 class="ans">${q.k==='who'?names(x.ans):q.o?esc(q.o[x.ans]):x.ans?esc(nm(x.ans)):'Ingen'}</h2>`;
+  h=`<div class="paper${b<2?' big':''}"><p>${T(q.k==='all'?q.e:q.q)}</p><p class="role" style="margin-top:12px">${lab}${b<1?'<span class="dots"></span>':''}</p>${b>=1?a+(q.k==='mime'?`<p class="hint">Det var: ${esc(q.w)}</p>`:q.n?`<p class="hint">${T(q.n)}</p>`:''):''}
+  ${b>=2&&x.rows.some(y=>y.g!=null)?`<ul class="list" style="margin-top:14px">${x.rows.map(y=>`<li class="${x.won[y.p]?'win':''}"><span>${esc(nm(y.p))}</span><span>${val(y.g)}</span></li>`).join('')}</ul>`:''}</div>`;
+  if(b>=2)h+=`<p class="say">${x.none?'Ingen ramte. Alle får deres jetoner tilbage.':`<b>${names(W,1)} vandt!</b>${Object.keys(x.back).length&&b>=3?' De, der bød højere end vinderen, får resten tilbage.':''}`}</p>`;
+ }
+ return h+(b>=4?lead(S.last?'Se vinderen':'Næste runde','next'):'');
+}
+function end(){
+ const o=[...S.order].sort((a,b)=>total(S,b)-total(S,a)),w=o.filter(p=>total(S,p)===total(S,o[0]));
+ return `<div class="paper"><p class="role">Årets kransekagemester er</p><h2 class="ans" style="font-size:clamp(32px,10vw,54px)">${names(w)}</h2><p class="hint">Mesteren holder en nytårstale på 20 sekunder og får det øverste stykke kransekage.</p><ul class="list" style="margin-top:14px">${o.map((p,i)=>`<li class="${i?'':'win'}"><span>${esc(nm(p))}${S.loans[p]?` (${S.loans[p]} lån trukket fra)`:''}</span><b>${total(S,p)}</b></li>`).join('')}</ul></div><button class="go" data-a="again">Tilbage til bordet</button>`;
+}
+
+/* ---------- Automatik: luk bud og gæt, og lad robotter spille ---------- */
+function auto(){
+ const q=S.seq,el=()=>Date.now()-t0,host=S.host===me,late=host?0:5000,go=(ms,f)=>{timer=setTimeout(()=>{if(S.seq===q)f()},Math.max(50,ms))};
+ if(!host&&!inGame())return;
+ if(S.ph==='bid'){
+  const end=bidOpen()+SECS()*1000+late,close=()=>put(s=>s.ph==='bid'?closeBids(s,bidsNow(s)):null);
+  if(playing(S).every(p=>bidOf(S,p)!=null))go(2400*pc()+late,close);
+  else if(el()>=end)close();else if(playing(S).some(p=>isBot(p)&&bidOf(S,p)==null))go(Math.min(400,end-el()),render);else go(end-el(),render);
+ }
+ if(S.ph==='guess'&&playing(S).every(p=>guessOf(S,p)!=null))go(Math.max(1500*pc(),beats()[0]-el()+1200)+late,()=>put(closeGuess));
+ if(S.ph==='place'&&isBot(S.turn)&&host)go(beats().at(-1)+2600*pc()-el(),()=>put(s=>{const x=D(s,s.tl.deck[0]);let k=s.tl.line.findIndex(i=>D(s,i)>x);if(k<0)k=s.tl.line.length;return place(s,s.turn,Math.random()<.7?k:-1)}));
+}
+
+/* ---------- Tryk ---------- */
+const dlg=(t,b)=>{$('dt').textContent=t;$('db').innerHTML=b;if(!$('dlg').open)$('dlg').showModal()};
+const lock=v=>putMe({g:{k:rk(S),v}});
+const A={
+ create(){connect()},solo(){history.replaceState(null,'',location.pathname);if(!me)me='jeg';conn='off';render()},
+ async share(b){const u=link();try{if(navigator.share)return await navigator.share({title:'Kransekagepoker',text:'Vær med til Kransekagepoker',url:u});await navigator.clipboard.writeText(u);b.textContent='Linket er kopieret'}catch(e){if(e.name!=='AbortError')b.textContent=u}},
+ join(){const n=$('nick').value.trim();if(!n)return $('nick').focus();putMe({name:n,on:true,t:Date.now(),own:P[me]?.own||[]})},
+ kick(b){putMe({on:false},b.dataset.p)},
+ bot(){const N=['Robot-Bent','Robot-Gerda','Robot-Preben','Robot-Inger','Robot-Kaj'],i=N.findIndex((_,i)=>!P['bot'+i]?.on);if(i>=0)putMe({name:N[i],on:true,t:Date.now()},'bot'+i)},
+ own(){const q=$('oq').value.trim(),a=num($('oa').value);if(!q)return $('oq').focus();if(a==null)return $('oa').focus();$('oq').value=$('oa').value='';putMe({own:[...(P[me].own||[]),{q,a:String(a).replace('.',',')}]})},
+ unown(b){putMe({own:P[me].own.filter((_,i)=>i!==+b.dataset.i)})},
+ master(){master=true;render()},unmaster(){master=false;render()},
+ set(b){put(s=>({...s,cfg:{...cfg(s),[b.dataset.k]:JSON.parse(b.dataset.v)}}))},
+ tog(b){const k=b.dataset.k,v=k==='cats'?+b.dataset.v:b.dataset.v;put(s=>{const c=cfg(s),x=c[k].includes(v)?c[k].filter(y=>y!==v):[...c[k],v];return x.length?{...s,cfg:{...c,[k]:x}}:null})},
+ start(){const pl=lobby();put(s=>{const g=startGame(s,pl,me);g.gid=s.seq+1;return g})},
+ bid(b){if(S.ph==='bid')putMe({b:{k:rk(S),n:+b.dataset.n}})},
+ guess(){const v=num($('gi').value);if(v==null)return $('gi').focus();lock(v)},
+ choose(b){lock(R().q.o?+b.dataset.v:b.dataset.v)},
+ closeg(){put(s=>s.ph==='guess'?closeGuess(s):null)},
+ take(){take=true;render()},
+ slot(b){sel=+b.dataset.i;render()},place(){const i=sel;if(S.turn===me&&i!=null)put(s=>s.ph==='place'?place(s,me,i):null)},
+ reveal(){put(s=>{if(s.ph!=='drum')return null;const q=s.plan[s.r].q;return reveal(s,q.k==='num'?num(q.a):q.a)})},
+ measured(){const v=num($('mi').value);if(v==null)return $('mi').focus();put(s=>s.ph==='measure'?reveal(s,v):null)},
+ winner(b){put(s=>s.ph==='measure'?reveal(s,b.dataset.p||null):null)},
+ clk(b){
+  if(tick){clearInterval(tick);tick=null;b.textContent='Prøv igen';return}
+  const q=R().q,s0=performance.now();b.textContent='Stop';
+  tick=setInterval(()=>{const o=$('num');if(!o)return;let x=(performance.now()-s0)/1000;if(q.cd){x=Math.max(0,q.cd-x);if(!x){clearInterval(tick);tick=null;b.textContent='Prøv igen'}}o.textContent=x.toFixed(1).replace('.',',')},100)},
+ next(){put(s=>s.ph==='result'?nextRound(s):null)},
+ again(){put(s=>({seq:s.seq,ph:'lobby',cfg:s.cfg}))},
+ skip(){$('dlg').close();put(s=>s.ph==='place'?place(s,s.turn,-1):null)},
+ drop(){$('dlg').close();put(s=>{if(s.ph==='end')return null;if(s.ph!=='result')for(const p in s.tot)s.chips[p]+=s.tot[p];return nextRound(s)})},
+ lastr(){$('dlg').close();put(s=>{s.last=true;return s})},
+ stopall(){$('dlg').close();A.again()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b)});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const a={nick:'join',oq:'own',oa:'own',gi:'guess',mi:'measured'}[e.target.id];if(a)A[a]()});
+$('dno').onclick=()=>$('dlg').close();
+$('rules').onclick=()=>dlg('Sådan spiller I',HOW+`<p>Når du ikke at byde, lægger du automatisk minimum, som er ${MIN} jetoner.</p><p>Vinderen tager højst sit eget bud fra hver af de andre. Byder du 5, får du altså højst 5 fra hver. Resten går tilbage til dem, der bød det.</p><p>Skal du på gulvet i en runde, får du ${FEE} jetoner for det.</p>`);
+$('help').onclick=()=>dlg('Styr spillet',`${conn==='on'?'<p>Er en telefon faldet ud? Åbn linket igen på den, så er pladsen der stadig.</p><button data-a="share">Del linket</button>':''}${S.ph==='place'?`<button data-a="skip">Tag ${esc(nm(S.turn))} ud af runden</button>`:''}${S.ph!=='end'?`<button data-a="drop">Spring denne runde over</button>${S.last?'':'<button data-a="lastr">Gør det til sidste runde</button>'}`:''}<button data-a="stopall">Afslut spillet for alle</button><p>Springer I en runde over, får alle deres bud tilbage. Det gælder for hele bordet.</p>`);
+
+/* ---------- Start ---------- */
+async function connect(){
+ conn='wait';render();
+ if(!me){try{me=localStorage.getItem('kp-id')}catch(e){}me=me||'g'+Math.random().toString(36).slice(2,10);try{localStorage.setItem('kp-id',me)}catch(e){}}
+ const slow=setTimeout(()=>{if(conn==='wait'){conn='slow';render()}},12000);
+ let db=null;
+ try{db=await openNet()}catch(e){}
+ if(!db){clearTimeout(slow);conn='off';render();return}
+ DB=db;let a=false,b=false;
+ const ok=()=>{if(a&&b){clearTimeout(slow);conn='on'}render()};
+ const dead=()=>{clearTimeout(slow);err='Forbindelsen til bordet er væk. Luk siden, og åbn linket igen.';render()};
+ db.doc('game/state').onSnapshot(s=>{
+  let d=s.exists?s.data():null;if(d&&d.order&&d.v!==4)d={seq:d.seq,ph:'lobby'};if(!s.metadata.fromCache)a=true;
+  if(d&&d.seq>=(a&&!s.metadata.hasPendingWrites?conf.seq:S.seq)){if(!s.metadata.hasPendingWrites)conf=d;if(d.seq>=S.seq)S=d}
+  ok()},dead);
+ db.collection('players').onSnapshot(s=>{if(!s.metadata.fromCache)b=true;const m={};s.docs.forEach(d=>m[d.id]=d.data());P=m;ok()},dead);
+}
+cake($('cake'),10,10,true);render();if(url().get('spil'))connect();
+try{navigator.wakeLock?.request('screen').catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden){navigator.wakeLock?.request('screen').catch(()=>{});render()}})}catch(e){}
+}
+</script>
+</body>
+</html>
