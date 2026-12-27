@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>Showet må gå videre</title>
+<meta name="description" content="Dansk murder mystery for 4-7 venner på hver sin telefon. Scan en QR-kode, få en rolle, og find morderen. Intet login.">
+<meta property="og:title" content="Showet må gå videre">
+<meta property="og:description" content="Tv-stjernen Viggo Glans faldt om midt i nytårsshowet. En af jer gjorde det.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Outfit:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c4650;--deep:#062b33;--ink:#082930;--paper:#f4fbf6;--sun:#ffd84d;--coral:#f0563f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--paper);font:17px/1.48 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2{font-family:Limelight,Georgia,serif;font-weight:400;line-height:1.1;overflow-wrap:break-word}
+h2{font-size:clamp(24px,6.6vw,32px)}
+.w{width:100%;max-width:640px;margin:auto;padding:0 16px}
+button,input{font:inherit;color:inherit}
+button{min-height:48px;border:0;border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer;background:var(--deep);color:var(--paper)}
+.go{width:100%;min-height:58px;background:var(--sun);color:var(--ink);font-size:19px}
+button:disabled{opacity:.5}
+.txt{background:none;text-decoration:underline;text-underline-offset:4px;padding:8px;font-size:15px}
+input{width:100%;min-height:52px;border:0;border-radius:12px;padding:10px 14px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--bg)}
+input::placeholder{color:#50696e;opacity:1}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.paper{background:var(--paper);color:var(--ink);border-radius:18px;padding:20px;display:grid;gap:10px}
+.box{background:var(--deep);border-radius:18px;padding:16px 18px;display:grid;gap:6px}
+.sun{background:var(--sun);color:var(--ink);border-radius:18px;padding:16px 18px;display:grid;gap:6px}
+.lab{font-size:15px;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{padding-bottom:30px}#stage{display:grid;gap:12px}
+#cap{font-size:24px;padding:14px 0 8px}h3{margin:6px 0 0;font-size:18px;font-weight:800;display:flex;justify-content:space-between;gap:10px;align-items:baseline}h3 span{font-size:15px;font-weight:600;color:var(--sun)}
+.card{background:var(--paper);color:var(--ink);border-radius:18px;padding:18px;display:grid;gap:10px}.card.me{box-shadow:0 0 0 5px var(--sun)}
+.card .txt{color:var(--ink)}.card h2{font-size:clamp(22px,6vw,29px)}.card .huge{font-size:clamp(38px,12vw,56px)}.card .go{background:var(--coral);color:#260600}
+.read{background:#d5ebe6;border-radius:12px;padding:11px 14px;font-weight:600}.opts{display:grid;gap:8px}.opts button{background:var(--bg);min-height:54px;text-align:left}.opts [aria-pressed=true]{background:var(--sun);color:var(--ink)}
+.guilt{border-radius:12px;padding:11px 14px;background:#d5ebe6}.guilt.k{background:var(--coral);color:#260600}
+.say{background:var(--sun);color:var(--ink);border-radius:14px;padding:12px 16px}
+.story{list-style:none;margin:0;padding:0 0 0 14px;border-left:4px solid #2a8290;display:grid;gap:3px;font-size:15px;line-height:1.35}.story li{display:grid;grid-template-columns:3em 1fr;gap:6px;position:relative;padding:2px 0}.story li::before{content:"";position:absolute;left:-21px;top:7px;width:10px;height:10px;border-radius:50%;background:#dfe9e6}.story b{color:var(--sun)}.story .dim{color:#a9c9ca}.story .dim b{color:inherit}.story .dim::before{background:#2a8290}.story .new{font-weight:600}.story .new::before{background:var(--sun);box-shadow:0 0 0 4px #ffd84d55}
+.cast{list-style:none;margin:0;padding:0;display:grid;gap:6px}.cast li{background:var(--deep);border-radius:12px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px}.cast span{text-align:right;font-size:15px}.cast .on{box-shadow:0 0 0 3px var(--sun)}
+.board{display:grid;gap:5px}.hd,.sus{display:grid;grid-template-columns:minmax(74px,1.2fr) repeat(var(--n),minmax(0,1fr));gap:6px;align-items:center;padding:6px 10px;width:100%}.hd{font-size:14px;padding-block:0}.hd b{text-align:center;color:var(--sun)}
+.sus{background:var(--deep);border-radius:12px;min-height:50px;text-align:left;font-weight:400}.sus b{display:block;line-height:1.15;overflow-wrap:anywhere}.sus small{font-size:13px;color:#b8d3d3}.sus.on{box-shadow:0 0 0 3px var(--sun)}
+.sus i{font-style:normal;font-size:14px;line-height:1.15;text-align:center;border-radius:8px;padding:7px 2px;background:#12525e}.sus i em{display:block;font-style:normal;font-size:13px}.sus .hit{background:var(--sun);color:var(--ink);font-weight:600}.sus .miss{background:none;box-shadow:inset 0 0 0 1px #2a8290}.sus .clash{background:var(--coral);color:#260600;font-weight:600}
+.sus.no b{text-decoration:line-through}.sus.no{background:none;box-shadow:inset 0 0 0 2px var(--deep)}
+.det{background:var(--paper);color:var(--ink);border-radius:12px;padding:12px 14px;display:grid;gap:8px;font-size:15px}.cl{display:flex;justify-content:space-between;gap:10px;align-items:center}.cl.off span{text-decoration:line-through}.cl button{flex:none;font-size:14px;padding:6px 10px;min-height:44px;max-width:8em}
+.lies{margin:0;padding-left:1.2em}.how{margin:0;padding-left:1.4em;display:grid;gap:7px}.lab+.lab{margin-top:4px}
+summary{min-height:48px;padding:11px 0;font-weight:800;cursor:pointer}details>button{width:100%;margin-top:10px}details>p{margin-top:10px}
+.inv{text-align:center}.inv svg{width:min(230px,100%);margin:auto;border-radius:12px}
+</style>
+</head>
+<body>
+<header id="hero">
+<style>
+#hero svg{display:block;width:100%;height:auto;max-height:330px}
+#hero .w{text-align:center;padding-top:14px;padding-bottom:18px}
+#hero h1{font-size:clamp(34px,10vw,56px)}#hero p{margin:8px auto 0;max-width:30em}
+</style>
+<svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" role="img" aria-label="En scene med røde tæpper, hvor en mikrofon er væltet i projektørlyset">
+<path fill="#062b33" d="M0 0h400v230H0z"/><path fill="#17626e" d="M232 0 90 190h230L262 0z"/><path fill="#2a8290" d="M240 0 140 190h130L254 0z"/>
+<path fill="#0c4650" d="M0 186h400v44H0z"/><ellipse cx="205" cy="198" rx="118" ry="20" fill="#ffd84d"/><ellipse cx="212" cy="203" rx="80" ry="7" fill="#c99a1c"/>
+<g transform="rotate(-14 200 190)"><path d="M118 192h132" stroke="#082930" stroke-width="7" stroke-linecap="round"/><path d="M112 172v40" stroke="#082930" stroke-width="9" stroke-linecap="round"/><path d="m246 184 26-7v30l-26-7z" fill="#082930"/><rect x="268" y="172" width="42" height="40" rx="20" fill="#dfe9e6"/><path d="M290 172a20 20 0 0 1 0 40 24 24 0 0 0 0-40" fill="#9db3b2"/><path d="M276 178v28M285 173v38M294 173v38M270 185h38M270 198h38" stroke="#5c7678" stroke-width="2"/></g>
+<path d="M158 150h34l-5 20q-12 10-24 0z" fill="#f4fbf6" transform="rotate(68 175 165)"/><path d="M150 178q16 10 34 4" stroke="#fff3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path fill="#f0563f" d="M0 0h118q-6 70-44 112-26 30-34 88H0z"/><path fill="#b9321f" d="M22 0h20q0 92-26 200H0V130Q22 80 22 0M66 0h20q-4 70-36 116-14 24-20 60Q62 80 66 0"/>
+<path fill="#f0563f" d="M400 0H282q6 70 44 112 26 30 34 88h40z"/><path fill="#b9321f" d="M378 0h-20q0 92 26 200h16v-70q-22-50-22-130M334 0h-20q4 70 36 116 14 24 20 60Q338 80 334 0"/>
+<path fill="#f0563f" d="M0 0h400v26q-25 20-50 0-25 20-50 0-25 20-50 0-25 20-50 0-25 20-50 0-25 20-50 0-25 20-50 0-25 20-50 0z"/><path d="M0 26q25 20 50 0 25 20 50 0 25 20 50 0 25 20 50 0 25 20 50 0 25 20 50 0 25 20 50 0 25 20 50 0" fill="none" stroke="#ffd84d" stroke-width="4"/>
+<path d="M58 140h28M314 140h28" stroke="#ffd84d" stroke-width="6" stroke-linecap="round" transform="translate(0 -18)"/>
+</svg>
+<div class="w"><h1>Showet må gå videre</h1><p>Tv-stjernen Viggo Glans faldt om kl. 23.30, midt i nytårsshowet. En af jer gjorde det.</p></div>
+</header>
+<main class="w"><h1 id="cap" hidden></h1><div id="stage"></div></main>
+<script src="mqtt.min.js"></script>
+<script src="qrcode.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- Historien ----------
+ see: hvad en anden så (ét pr. akt, {v} er sandheden i netop dette spil). ask: spørgsmål til personen. */
+const ROLES=[
+{n:'Divina Dahl',t:'sangdivaen',who:'Du er landets største stemme. Spørg bare dig selv.',play:'Tal om dig selv som "Divina", og bliv dybt såret over små ting.',sec:'Du har mimet i 11 år. Viggo truede med at tænde din mikrofon ved midnat.',why:'Viggo ville tænde Divinas mikrofon ved midnat. Hele landet ville have hørt, at stemmen kom fra et bånd.',
+ see:['Kl. 23.20 stod Divina Dahl {v} og øvede sin takketale for en stol.','Divina Dahl havde {v}glimmer i hele håret og kaldte det "naturlig udstråling".','Divina Dahl viftede sig med et {v} adgangskort, som om det var en vifte.'],
+ ask:['Hvorfor varmer du aldrig stemmen op?','Hvorfor var din mikrofon slukket under hele generalprøven?','Vil du synge en enkelt tone for os? Nu?']},
+{n:'Robin Rask',t:'den glemte barnestjerne',who:'Du var verdensberømt i Danmark, da du var syv. Du venter stadig på opringningen.',play:'Sig din gamle replik "Hovsa, det var ikke mig!" så tit som muligt.',sec:'Du har solgt falske Viggo-autografer i årevis. Han fandt kassen med tuscher i dag.',why:'Viggo havde fundet kassen med falske autografer og ville vise den frem i direkte tv.',
+ see:['Kl. 23.20 sad Robin Rask {v} og skrev autografer til ingen.','Robin Rask havde {v}glimmer på begge ærmer og prøvede at sælge det som souvenir.','Robin Rask havde et {v} adgangskort om halsen med et billede af sig selv som syvårig.'],
+ ask:['Hvad har du i den kasse, du hele tiden flytter rundt på?','Hvorfor har du tusch på fingrene?','Må jeg se, hvordan du skriver navnet Viggo?']},
+{n:'Kim Knus',t:'den alt for venlige producer',who:'Du elsker alle. Du har sagt det til dem så mange gange, at de er blevet nervøse.',play:'Ros alle, før du siger noget ubehageligt. Kald folk "skat" eller "stjerne".',sec:'Du har solgt showet. Fra næste år er værten en talende robotstøvsuger. Viggo læste kontrakten i aften.',why:'Viggo havde læst kontrakten og ville afsløre, at Kim havde erstattet ham med en robotstøvsuger.',
+ see:['Kl. 23.20 stod Kim Knus {v} og krammede en kabeltromle.','Kim Knus havde {v}glimmer på kinden efter at have krammet alle to gange.','Kim Knus gemte et {v} adgangskort i en bunke kontrakter.'],
+ ask:['Hvem er vært på showet næste år?','Hvorfor står der en støvsuger i din kontrakt?','Hvad sagde Viggo, da han havde læst papirerne?']},
+{n:'Charlie Chok',t:'tryllekunstneren',who:'Du kan få alt til at forsvinde. Desværre ikke altid med vilje.',play:'Afslut hver vigtig sætning med en dramatisk håndbevægelse.',sec:'Du kom til at save Viggos sportsvogn midt over under et trick. Du har sagt, at den er på værksted.',why:'Viggo havde fundet begge halvdele af sin sportsvogn og ville have Charlie smidt ud for åben skærm.',
+ see:['Kl. 23.20 stod Charlie Chok {v} og ledte efter sin egen kanin.','Charlie Chok trak et lommetørklæde frem, og der dryssede {v}glimmer ud over det hele.','Et {v} adgangskort faldt ud af Charlie Choks ærme sammen med fire spar esser.'],
+ ask:['Hvor er Viggos sportsvogn egentlig?','Hvorfor er der billak på din sav?','Er det rigtigt, at bilen nu fylder to pladser?']},
+{n:'Sascha Sol',t:'vejrværten',who:'Du har lovet solskin hver dag i tolv år. Nogle gange passer det.',play:'Beskriv stemningen i rummet som en vejrudsigt.',sec:'Du laver vejrudsigten med en terning. Viggo fandt terningen i din jakke.',why:'Viggo havde fundet terningen og ville lade seerne slå morgendagens vejr.',
+ see:['Kl. 23.20 stod Sascha Sol {v} og pegede på et kort, der ikke var der.','Sascha Sol havde {v}glimmer på skuldrene og kaldte det "let nedbør".','Sascha Sol brugte et {v} adgangskort til at skrabe is af en indendørs rude.'],
+ ask:['Hvordan bliver vejret i morgen, og hvor ved du det fra?','Hvad er det, der rasler i din lomme?','Hvorfor kan din udsigt kun give seks slags vejr?']},
+{n:'Mika Mørk',t:'anmelderen',who:'Du har aldrig givet mere end to stjerner. Heller ikke til din egen fødselsdag.',play:'Giv det, folk siger, stjerner. Vær nærig.',sec:'Du skriver i smug alle Viggos vittigheder. Han har ikke betalt dig i tre år.',why:'Viggo nægtede at betale for tre års vittigheder og ville fortælle, hvem der havde skrevet dem.',
+ see:['Kl. 23.20 sad Mika Mørk {v} og gav buffeten én stjerne.','Mika Mørk børstede {v}glimmer af jakken og mumlede "overgjort".','Mika Mørk brugte et {v} adgangskort som bogmærke i en notesbog fuld af vittigheder.'],
+ ask:['Hvorfor grinede du, før Viggo nåede til pointen?','Hvad står der i din notesbog?','Hvor mange penge skyldte Viggo dig?']},
+{n:'Toni Takt',t:'kapelmesteren',who:'Du leder et orkester på 14. De er bange for dig og for trianglen.',play:'Dirigér samtalen. Giv folk tegn, når de må tale.',sec:'Du har stjålet showets kendingsmelodi fra en isbil. Viggo genkendte den i sommer.',why:'Viggo havde genkendt melodien og ville invitere isbilen ind i studiet ved midnat.',
+ see:['Kl. 23.20 stod Toni Takt {v} og skældte en triangel ud.','Toni Takt havde {v}glimmer på taktstokken og svingede det ud over første række.','Toni Takt slog takten med et {v} adgangskort.'],
+ ask:['Hvor får du dine melodier fra?','Hvorfor bliver du nervøs, når nogen siger "is"?','Vil du nynne kendingsmelodien langsomt for os?']}
+];
+const F=[
+{h:'Sted kl. 23.20',v:['i studiet','bag scenen'],s:['Studiet','Bag scenen'],ev:'Kl. 23.20 kom nogen gift i Viggos champagne. Glasset stod {v}.',c:'Morderen var {v} kl. 23.20.',me:'Du var {v} kl. 23.20.',it:'var {v} kl. 23.20'},
+{h:'Glimmer',v:['guld','sølv'],s:['Guld','Sølv'],ev:'Glimmerkanonen gik af kl. 23.10. Nogle blev ramt af guld, andre af sølv. Der er {v}glimmer på Viggos glas.',c:'Morderen har {v}glimmer på sig.',me:'Du har {v}glimmer på dig.',it:'havde {v}glimmer på sig'},
+{h:'Adgangskort',v:['rødt','blåt'],s:['Rødt','Blåt'],ev:'Kl. 23.25 blev Viggos garderobe låst op med et {v} adgangskort.',c:'Morderen har et {v} adgangskort.',me:'Du har et {v} adgangskort.',it:'havde et {v} adgangskort'}
+];
+/* ---------- Spillets regler. Rene funktioner på en kopi af tilstanden ---------- */
+const isBot=p=>p.startsWith('bot'),liar=(s,p)=>p===s.killer||p===s.helper;
+const target=(s,p,k)=>s.order[(s.order.indexOf(p)+k+1)%s.order.length];
+function startGame(old,pl,host){
+ const order=mix(pl.map(p=>p.id)),n=order.length,cast=mix(ROLES.map((_,i)=>i).slice(0,Math.max(6,n))),s={seq:old.seq,v:2,ph:'role',act:0,turn:0,sub:'tell',order,host,names:{},cast:{},val:{},claims:[]};
+ pl.forEach(p=>s.names[p.id]=p.name);order.forEach((p,i)=>s.cast[p]=cast[i]);
+ const m=mix(order);s.killer=m[0];s.helper=n>=6?m[1]:null;
+ // Alle har hver sin kombination af de tre fakta. Efter bevis 1 er der flere mulige, efter bevis 2 to, efter bevis 3 kun morderen.
+ for(;;){
+  const v=mix([...Array(8).keys()]).slice(0,n).map(x=>[x>>2&1,x>>1&1,x&1]);order.forEach((p,i)=>s.val[p]=v[i]);
+  const k=s.val[s.killer],a=v.filter(x=>x[0]===k[0]);
+  if(a.length>=Math.min(3,n-1)&&a.length<n&&a.filter(x=>x[1]===k[1]).length===2)break;
+ }
+ return s;
+}
+const speaker=s=>s.order[s.turn];
+function say(s,by,who,v){s.claims.push({a:s.act,s:who,v,by});return s}
+// Først fortæller den, der har ordet. Så svarer den, det handler om. Så går ordet videre.
+function tell(s,v){const p=speaker(s);if(v!=null)say(s,p,target(s,p,s.act),v);s.sub='ask';return s}
+function answer(s,v){const t=target(s,speaker(s),s.act);say(s,t,t,v);s.sub='done';return s}
+function pass(s){s.sub='tell';if(++s.turn>=s.order.length){s.turn=0;if(s.ph==='intro'){s.ph='ev';s.act=0}else s.ph='talk'}return s}
+function forward(s){
+ if(s.ph==='role'){s.ph='intro';s.turn=0}else if(s.ph==='ev'){s.ph='act';s.turn=0;s.sub='tell'}
+ else if(s.ph==='talk'){if(s.act<2){s.act++;s.ph='ev'}else s.ph='vote'}
+ else if(s.ph==='vote')s.ph='point';else if(s.ph==='point')finish(s);else return null;
+ return s;
+}
+function finish(s){
+ const v={};s.order.forEach(p=>{const x=voteOf(p,s);if(x)v[p]=x});
+ const c=s.order.map(p=>Object.values(v).filter(x=>x===p).length),m=Math.max(...c),top=s.order.filter((_,i)=>c[i]===m&&m>0);
+ s.votes=v;s.caught=top.length===1&&top[0]===s.killer;s.ph='end';return s;
+}
+// Hvad tavlen viser om én person og ét fakta, set fra min telefon
+function cell(p,k){
+ const own=[];if(p===me)own.push(S.val[me][k]);else if(inGame()&&knows(k)&&target(S,me,k)===p)own.push(S.val[p][k]);
+ const c=S.claims.filter(x=>x.a===k&&x.s===p&&x.v!=null),on=c.filter(x=>!doubt[ckey(x)]),vs=[...new Set(on.map(x=>x.v))];
+ if(own.length)return{v:own[0],mine:!c.some(x=>x.v===own[0]),clash:new Set(c.map(x=>x.v)).size>1,sure:true};
+ return vs.length>1?{clash:true}:vs.length?{v:vs[0]}:{};
+}
+const ckey=x=>[S.gid,x.a,x.s,x.by].join();
+const shownActs=()=>S.ph==='role'||S.ph==='intro'?0:S.ph==='ev'||S.ph==='act'||S.ph==='talk'?S.act+1:3;
+const knows=k=>S.ph!=='role'&&S.ph!=='intro'&&(k<S.act||k===S.act&&(S.ph!=='ev'&&(S.ph!=='act'||S.turn>S.order.indexOf(me)||speaker(S)===me)));
+const fits=p=>{for(let k=0;k<shownActs();k++){const c=cell(p,k);if(c.v!=null&&c.v!==S.val[S.killer][k])return false}return true};
+
+/* ---------- Net: telefonerne taler sammen via en offentlig beskedserver (MQTT over WebSocket), uden login ----------
+   Koden i linket er både adresse og nøgle: beskederne er krypteret, så serveren og andre på den ikke kan læse dem. */
+const BROKERS=window.BROKERS||['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081'];
+const url=()=>new URLSearchParams(location.search),rnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');
+const dial=i=>new Promise(res=>{
+ let c,ok=false;try{c=mqtt.connect(BROKERS[i],{clientId:'sh-'+rnd(12),reconnectPeriod:2000,connectTimeout:8000,clean:true})}catch(e){return res(null)}
+ const t=setTimeout(()=>{if(!ok){c.end(true);res(null)}},9000);c.on('error',()=>{});c.once('connect',()=>{ok=true;clearTimeout(t);res(c)});
+});
+// Et nyt spil tager den første server, der svarer. Den skrives i linket, så alle havner samme sted.
+async function firstServer(){return new Promise(done=>{let n=0,won=false;BROKERS.forEach((_,i)=>dial(i).then(c=>{n++;if(c&&!won){won=true;done([c,i])}else if(c)c.end(true);if(n===BROKERS.length&&!won)done([null,0])}))})}
+async function openNet(){
+ if(typeof mqtt==='undefined'||!self.crypto?.subtle)return null;
+ let code=url().get('spil'),c,b;
+ if(code){b=+(url().get('b')||0);if(!BROKERS[b])b=0;c=await dial(b);while(!c){conn='slow';render();c=await dial(b)}}
+ else{[c,b]=await firstServer();if(!c)return null;code=rnd(12);history.replaceState(null,'','?spil='+code+'&b='+b)}
+ const enc=new TextEncoder,sha=x=>crypto.subtle.digest('SHA-256',enc.encode(x));
+ const key=await crypto.subtle.importKey('raw',await sha('showet-n:'+code),'AES-GCM',false,['encrypt','decrypt']);
+ const base='showet/'+[...new Uint8Array(await sha('showet-t:'+code))].slice(0,12).map(x=>x.toString(16).padStart(2,'0')).join('')+'/';
+ const docs={},subs=[];let ready=false,q=Promise.resolve();
+ const snap=p=>({id:p.split('/').pop(),exists:p in docs,data:()=>docs[p],metadata:{fromCache:false,hasPendingWrites:false}});
+ const tell=()=>{if(ready)subs.forEach(f=>f())};
+ const send=async(p,d)=>{const iv=crypto.getRandomValues(new Uint8Array(12)),x=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(p)},key,enc.encode(JSON.stringify(d)))),m=new Uint8Array(12+x.length);m.set(iv);m.set(x,12);
+  if(!c.connected)throw Error('offline');
+  await new Promise((ok,no)=>{const t=setTimeout(()=>no(Error('timeout')),9000);c.publish(base+p,m,{retain:true,qos:1},e=>{clearTimeout(t);e?no(e):ok()})})};
+ // Mister serveren noget, eller kommer en gammel besked igennem, sender de andre telefoner det nyeste igen.
+ const share=()=>{if(docs['game/state'])send('game/state',docs['game/state']).catch(()=>{});for(const p in docs)if(p==='players/'+me)send(p,docs[p]).catch(()=>{})};
+ c.on('message',(t,m)=>{const p=t.slice(base.length);
+  if(p==='hi'){setTimeout(share,300+Math.random()*1200);return}
+  q=q.then(async()=>{try{
+   const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:m.slice(0,12),additionalData:enc.encode(p)},key,m.slice(12))));
+   if(p==='game/state'&&docs[p]&&d.seq<docs[p].seq){if(S.host===me)share();return}
+   docs[p]=d;tell()}catch(e){}})});
+ const join=()=>c.subscribe(base+'#',{qos:1},()=>{c.publish(base+'hi','1');if(!ready)setTimeout(()=>{ready=true;tell()},1500)});
+ c.on('connect',()=>{lost=false;join();render()});c.on('close',()=>{if(!lost){lost=true;setTimeout(render,2500)}});join();
+ return{doc:p=>({set:d=>send(p,d),onSnapshot:f=>{const g=()=>f(snap(p));subs.push(g);if(ready)g()}}),
+  collection:n=>({onSnapshot:f=>{const g=()=>f({docs:Object.keys(docs).filter(p=>p.startsWith(n+'/')).map(snap),metadata:{fromCache:false}});subs.push(g);if(ready)g()}})};
+}
+let lost=false;
+const link=()=>location.origin+location.pathname+'?spil='+url().get('spil')+'&b='+(url().get('b')||0);
+const qr=()=>{if(typeof qrcode!=='function')return '';const q=qrcode(0,'M');q.addData(link());q.make();const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x} ${y}h1v1h-1z`;return `<svg viewBox="-3 -3 ${n+6} ${n+6}" role="img" aria-label="QR-kode til spillet" shape-rendering="crispEdges"><path fill="#fff" d="M-3-3h${n+6}v${n+6}h-${n+6}z"/><path fill="#082930" d="${d}"/></svg>`};
+const invite=()=>conn==='on'?`<div class="card inv"><h2>Få de andre med</h2>${qr()}<p>Scan koden med kameraet, og skriv dit navn. Der kræves intet login.</p><button data-a="share">Del linket</button></div>`:'';
+
+
+/* ---------- Tilstand og forbindelse ---------- */
+let S={seq:0,ph:'lobby'},conf=S,P={},me=null,DB=null,conn='home',err='',sel=null,open=null,doubt={},take='';
+const nm=p=>S.names?.[p]||P[p]?.name||'En gæst',role=p=>ROLES[S.cast[p]],first=p=>role(p).n.split(' ')[0];
+const who=p=>p===me?'Du':esc(nm(p));
+const DENY='Det blev ikke sendt. Tjek nettet, og prøv igen.';
+async function put(fn){
+ const seq=S.seq,s=fn(JSON.parse(JSON.stringify(S)));if(!s)return;s.seq=seq+1;S=s;err='';render();
+ if(!DB){conf=s;return}
+ try{await DB.doc('game/state').set(s)}catch(e){if(S===s){S=conf;err=DENY;render()}}
+}
+async function putMe(x,id=me){
+ const old=P[id],d={...old,...x};P={...P,[id]:d};err='';render();
+ if(!DB)return;
+ try{await DB.doc('players/'+id).set(d)}catch(e){P={...P};if(old)P[id]=old;else delete P[id];err=DENY;render()}
+}
+const lobby=()=>Object.entries(P).filter(([,p])=>p.on).map(([id,p])=>({...p,id})).sort((a,b)=>(a.t||0)-(b.t||0));
+const inGame=()=>S.order?.includes(me),ready=p=>isBot(p)||P[p]?.rd===S.gid;
+const voteOf=(p,s=S)=>{if(isBot(p)){const o=s.order.filter(x=>x!==p),f=o.filter(x=>[0,1,2].every(k=>{const c=s.claims.filter(y=>y.a===k&&y.s===x&&y.v!=null);return !c.length||c.some(y=>y.v===s.val[s.killer][k])}));const l=p===s.helper?o.filter(x=>x!==s.killer):f.length?f:o;return l[(s.gid+s.order.indexOf(p))%l.length]}return P[p]?.v?.g===s.gid?P[p].v.p:null};
+
+/* ---------- Visning: én skærm med historien, det du skal nu, og de mistænkte ---------- */
+const last={};
+function html(id,h){
+ if(last[id]===h)return;last[id]=h;
+ const f=document.activeElement?.id,v=[...$(id).querySelectorAll('input')].map(e=>[e.id,e.value]),o=[...$(id).querySelectorAll('details[open]')].map(e=>e.id);
+ $(id).innerHTML=h;v.forEach(([i,x])=>{if($(i))$(i).value=x});o.forEach(i=>{if($(i))$(i).open=true});if(f&&$(f)&&$(id).contains($(f)))$(f).focus({preventScroll:true});
+}
+const go=(t,a='forward')=>`<button class="go" data-a="${a}">${t}</button>`;
+const spot=()=>[S.gid,S.ph,S.act,S.turn,S.sub].join();
+// Den, der har ordet, trykker selv. Er telefonen gået i sort, kan en anden overtage.
+const by=(p,t,a,x)=>{const q=isBot(p)?S.host:p;return q===me||take===spot()?go(t,a):`<p class="lab">${x||`Venter på ${esc(nm(p))}.`}</p><button class="txt" data-a="take">Gør det for ${esc(nm(q))}</button>`};
+const T=(t,k,b)=>t.replace('{v}',F[k].v[b]);
+function story(){
+ const n=shownActs(),v=S.val[S.killer],r=(t,x,k)=>`<li class="${k!=null&&k>=n?'dim':k===n-1&&S.ph!=='end'&&S.ph!=='vote'&&S.ph!=='point'?'new':''}"><b>${t}</b><span>${k!=null&&k>=n?'Det ved vi ikke endnu':x}</span></li>`;
+ return `<ol class="story">${r('23.10','Glimmerkanonen rammer alle med guld eller sølv')}${r('23.20',`Morderen hælder gift i glasset <b>${F[0].v[v[0]]}</b>`,0)}${r('23.25',`Morderen låser garderoben op med et <b>${F[2].v[v[2]]} kort</b>`,2)}${r('23.30','Viggo Glans drikker og falder om')}${r('23.40',`Der findes <b>${F[1].v[v[1]]}glimmer</b> fra morderen på glasset`,1)}</ol>`;
+}
+function board(){
+ const n=shownActs();if(!n)return `<h3>Hvem er hvem?</h3><ul class="cast">${S.order.map(p=>`<li${S.ph==='intro'&&speaker(S)===p?' class="on"':''}><b>${who(p)}</b><span>${esc(role(p).n)}, ${esc(role(p).t)}</span></li>`).join('')}</ul>`;
+ const v=S.val[S.killer],left=S.order.filter(p=>p!==me&&fits(p)).length;
+ const talk=S.ph==='act'?[speaker(S),S.sub==='ask'?target(S,speaker(S),S.act):null]:[];
+ return `<h3>Hvem kan det være? <span>${left} ${left===1?'mulig':'mulige'}${inGame()?' ud over dig':''}</span></h3><div class="board" style="--n:${n}"><div class="hd"><span>Morderen:</span>${F.slice(0,n).map((f,k)=>`<b>${f.s[v[k]]}</b>`).join('')}</div>${S.order.map(p=>{
+  const o=open===p;
+  return `<button class="sus${fits(p)?'':' no'}${talk.includes(p)?' on':''}" data-a="open" data-p="${esc(p)}" aria-expanded="${o}"><span><b>${p===me?'Dig':esc(nm(p))}</b><small>${esc(first(p))}</small></span>${F.slice(0,n).map((f,k)=>{const c=cell(p,k);return c.clash&&!c.sure?'<i class="clash">Uenige</i>':c.v==null?'<i>?</i>':`<i class="${c.v===v[k]?'hit':'miss'}">${f.s[c.v]}${c.mine&&p!==me?'<em>kun du ved</em>':''}</i>`}).join('')}</button>${o?detail(p,n):''}`}).join('')}</div>`;
+}
+function detail(p,n){
+ const c=S.claims.filter(x=>x.s===p&&x.a<n);
+ return `<div class="det"><p><b>${esc(role(p).n)}</b>, ${esc(role(p).t)}</p>${c.length?c.map(x=>{const y=x.by===p?'sig selv':esc(first(p)),d=doubt[ckey(x)];return x.v==null?`<p>${F[x.a].h}: <b>${esc(nm(p))}</b> ville ikke svare.</p>`:`<div class="cl${d?' off':''}"><span><b>${x.by===me?'Du':esc(nm(x.by))}</b> om ${y}: ${T(F[x.a].it,x.a,x.v)}</span>${x.by===me||p===me?'':`<button data-a="doubt" data-k="${esc(ckey(x))}" aria-pressed="${!!d}">${d?'Tro på det':'Tror ikke på det'}</button>`}</div>`}).join(''):'<p>Ingen har sagt noget endnu.</p>'}</div>`;
+}
+function now(){
+ const p=speaker(S),k=S.act,f=F[k],v=S.val[S.killer][k];
+ if(S.ph==='role'){
+  const w=S.order.filter(x=>!ready(x));
+  return card()+(!inGame()?'':!ready(me)?go('Jeg har læst min rolle','ready'):w.length?`<p class="lab">Venter på ${w.map(x=>esc(nm(x))).join(', ')}.</p>${S.host===me?'<button class="txt" data-a="forward">Fortsæt uden at vente</button>':''}`:by(S.host,'Alle er klar. Begynd','forward'));
+ }
+ if(S.ph==='intro')return p===me?`<h2>Din tur: Præsenter dig</h2><p class="read">"Jeg er ${esc(role(p).n)}, ${esc(role(p).t)}. Jeg savner Viggo, fordi …"</p><p>Find selv på resten. ${esc(role(p).play)}</p>`+by(p,'Færdig','pass'):`<h2>${esc(nm(p))} præsenterer sig</h2><p>${esc(role(p).n)}, ${esc(role(p).t)}. Lyt godt efter.</p>`+by(p,'Næste','pass');
+ if(S.ph==='ev')return `<p class="lab">Bevis ${k+1} af 3</p><h2>${T(f.c,k,v)}</h2><p>${T(f.ev,k,v)}</p>`+by(S.host,'Vis, hvem der har ordet','forward');
+ if(S.ph==='act'){
+  const t=target(S,p,k),tv=S.val[t][k],c=S.claims.find(x=>x.a===k&&x.by===p&&x.s===t),ask=esc(role(t).ask[k]);
+  const opt=(q,x,a)=>`<button data-a="${a}" data-v="${x}">${q}</button>`;
+  if(S.sub==='tell'){
+   if(p!==me)return `<p class="lab">${S.turn+1} af ${S.order.length} har ordet</p><h2>${esc(nm(p))} ved noget om ${t===me?'dig':esc(nm(t))}</h2><p>${t===me?'Gør dig klar til at svare.':'Lyt efter. Det kommer op på tavlen, hvis det bliver delt.'}</p>`+(isBot(p)?by(p,'Hør, hvad robotten siger','bot'):(take===spot()?go('Spring over','skip'):`<button class="txt" data-a="take">Er ${esc(nm(p))} væk?</button>`));
+   const L=liar(S,me),say=x=>esc(T(role(t).see[k],k,x));
+   return `<p class="lab">Din tur. Kun du ved det her:</p><h2>${say(tv)}</h2><p>${esc(role(t).n)} er <b>${esc(nm(t))}</b>. ${L?'Du må lyve.':'Sig det højt, eller hold det for dig selv.'}</p><div class="opts">${L?opt(`Sig sandheden: ${f.s[tv]}`,tv,'tell')+opt(`Lyv, og sig: ${f.s[1-tv]}`,1-tv,'tell'):opt('Sig det til bordet',tv,'tell')}${opt('Hold det hemmeligt','','tell')}</div>`;
+  }
+  const said=c?`${who(p)} siger, at ${t===me?'du':esc(nm(t))} ${T(f.it,k,c.v)}.`:`${who(p)} ved noget, men vil ikke sige det.`;
+  if(S.sub==='ask'){
+   if(t===me){const L=liar(S,me);return `<p class="lab">${said}</p><h2>Nu skal du svare</h2>${p!==me?`<p class="read">${esc(nm(p))} spørger: ${ask}</p>`:''}<p>Svar højt. Vælg så, hvad der skal stå på tavlen.${L?' Du må lyve.':''}</p><div class="opts">${opt(T(f.me,k,tv).replace(/^Du/,'Jeg').replace('på dig','på mig'),tv,'answer')}${L?opt(T(f.me,k,1-tv).replace(/^Du/,'Jeg').replace('på dig','på mig')+' (løgn)',1-tv,'answer'):''}${opt('Ingen kommentar','','answer')}</div>`}
+   return `<p class="lab">${said}</p><h2>${p===me?`Spørg ${esc(nm(t))}:`:`${esc(nm(t))} skal svare`}</h2><p class="read">${ask}</p>`+(isBot(t)?by(p,'Hør svaret','bot'):take===spot()?go('Spring svaret over','skip'):`<button class="txt" data-a="take">Er ${esc(nm(t))} væk?</button>`);
+  }
+  const an=S.claims.find(x=>x.a===k&&x.by===t&&x.s===t),clash=c&&an?.v!=null&&an.v!==c.v;
+  return `<p class="lab">${said}</p><h2>${an?.v==null?`${who(t)} ${t===me?'svarede':'svarer'}: Ingen kommentar.`:`${who(t)} ${t===me?'svarede':'svarer'}: ${f.s[an.v]}.`}</h2><p>${clash?'De er uenige. Mindst én af dem lyver.':an?.v==null?'Det kan I tænke lidt over.':an.v===v?'Det passer på morderen.':'Det passer ikke på morderen.'}</p>`+by(p,S.turn<S.order.length-1?'Næste har ordet':'Alle har haft ordet','pass');
+ }
+ if(S.ph==='talk')return `<h2>Snak frit</h2><p>Se på tavlen. Hvem passer på beviserne, og hvem er uenige? Tryk på et navn for at se, hvem der har sagt hvad.</p>`+by(S.host,k<2?`Vis bevis ${k+2}`:'Gå til afstemning','forward',`${esc(nm(S.host))} går videre, når I er klar.`);
+ if(S.ph==='vote'){
+  const x=voteOf(me),w=S.order.filter(q=>!voteOf(q));
+  if(!inGame()||x)return `<h2>${x?`Du stemte på ${esc(nm(x))}`:'Der stemmes'}</h2><p>${w.length?'Venter på '+w.map(q=>esc(nm(q))).join(', ')+'.':'Alle har stemt.'}</p>`+(w.length?S.host===me?'<button class="txt" data-a="forward">Fortsæt uden at vente</button>':'':by(S.host,'Videre','forward'));
+  return `<h2>Hvem gjorde det?</h2><p>${S.killer===me?'Stem på en anden, og se overbevist ud.':S.helper===me?'Hjælp morderen med at slippe væk.':'Kun én passer på alle tre beviser. Stem i smug.'}</p><div class="opts">${S.order.filter(q=>q!==me).map(q=>`<button data-a="sel" data-p="${esc(q)}" aria-pressed="${sel===q}">${esc(nm(q))} (${esc(first(q))})</button>`).join('')}</div>${sel?go('Lås min stemme på '+esc(nm(sel)),'vote'):''}`;
+ }
+ if(S.ph==='point')return `<h2>Alle har stemt</h2><p>Læg telefonerne. Tæl højt til tre, og peg på den, I har stemt på.</p>`+by(S.host,'Afslør morderen','forward');
+ const K=S.killer,R=role(K),lies=S.claims.filter(x=>x.v!=null&&x.v!==S.val[x.s][x.a]),good=S.order.filter(q=>S.votes[q]===K&&q!==K);
+ return `<p class="lab">Morderen var</p><h2 class="huge">${esc(nm(K))}</h2><p><b>${esc(R.n)}, ${esc(R.t)}.</b> ${esc(R.why)}</p>${S.helper?`<p><b>${esc(nm(S.helper))}</b> var hjælperen og vidste det hele tiden.</p>`:''}<p class="read">${S.caught?'Morderen blev afsløret. De uskyldige vinder!':`${esc(nm(K))} slap væk og vinder!`}</p><p>${good.length?'Gættede rigtigt: '+good.map(q=>esc(nm(q))).join(', ')+'.':'Ingen gættede rigtigt.'}</p><h3>Løgne undervejs</h3>${lies.length?`<ul class="lies">${lies.map(x=>`<li><b>${esc(nm(x.by))}</b> påstod, at ${x.by===x.s?'vedkommende selv':esc(nm(x.s))} ${T(F[x.a].it,x.a,x.v)}.</li>`).join('')}</ul>`:'<p>Der var ingen. Morderen klarede sig ved at tie.</p>'}`+go('Spil igen med en ny morder','again');
+}
+const card=()=>{if(!inGame())return '<h2>Showet er i gang</h2><p>Du kigger med og kan være med i næste spil.</p>';
+ const r=role(me),k=S.killer===me,h=S.helper===me;return `<p class="lab">Du er ${esc(r.t)}</p><h2>${esc(r.n)}</h2><p>${esc(r.who)}</p><p class="guilt${k||h?' k':''}"><b>${k?'Du er morderen.':h?'Du er morderens hjælper.':'Du er uskyldig.'}</b> ${k?`Du må lyve.${S.helper?` ${esc(nm(S.helper))} ved det og hjælper dig.`:''}`:h?`${esc(nm(S.killer))} er morderen. Du må lyve for at hjælpe.`:'Du må tie, men ikke lyve.'}</p><p><b>Din hemmelighed:</b> ${esc(r.sec)}</p>`};
+const HOW=()=>`<ol class="how"><li><b>Få en rolle.</b> Én af jer er morderen. Er I 6 eller 7, har morderen en hjælper.</li><li><b>Tre beviser.</b> Efter hvert bevis går ordet på tur. Fortæl, hvad du har set, eller ti stille.</li><li><b>Hold øje med tavlen.</b> Den husker, hvad alle har sagt, og viser, hvem det kan være.</li><li><b>Stem på morderen.</b> Uskyldige må ikke lyve. Morderen og hjælperen må gerne.</li></ol>`;
+function lobbyHtml(){
+ if(conn==='home')return go('Start et nyt spil','create')+'<p class="lab">Skal du være med i et spil, der er i gang? Scan QR-koden på en af de andres telefon.</p>'+HOW()+'<button class="txt" data-a="solo">Prøv alene med robotter</button>';
+ if(conn==='wait')return '<p class="box">Forbinder til studiet …</p>';
+ if(conn==='slow')return '<p class="box">Der er ikke hul igennem endnu. Tjek nettet, og lad siden stå åben. Den prøver selv igen.</p>';
+ const pl=lobby(),on=P[me]?.on,n=pl.length;
+ let h=conn==='off'?'<p class="box">Her er du alene med robotterne. Vil I spille sammen, så genindlæs siden, og start et nyt spil.</p>':'';
+ if(!on)return h+'<div class="card"><h2>Hvad hedder du?</h2><input id="nick" maxlength="12" autocomplete="off" placeholder="Dit rigtige navn" aria-label="Dit navn">'+go('Gå ind i studiet','join')+'</div>'+HOW();
+ h+=invite()+`<h3>I studiet <span>${n} af 4-7</span></h3><ul class="cast">${pl.map(p=>`<li><b>${esc(p.name)}</b><button class="txt" data-a="kick" data-p="${esc(p.id)}">${p.id===me?'Gå ud':'Fjern'}</button></li>`).join('')}</ul>`;
+ h+=n<4?`<p class="box">Mangler ${4-n} mere for at starte.</p>`:n>7?'<p class="box">Der er højst plads til 7.</p>':go('Start showet for alle '+n,'start');
+ return h+(n<7?'<button class="txt" data-a="bot">Tilføj en robot</button>':'')+HOW();
+}
+function render(){
+ const L=S.ph==='lobby';$('hero').hidden=!L;$('cap').hidden=L;
+ const e=(lost&&conn==='on'?'<p class="say" role="status">Forbindelsen røg. Prøver igen …</p>':'')+(err?`<p class="say" role="alert">${esc(err)}</p>`:'');
+ if(L){html('stage',e+lobbyHtml());last.k='L';return}
+ const k=spot();if(last.k!==k){const o=last.k;last.k=k;if(S.ph!=='vote')sel=null;if(!o||o.split(',')[1]!==S.ph||speaker(S)===me)scrollTo(0,0);
+  if((S.ph==='act'||S.ph==='intro')&&(S.sub==='ask'?target(S,speaker(S),S.act):speaker(S))===me)try{navigator.vibrate?.(150)}catch(x){}}
+ $('cap').textContent={role:'Din rolle',intro:'Præsentation',vote:'Afstemning',point:'Afstemning',end:'Afsløringen'}[S.ph]||`Bevis ${S.act+1} af 3`;
+ const mine=S.ph==='act'&&(S.sub==='ask'?target(S,speaker(S),S.act):speaker(S))===me||S.ph==='intro'&&speaker(S)===me;
+ html('stage',e+(S.ph==='role'?'':story())+`<section class="card${mine?' me':''}" aria-live="polite">${now()}</section>`+board()+(S.ph!=='role'&&S.ph!=='end'&&inGame()?`<details id="d1"><summary>Min rolle</summary><div class="card">${card()}<p>${F.map((f,i)=>T(f.me,i,S.val[me][i])).join(' ')}</p></div></details>`:'')+`<details id="d2"><summary>Regler og hjælp</summary>${HOW()}<p>Gult på tavlen passer på morderen. Overstregede navne passer ikke. Tryk på et navn, hvis du ikke tror på det, nogen har sagt.</p>${conn==='on'?'<button data-a="share">Del linket igen</button>':''}<button data-a="again">Afslut spillet for alle</button></details>`);
+}
+/* ---------- Tryk ---------- */
+const A={
+ create(){connect()},solo(){history.replaceState(null,'',location.pathname);me='jeg';conn='off';render()},
+ async share(b){const u=link();try{if(navigator.share)return await navigator.share({title:'Showet må gå videre',text:'Vær med i Showet må gå videre',url:u});await navigator.clipboard.writeText(u);b.textContent='Linket er kopieret'}catch(e){if(e.name!=='AbortError')b.textContent=u}},
+ join(){const n=$('nick').value.trim();if(!n)return $('nick').focus();putMe({name:n,on:true,t:Date.now()})},
+ kick(b){putMe({on:false},b.dataset.p)},
+ bot(){
+  if(S.ph==='lobby'){const n=['Robot-Bent','Robot-Gerda','Robot-Kaj','Robot-Inger','Robot-Ulla','Robot-Per'],i=n.findIndex((_,i)=>!P['bot'+i]?.on);if(i>=0)putMe({name:n[i],on:true,t:Date.now()},'bot'+i);return}
+  put(s=>{if(s.ph!=='act')return null;const p=speaker(s),t=target(s,p,s.act),x=s.sub==='tell'?p:t,v=s.val[t][s.act],r=Math.random();if(!isBot(x))return null;const y=liar(s,x)?(r<.6?1-v:r<.85?v:null):r<.85?v:null;return s.sub==='tell'?tell(s,y):s.sub==='ask'?answer(s,y):null});
+ },
+ start(){const pl=lobby();put(s=>{const g=startGame(s,pl,me);g.gid=s.seq+1;return g})},
+ ready(){putMe({rd:S.gid})},take(){take=spot();render()},
+ forward(){const k=spot();put(s=>k===spot()?forward(s):null)},
+ pass(){const k=spot();put(s=>k===spot()&&(s.ph==='intro'||s.sub==='done')?pass(s):null)},
+ tell(b){const v=b.dataset.v;put(s=>s.sub==='tell'&&speaker(s)===me?tell(s,v===''?null:+v):null)},
+ answer(b){const v=b.dataset.v;put(s=>s.sub==='ask'&&target(s,speaker(s),s.act)===me?answer(s,v===''?null:+v):null)},
+ skip(){put(s=>s.sub==='tell'?tell(s,null):s.sub==='ask'?answer(s,null):null)},
+ open(b){open=open===b.dataset.p?null:b.dataset.p;render()},
+ doubt(b){doubt[b.dataset.k]=!doubt[b.dataset.k];try{localStorage.setItem('show-tvivl',JSON.stringify(doubt))}catch(e){}render()},
+ sel(b){sel=b.dataset.p;render()},vote(){if(sel)putMe({v:{g:S.gid,p:sel}})},
+ again(){put(s=>({seq:s.seq,ph:'lobby'}))}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nick')A.join()});
+async function connect(){
+ conn='wait';render();
+ try{me=localStorage.getItem('show-id')}catch(e){}me=me||'g'+rnd(10);try{localStorage.setItem('show-id',me)}catch(e){}
+ const slow=setTimeout(()=>{if(conn==='wait'){conn='slow';render()}},12000);let db=null;
+ try{db=await openNet()}catch(e){}
+ clearTimeout(slow);if(!db){conn='off';render();return}
+ DB=db;let a=false,b=false;const ok=()=>{if(a&&b)conn='on';render()};
+ db.doc('game/state').onSnapshot(s=>{a=true;const d=s.exists?s.data():null;if(d&&d.seq>=conf.seq){conf=d;if(d.seq>=S.seq)S=d}ok()});
+ db.collection('players').onSnapshot(s=>{b=true;const m={};s.docs.forEach(d=>m[d.id]=d.data());P=m;ok()});
+}
+try{doubt=JSON.parse(localStorage.getItem('show-tvivl')||'{}')}catch(e){}
+render();if(url().get('spil'))connect();
+try{const w=()=>navigator.wakeLock?.request('screen').catch(()=>{});w();document.addEventListener('visibilitychange',()=>{if(!document.hidden){w();render()}})}catch(e){}
+}
+</script>
+</body>
+</html>
