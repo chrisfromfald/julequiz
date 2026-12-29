@@ -92,7 +92,7 @@ summary{min-height:48px;display:list-item;padding:12px 0;font-weight:800;cursor:
 .empty .j{animation:out .8s ease-in .5s both}@keyframes out{to{transform:translateY(230px);opacity:0}}
 #clock{height:7px;border-radius:4px;background:var(--cream);transform-origin:left;}@keyframes run{to{transform:scaleX(0)}}
 .bidrow{display:flex;gap:8px;justify-content:space-between}.bidrow button{flex:1;aspect-ratio:1;max-width:92px;padding:0;border-radius:50%;background:var(--red);border:6px dashed var(--cream);box-shadow:0 0 0 3px var(--red);margin:3px;line-height:1.05}.bidrow strong{font-size:25px}.bidrow small{font-size:13px}
-.bidrow [aria-pressed=true]{background:var(--cake);box-shadow:0 0 0 5px var(--ink);color:var(--ink)}
+.bidrow div{flex:1;display:grid;justify-items:center;gap:9px;text-align:center;font-weight:700;font-size:15px;line-height:1.15}.bidrow button{width:72px}.bidrow :disabled{opacity:.35}.bidrow [aria-pressed=true]{background:var(--cake);box-shadow:0 0 0 5px var(--ink);color:var(--ink)}
 .seat i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;box-shadow:0 0 0 1.5px var(--cream)}
 .me{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:end;background:var(--deep);border-radius:16px;padding:10px 16px;margin-bottom:12px}.me p{display:grid;line-height:1.15}.me span{font-size:14px;font-weight:600}.me strong{font:400 34px/1 Chango,"Arial Black",sans-serif}.me svg{width:100%;height:52px;display:block}.me .r{text-align:right}.me .r b{font-size:21px}
 .mid{text-align:center}.big{text-align:center;padding:30px 20px}.big h2{font-size:clamp(26px,8vw,40px)!important}
@@ -164,12 +164,14 @@ const LIVE=[
 {q:'Hvor mange dyr kan {A} nævne på 20 sekunder?',h:['{A} nævner sit yndlingsdyr. Det tæller ikke med.','Bordet beslutter, om fabeldyr tæller.'],d:'Tæl højt i kor, hver gang der kommer et nyt dyr.',cd:20,n:'Zoologisk set var det en oplevelse.'},
 {q:'Hvor mange gange kan {A} sige "rødgrød med fløde" tydeligt på 15 sekunder?',h:['{A} siger det én gang som prøve.','Bordet aftaler, hvad tydeligt betyder.'],d:'Kun de tydelige tæller. Bordet er dommer.',cd:15,n:'Alle udlændinge i en radius af to kilometer føler sig hævnet.'},
 {q:'Hvad giver alles skostørrelser tilsammen?',h:['Oplæseren afslører sin egen størrelse.','Alle løfter en fod, så bordet kan se den.'],d:'Gå bordet rundt, og læg sammen. Alle tæller med, også dem der sidder over.',all:1,n:'Det er et stort fodaftryk for så lille et selskab.'},
-{q:'Hvor mange nøgler har I med tilsammen, i lommer, jakker og tasker?',h:['Alle gætter på, hvem der har flest, og peger på tre.','Oplæseren henter sine egne og tæller højt.'],d:'Hent nøglerne, og læg dem på bordet. Kun rigtige nøgler tæller.',all:1,n:'Halvdelen passer til noget, ingen kan huske.'},
+{q:'Hvor mange søskende har I tilsammen?',d:'Halve og hele tæller med. Gå bordet rundt, og læg sammen.',all:1,n:'Det forklarer en del om stemningen ved bordet.'},
+{q:'Hvor mange år har I boet jeres nuværende sted tilsammen?',d:'Rund op til hele år. Gå bordet rundt, og læg sammen.',all:1,n:'Og kasserne fra flytningen står der stadig.'},
+{q:'Hvor mange uåbnede e-mails har I tilsammen?',d:'Kig på telefonen, og vær ærlig. Læg tallene sammen.',all:1,n:'Svaret på mindst én af dem haster.'},
 {q:'Hvor mange lande har I besøgt tilsammen? Samme land tæller for hver person.',h:['Oplæseren fortæller sit eget tal.','Den mest berejste rækker hånden op og ser beskeden ud.'],d:'Danmark tæller med. Mellemlandinger tæller ikke. Læg alles tal sammen.',all:1,n:'Og alligevel endte I her. Godt valg.'}
 ];
 /* ---------- Emne og hint, som I byder ud fra. Samme rækkefølge som spørgsmålene ovenfor ---------- */
 [['Nytårs-tv','En butler, en middag og et tigerskind.'],['København','Hun sidder på en sten og kigger ud over vandet.'],['Legetøj','Seks små klodser kan mere, end man tror.'],['Nytår i New York','Noget rundt, der falder ned ved midnat.'],['Gamle bygninger','Et tårn uden trapper det meste af vejen op.'],['Danske broer','Øst for Sprogø bliver der langt mellem pylonerne.'],['Kroppen','Du har dem alle sammen med i aften.'],['Danmarks natur','Vores svar på et bjerg.'],['Forlystelser','Rutschebane, lys og candyfloss midt i byen.'],['Danske film','En mand med bowlerhat har en plan.'],['Danske tv-serier','Livet i Korsbæk.'],['Musik','Sort og hvidt og god plads til ti fingre.'],['Brætspil','Der er flere felter på brættet, end man lige ser.'],['Nytår i hele verden','Ikke alle skåler på samme tid.'],['Dyr','Lang snabel og endnu længere ventetid.'],['Tid','Et helt år, skåret i små stykker.'],['Nordatlanten','Får, klipper og masser af vind.'],['Paris','Højt, af jern og fuldt af turister.'],['Rummet','De har travlt deroppe, runde efter runde.'],['Sport','Meget langt i løbesko.'],['Spil','Små brikker med prikker.'],['Danmarkshistorie','Noget rødt og hvidt faldt ned fra himlen.']].forEach(([e,t],i)=>{FACTS[i].e=e;FACTS[i].t2=t});
-[['Balance','{A} skal stå på ét ben.'],['Sang','{A} skal holde en tone.'],['Tidsfornemmelse','{A} skal tælle inde i hovedet.'],['Hurtig hjerne','{A} skal nævne dyr på tid.'],['Tungen lige i munden','{A} skal sige noget med rødgrød.'],['Jeres fødder','Alle ved bordet tæller med.'],['Lommer og tasker','Noget, der rasler.'],['Rejser','Hvor berejste er I tilsammen?']].forEach(([e,t],i)=>{LIVE[i].e=e;LIVE[i].t2=t});
+[['Balance','{A} skal stå på ét ben.'],['Sang','{A} skal holde en tone.'],['Tidsfornemmelse','{A} skal tælle inde i hovedet.'],['Hurtig hjerne','{A} skal nævne dyr på tid.'],['Tungen lige i munden','{A} skal sige noget med rødgrød.'],['Jeres fødder','Alle ved bordet tæller med.'],['Familien','Hvor mange er I vokset op med?'],['Hjemmet','Hvem har boet længst det samme sted?'],['Indbakken','Noget, I burde have svaret på.'],['Rejser','Hvor berejste er I tilsammen?']].forEach(([e,t],i)=>{LIVE[i].e=e;LIVE[i].t2=t});
 FACTS[2].q+=' Tallet har ni cifre.';
 
 /* ---------- Kategorier og flere danske spørgsmål ---------- */
@@ -209,7 +211,6 @@ LIVE.push(...[
 ['Leverpostej','{A} skal holde en tale.','Hvor mange sekunder kan {A} tale om leverpostej uden at sige øh eller gå i stå?','Uret stopper ved det første øh eller en lang pause. Højst 60 sekunder.',1,0,'Sjældent er så lidt blevet sagt så grundigt.'],
 ['Alvor','{A} må ikke grine.','Hvor mange sekunder går der, før {A} smiler, mens I andre gør alt for at få det til at ske?','Ingen må røre {A}. Uret stopper ved det mindste smil. Højst 90 sekunder.',1,0,'Det var de sidste ti sekunder, der gjorde ondt at se på.'],
 ['Sange','{A} skal nævne titler på tid.','Hvor mange danske julesange og salmer kan {A} nævne på 20 sekunder?','Titlen er nok. Bordet er dommer.',0,20,'Nu har alle Højt fra træets grønne top på hjernen.'],
-['Mønter','{A} skal snurre noget.','Hvor mange sekunder kan {A} få en mønt til at snurre på bordet?','Ét forsøg til øvelse. Uret stopper, når mønten ligger stille.',1,0,'Plat eller krone var aldrig så spændende.'],
 ['Skridt','{A} skal ud at gå.','Hvor mange skridt tager {A} fra sin plads til hoveddøren og tilbage igen?','Gå normalt. Resten tæller højt.',0,0,'Dagens motion er overstået.'],
 ['Pålæg','{A} skal nævne noget, man kan lægge på rugbrød.','Hvor mange slags pålæg kan {A} nævne på 20 sekunder?','Bordet afgør, om det kan ligge på rugbrød.',0,20,'Nogen bør tjekke {A}s køleskab.'],
 ].map(([e,t2,q,d,t,cd,n])=>({e,t2,q,d,t,cd,n})));
@@ -232,32 +233,31 @@ const WHO=['Hvem ville først sende maden retur på en restaurant?','Hvem ville 
 const DUEL=[
 ['Stirreduel','{A} og {B} ser hinanden i øjnene. Den, der blinker eller griner først, taber.'],
 ['Danske øer','{A} og {B} nævner på skift en dansk ø. Den, der går i stå eller gentager, taber.'],
-['Skeen på næsen','{A} og {B} hænger hver en teske på næsen. Den, der taber skeen først, taber.'],
 ['Sten, saks, papir','{A} mod {B}. Først til tre sejre.'],
 ['På ét ben','{A} og {B} står på ét ben med armene over kors. Den, der sætter foden i gulvet først, taber.'],
 ['Tommelfingerkamp','{A} og {B} låser fingrene. Først til to sejre.'],
 ['Smørrebrød','{A} og {B} nævner på skift et stykke smørrebrød eller pålæg. Den, der går i stå, taber.'],
-['Tårnet','{A} og {B} stabler ting fra bordet i 45 sekunder. Det højeste tårn, der bliver stående, vinder.'],
 ['Den længste tone','{A} og {B} synger den samme tone på samme tid. Den, der stopper først, taber.']
 ];
 const MIME=['Kransekage','En pølsevogn','Den Lille Havfrue','En vinterbader','At slå katten af tønden','En kolonihave','Et sankthansbål','At danse om juletræet','En kø til færgen','At hejse Dannebrog','Et loppemarked','Dronningens nytårstale','En grillmester i regnvejr','At samle et skab fra IKEA','En cykeltur i modvind','Ringridning'];
 const ALL=[
-['Øjemål','Find en ting, der er præcis 20 cm lang. Ingen må måle, før alle er tilbage. Tættest på vinder.'],
-['Danmarkskortet','Tegn Danmark efter hukommelsen på 45 sekunder. Quizmasteren kårer det bedste kort.'],
+['Færgehornet','Alle tuder på skift som en færge, der lægger til kaj. Bordet kårer den mest overbevisende.'],
+['Slowmotion','Alle genskaber på skift et afgørende mål i håndbold i slowmotion. Bordet kårer det bedste.'],
+['Vejrudsigten','Alle giver på skift en vejrudsigt for i morgen på én sætning og med alvorlig mine. Bordet kårer den bedste.'],
+['Uden smil','Alle ser hinanden i øjnene uden at smile. Den sidste med alvorlig mine vinder.'],
+['Skålen','Alle udbringer på skift en skål for noget helt ligegyldigt. Bordet kårer den smukkeste.'],
+['Dialekten','Alle siger på skift "godt nytår" på en dialekt. Bordet kårer den bedste.'],
+['Grinet','Alle griner på skift som en skurk i en film. Bordet kårer den mest uhyggelige.'],
+['På tå','Alle står på tå med armene over hovedet. Den, der står længst, vinder.'],
 ['Statuer','Alle fryser midt i en bevægelse. Den, der rører sig sidst, vinder.'],
-['Blind gris','Tegn en gris med lukkede øjne. Bordet kårer den flotteste.'],
-['Serviethatten','Fold en hat af en serviet på ét minut, og tag den på. Bordet kårer den bedste.'],
-['Det ældste','Find den ældste ting, du kan nå på ét minut. Den ældste ting vinder.'],
 ['Mågen','Alle efterligner på skift en sulten måge i Skagen Havn. Bordet kårer den bedste.'],
-['Plet i glasset','Krøl en serviet sammen, og kast den efter et tomt glas på skift. Den første, der rammer, vinder.'],
 ['Nytårstalen','Alle holder på skift en nytårstale på én sætning. Bordet kårer den mest højtidelige.'],
-['Farvejagten','Hent noget rødt og noget hvidt. Den første, der sidder ned igen med begge dele, vinder.']
 ];
 const TYPES=[
 {id:'num',n:'Talquiz',d:'Gæt et tal. Tættest på vinder.',m:3.5},
 {id:'word',n:'Sære ord',d:'Hvad betyder det sære danske ord?',m:3},
 {id:'who',n:'Hvem ved bordet?',d:'Peg på en af jer. Vælg det samme som flertallet.',m:3},
-{id:'live',n:'Prøven',d:'Én skal gøre noget. Resten gætter på resultatet.',m:4.5},
+{id:'live',n:'Prøven',d:'Én på gulvet. Resten gætter på resultatet.',m:4.5},
 {id:'duel',n:'Duellen',d:'To kæmper. Resten gætter på vinderen.',m:4.5},
 {id:'mime',n:'Mime',d:'Én mimer noget dansk. Første rigtige gæt vinder.',m:4},
 {id:'all',n:'Alle mod alle',d:'Hele bordet er på arbejde. Én vinder.',m:5},
@@ -326,7 +326,7 @@ const TF=[];add(TF,[
 add(WHO,['Hvem havde det vildeste 2026?','Hvem bryder sit nytårsforsæt først?','Hvem har lavet noget i 2026, som vi ikke skal nævne højt?','Hvem kan genkende flest sange fra 2026?','Hvem står altid med stjernekasteren alt for længe?','Hvem græder, når klokkerne ringer kl. 12?','Hvem falder, når vi hopper ind i 2027?','Hvem spiser det sidste stykke kransekage uden at spørge?','Hvem klagede mest over varmen i sommer?','Hvem råbte højest under EM i håndbold?','Hvem får mest ud af 2027?','Hvem har allerede glemt, hvad de lavede i januar?']);
 add(MIME,['At hoppe ind i det nye år','Butleren og tigerskindet','En champagneprop, der ikke vil ud','Kongens nytårstale','En raket, der ikke vil lette','Den varmeste dag nogensinde','En problemulv','At vinde EM i håndbold','Et nytårsforsæt, der varer to dage','En astronaut på vej til Månen','En stjernekaster','Dagen derpå']);
 add(DUEL,[['Året der gik','{A} og {B} nævner på skift noget, der skete i 2026. Den, der går i stå, taber.'],['Raketten','{A} og {B} laver lyden af en nytårsraket fra start til brag. Bordet kårer den flotteste.'],['Nytårsforsæt','{A} og {B} finder på skift på et nytårsforsæt til hinanden. Den, der griner først, taber.'],['Bordbomben','{A} og {B} laver den bedste forskrækkede mine. Bordet stemmer ved at klappe.']]);
-add(ALL,[['Same procedure','Alle går på skift som butleren og snubler over et usynligt tigerskind. Bordet kårer den bedste.'],['Springet','Alle hopper på skift ind i 2027 fra gulvet. Bordet kårer den mest elegante landing.'],['Nedtællingen','Alle lukker øjnene og rejser sig, når de tror, der er gået præcis 60 sekunder. Quizmasteren tager tid. Tættest på vinder.'],['Årets øjeblik','Alle beskriver deres 2026 med præcis tre ord. Bordet kårer det bedste.'],['Rakettegning','Tegn en raket med den forkerte hånd på 30 sekunder. Bordet kårer den flotteste.']]);
+add(ALL,[['Same procedure','Alle går på skift som butleren og snubler over et usynligt tigerskind. Bordet kårer den bedste.'],['Springet','Alle hopper på skift ind i 2027 fra gulvet. Bordet kårer den mest elegante landing.'],['Nedtællingen','Alle lukker øjnene og rejser sig, når de tror, der er gået præcis 60 sekunder. Quizmasteren følger uret på sin telefon. Tættest på vinder.'],['Årets øjeblik','Alle beskriver deres 2026 med præcis tre ord. Bordet kårer det bedste.']]);
 add(LIVE,[
 ['Året der gik','{A} skal huske.','Hvor mange ting, der skete i 2026, kan {A} nævne på 30 sekunder?','Store og små ting tæller. Bordet er dommer.',0,30,'Resten af året må vi læse om.'],
 ['Nytårstalen','{A} skal tale til nationen.','Hvor mange sekunder kan {A} holde nytårstale uden at sige og?','Uret stopper ved det første og. Højst 60 sekunder.',1,0,'Gud bevare Danmark. Og os.'],
@@ -379,7 +379,14 @@ const fmt=(v,q)=>v==null?'intet gæt':year(q)?String(v):v.toLocaleString('da-DK'
 /* ---------- Indstillinger ---------- */
 const DEF={mins:40,types:TYPES.map(t=>t.id),cats:CATS.map((_,i)=>i),pace:1,play:true,theme:true,cv:2};
 const cfg=(s=S)=>{const c={...DEF,...(s.cfg||{})};return s.cfg&&s.cfg.cv!==2?{...c,types:[...c.types,'tf'],cats:[...c.cats,7],cv:2}:c};
-const START=50,MIN=2,BIDS=[2,5,10,20],LOAN=15,FEE=5;
+const START=60,MIN=5,BIDS=[5,10,20],LOAN=20;
+// Buddet bestemmer, hvor stor en del af skålen man får, hvis man vinder. Resten bliver liggende til næste runde.
+const share=n=>n>=20?1:n>=10?.5:.25,part=n=>n>=20?'hele skålen':n>=10?'en halv skål':'en kvart skål';
+// Opgaver, hvor nogen er på gulvet, kommer kun som hele omgange, så alle prøver det samme lige mange gange.
+const FLOOR=['live','mime','duel'],lap=(k,n)=>k==='duel'?(n<4?Infinity:n%2?n:n/2):n;
+const rounds=c=>Math.max(1,Math.round(c.mins/roundMin(c)));
+const quietT=c=>c.types.filter(t=>!FLOOR.includes(t));
+const laps=(c,n)=>c.types.filter(t=>FLOOR.includes(t)&&lap(t,n)<=(quietT(c).length?rounds(c)*.6:99));
 const roundMin=c=>{const o=TYPES.filter(t=>c.types.includes(t.id)),q=o.find(t=>t.id==='num'),x=o.filter(t=>t!==q),a=x.reduce((n,t)=>n+t.m,0)/(x.length||1);return(q&&x.length?(q.m+a)/2:q?q.m:a)*(c.pace<1?.8:1)};
 
 /* ---------- Spillets regler. Rene funktioner på en kopi af tilstanden ---------- */
@@ -387,12 +394,10 @@ const isBot=p=>p.startsWith('bot'),playing=s=>s.order.filter(p=>!s.sit.includes(
 const pot=s=>Object.values(s.tot||{}).reduce((a,b)=>a+b,0);
 const next=(s,from,ok)=>{const i=s.order.indexOf(from);for(let k=1;k<=s.order.length;k++){const p=s.order[(i+k+s.order.length)%s.order.length];if(ok(p))return p}return null};
 function startGame(old,all,host){
- const c=cfg(old),pl=c.play?all:all.filter(p=>p.id!==host),order=mix(pl.map(p=>p.id)),s={seq:old.seq||0,v:4,cfg:c,host,t0:Date.now(),order,names:{},chips:{},loans:{},r:0};
+ const c=cfg(old),pl=c.play?all:all.filter(p=>p.id!==host),order=mix(pl.map(p=>p.id)),s={seq:old.seq||0,v:5,carry:0,cfg:c,host,t0:Date.now(),order,names:{},chips:{},loans:{},r:0};
  all.forEach(p=>s.names[p.id]=p.name);order.forEach(p=>{s.chips[p]=START;s.loans[p]=0});
- let turn=order.filter(p=>!isBot(p));if(!turn.length)turn=[...order];
- const who=(not)=>{const i=turn.findIndex(p=>p!==not),p=i<0?order.find(x=>x!==not):turn.splice(i,1)[0];if(i>=0)turn.push(p);return p};
- const own=mix(pl.flatMap(p=>(p.own||[]).map(o=>({k:'num',q:o.q,a:String(o.a),u:'',by:p.id,e:'Om '+p.name,t2:p.name+' har selv skrevet spørgsmålet.',n:'Det bliver ført til referat.'}))));
- const pool={num:[...tilt(FACTS.filter(f=>c.cats.includes(f.c)),c.theme).map(f=>({k:'num',q:f.q,a:f.a,u:f.u,e:f.e,t2:f.t2,n:f.n})),...own],
+ const n=order.length,mk=(o,p)=>({k:'num',q:o.q,a:String(o.a),u:'',by:p.id,e:'Om '+p.name,t2:p.name+' har selv skrevet spørgsmålet.',n:'Det bliver ført til referat.'});
+ const pool={num:[...tilt(FACTS.filter(f=>c.cats.includes(f.c)),c.theme).map(f=>({k:'num',q:f.q,a:f.a,u:f.u,e:f.e,t2:f.t2,n:f.n}))],
   live:tilt(LIVE,c.theme).map(l=>({k:'live',q:l.q,e:l.e,t2:l.t2,d:l.d,t:l.t||0,cd:l.cd||0,all:l.all||0,n:l.n})),
   word:tilt(WORDS,c.theme).map(w=>{const o=mix(w.slice(1));return{k:'word',q:'Hvad betyder ordet '+w[0].toLowerCase()+'?',e:NY.has(w)?'Et ord til nytår':'Et gammelt ord',t2:NY.has(w)?'Du har hørt det i år. Måske.':'Dine bedsteforældre ville kende det.',o,a:o.indexOf(w[1])}}),
   tf:mix(TF).map(x=>({k:'tf',e:'Året 2026',t2:'Skete det, eller har vi fundet på det?',q:x[0],o:['Det skete','Ren fantasi'],a:x[1]?0:1,n:x[2]})),
@@ -401,23 +406,35 @@ function startGame(old,all,host){
   mime:tilt(MIME,c.theme).map(w=>({k:'mime',e:'Noget dansk uden ord',t2:'{A} skal mime.',q:'Hvad mimer {A}?',w})),
   all:tilt(ALL,c.theme).map(a=>({k:'all',e:a[0],t2:'Alle skal i gang.',q:a[0],d:a[1]})),
   tl:mix(DECKS.map((_,i)=>i)).map(i=>({k:'tl',c:i,e:DECKS[i].c+' i 2026',t2:'Hvor godt husker du året?',q:DECKS[i].c+' i 2026'}))};
- s.plan=[];let sum=0,bag=[],quiz=c.types.includes('num');const oth=c.types.filter(t=>t!=='num');
- while(sum<c.mins*1.6&&s.plan.length<60){
-  let t=null;const wantQ=quiz&&pool.num.length&&(s.plan.length%2===0||!oth.some(x=>pool[x].length));
-  if(wantQ)t='num';else{if(!bag.some(x=>pool[x].length))bag=mix(oth.filter(x=>pool[x].length));while(bag.length&&!t){const x=bag.pop();if(pool[x].length)t=x}}
-  if(!t){if(quiz&&pool.num.length)t='num';else break}
-  const q=pool[t].pop(),r={q,sit:[],A:null,B:null};
-  if(q.by)r.sit=[q.by];else if((t==='live'&&!q.all)||t==='mime'){r.A=who();r.sit=[r.A]}else if(t==='duel'){r.A=who();r.B=who(r.A);r.sit=[r.A,r.B]}
-  s.plan.push(r);sum+=TYPES.find(x=>x.id===t).m*(c.pace<1?.8:1);
+ const team=pool.live.filter(q=>q.all),want=rounds(c),floor=[],ids=mix(order);let cy=0;pool.live=pool.live.filter(q=>!q.all);
+ const round=(q,sit=[],A=null,B=null,cy=0)=>({q,sit,A,B,cy});
+ const addLap=k=>{if(pool[k].length<lap(k,n))return false;cy++;
+  if(k==='duel')for(let i=0;i<lap(k,n);i++){const [a,b]=n%2?[ids[i],ids[(i+1)%n]]:[ids[2*i],ids[2*i+1]];floor.push(round(pool[k].pop(),[a,b],a,b,cy))}
+  else ids.forEach(p=>floor.push(round(pool[k].pop(),[p],p,null,cy)));return true};
+ // Egne spørgsmål er kun med, når alle har skrevet et.
+ if(pl.every(p=>p.own?.length)&&n<want){cy++;ids.forEach(id=>{const p=pl.find(x=>x.id===id);floor.push(round(mk(mix(p.own)[0],p),[id],null,null,cy))})}
+ const quiet=quietT(c),kinds=mix(laps(c,n));s.strict=!quiet.length;
+ if(s.strict){kinds.sort((a,b)=>lap(a,n)-lap(b,n));for(let i=0;kinds.length&&i<30;i++){const k=kinds[i%kinds.length];if(!i||floor.length+lap(k,n)<=want+1)addLap(k)}s.plan=floor}
+ else{
+  kinds.forEach(k=>{if(floor.length+lap(k,n)<=want*.6)addLap(k)});
+  const fill=[],oth=quiet.filter(t=>t!=='num');if(c.types.includes('live')){pool.team=team;oth.push('team')}
+  const quiz=c.types.includes('num');let bag=[];
+  while(fill.length<want*1.6+2){let t=null;
+   if(quiz&&pool.num.length&&(fill.length%2===0||!oth.some(x=>pool[x].length)))t='num';
+   else{if(!bag.some(x=>pool[x].length))bag=mix(oth.filter(x=>pool[x].length));while(bag.length&&!t){const x=bag.pop();if(pool[x].length)t=x}}
+   if(!t){if(quiz&&pool.num.length)t='num';else break}
+   fill.push(round(pool[t].pop()));}
+  // Omgangene fordeles jævnt over de første runder, så de når at blive færdige.
+  s.plan=[];const span=Math.max(floor.length,want-1),f=floor.length;let used=0;
+  for(let i=0;fill.length||floor.length;i++){if(floor.length&&(used<Math.ceil(i*f/span)||!fill.length)){s.plan.push(floor.shift());used++}else s.plan.push(fill.shift()||floor.shift())}
  }
  s.last=s.plan.length===1;return newRound(s);
 }
 // Alle byder samtidig ud fra emne og hint. Bud og gæt ligger hos hver spiller, til runden lukkes.
 function newRound(s){
  const r=s.plan[s.r],q=r.q;s.sit=r.sit;s.tot={};s.turn=null;s.res=null;s.ph='bid';s.lent=[];s.bg={};s.bb={};s.tl=null;
- r.sit.forEach(p=>s.chips[p]+=FEE);
  playing(s).forEach(p=>{if(s.chips[p]<MIN){s.chips[p]+=LOAN;s.loans[p]++;s.lent.push(p)}
-  if(isBot(p)){const a=num(q.a??'');s.bb[p]=mix(BIDS.slice(0,3))[0];
+  if(isBot(p)){const a=num(q.a??'');s.bb[p]=mix(BIDS)[0];
    s.bg[p]=q.o?Math.floor(Math.random()*q.o.length):q.k==='who'?mix(s.order)[0]:q.k==='duel'?mix([r.A,r.B])[0]:a==null?5+Math.floor(Math.random()*40):Math.round(year(q)?a+(Math.random()-.5)*80:a*(.5+Math.random()*1.2))}});
  return s;
 }
@@ -440,13 +457,12 @@ function place(s,p,pos){
  if(left.length>1&&t.deck.length){s.turn=next(s,p,q=>left.includes(q));return s}
  s.turn=null;return resolve(s,Object.fromEntries(playing(s).map(q=>[q,left.includes(q)?0:1])),{},null);
 }
-// Vinderen tager højst sit eget bud fra hver af de andre. Resten går tilbage. Rammer ingen, får alle deres bud igen.
+// Vinderen får den del af skålen, buddet giver ret til. Flere vindere deler. Resten går videre, og efter sidste runde går den til banken.
 function resolve(s,dist,g,ans,exact=true){
- const all=playing(s),d=p=>dist[p]??Infinity,best=Math.min(...all.map(d)),none=best===Infinity||exact&&best>0,W=none?[]:all.filter(p=>d(p)===best),won={},back={};
- W.forEach(p=>won[p]=s.tot[p]);
- all.filter(p=>!W.includes(p)).forEach(p=>{let left=s.tot[p];W.forEach(w=>{const n=Math.floor(Math.min(s.tot[p],s.tot[w])/W.length);won[w]+=n;left-=n});if(left)back[p]=left});
- for(const p in won)s.chips[p]+=won[p];for(const p in back)s.chips[p]+=back[p];
- s.res={won,back,ans,none,rows:[...all].sort((a,b)=>d(a)-d(b)).map(p=>({p,g:g[p]??null}))};s.ph='result';return s;
+ const all=playing(s),d=p=>dist[p]??Infinity,best=Math.min(...all.map(d)),none=best===Infinity||exact&&best>0,W=none?[]:all.filter(p=>d(p)===best),won={},sum=pot(s)+s.carry;let left=sum;
+ W.forEach(p=>{won[p]=Math.round(sum*share(s.tot[p])/W.length-.01);left-=won[p]});if(left<0){won[W[0]]+=left;left=0}
+ for(const p in won)s.chips[p]+=won[p];
+ s.res={won,pre:s.carry,left,sum,ans,none,rows:[...all].sort((a,b)=>d(a)-d(b)).map(p=>({p,g:g[p]??null}))};s.carry=left;s.ph='result';return s;
 }
 function reveal(s,ans){
  const k=s.plan[s.r].q.k,ps=playing(s),g=Object.fromEntries(ps.map(p=>[p,guessOf(s,p)])),d={};
@@ -457,8 +473,15 @@ function reveal(s,ans){
 }
 // Spillet holder selv øje med tiden og melder sidste runde.
 function nextRound(s){
- if(s.last||s.r>=s.plan.length-1){s.ph='end';return s}
- s.r++;const el=(Date.now()-s.t0)/60000;if(cfg(s).mins-el<el/s.r*1.4||s.r===s.plan.length-1)s.last=true;return newRound(s);
+ let up=s.plan.slice(s.r+1);if(s.last||!up.length){s.ph='end';return s}
+ if(!s.strict){
+  const seen=new Set(s.plan.slice(0,s.r+1).map(x=>x.cy)),el=(Date.now()-s.t0)/60000,k=(cfg(s).mins-el)/(el/(s.r+1)),open=up.filter(x=>x.cy&&seen.has(x.cy)),c=up[0].cy;
+  if(k<1.4)up=open.length?open:up.filter(x=>!x.cy).slice(0,1);
+  else if(open.length&&k<open.length+1)up=[...open,...up.filter(x=>!x.cy)];
+  else if(c&&!seen.has(c)&&up.filter(x=>x.cy===c).length>k+.5)up=up.filter(x=>x.cy!==c);
+  if(!up.length){s.ph='end';return s}
+ }
+ s.plan=[...s.plan.slice(0,s.r+1),...up];s.r++;s.last=up.length===1;return newRound(s);
 }
 const total=(s,p)=>s.chips[p]-s.loans[p]*LOAN;
 
@@ -532,7 +555,7 @@ const bidOpen=()=>5000*pc();
 const bidOf=(s,p)=>isBot(p)?(Date.now()-t0>bidOpen()+1500*(1+s.order.indexOf(p))?Math.min(s.bb[p],s.chips[p]):null):P[p]?.b?.k===rk(s)?Math.min(P[p].b.n,s.chips[p]):null;
 const bidsNow=s=>Object.fromEntries(s.order.map(p=>[p,s.sit.includes(p)?0:s.ph==='bid'?bidOf(s,p)||0:s.tot[p]||0]));
 // Jetoner, som de skal vises lige nu: bud er trukket fra, og gevinsten kommer først, når skålen tømmes.
-const shown=p=>S.chips[p]-(S.ph==='bid'?bidsNow(S)[p]:S.ph==='result'&&B()<3?(S.res.won[p]||0)+(S.res.back[p]||0):0);
+const shown=p=>S.chips[p]-(S.ph==='bid'?bidsNow(S)[p]:S.ph==='result'&&B()<3?(S.res.won[p]||0):0);
 
 /* ---------- Visning ---------- */
 const last={};
@@ -540,7 +563,7 @@ const html=(id,h)=>{if(last[id]===h)return;last[id]=h;const f=document.activeEle
 const inGame=()=>S.order?.includes(me),ctl=()=>S.host===me||take;
 const lead=(t,a)=>ctl()?`<button class="go" data-a="${a}">${t}</button>`:wait('fører spillet videre');
 const wait=x=>`<p class="mid"><b>${esc(nm(S.host))}</b> ${x}.</p><button class="txt" data-a="take">Overtag for ${esc(nm(S.host))}</button>`;
-const COL=['#ffd34d','#ffffff','#ff9d8a','#5b1fb0','#2f9bd8','#1d1d1d','#ff7a1a','#7fd6c2'],col=p=>COL[S.order.indexOf(p)%COL.length];
+const COL=['#ffd34d','#ffffff','#ff9d8a','#5b1fb0','#2f9bd8','#1d1d1d','#ff7a1a','#7fd6c2'],col=p=>p==='_'?'#d9b98c':COL[S.order.indexOf(p)%COL.length];
 const outNow=()=>{const t=S.tl;return !t?[]:t.msg&&!t.msg.ok&&B()<1?t.out.filter(p=>p!==t.msg.p):t.out};
 function status(p){
  const s=S,b=B(),r=s.plan[s.r];
@@ -556,23 +579,23 @@ const seat=p=>{const b=bidsNow(S)[p],t=S.ph==='place'&&S.turn===p&&B()>=beats().
 /* Din egen stak: tårne med ti jetoner i hvert */
 function mine(){
  if(!inGame())return '';
- const n=shown(me),b=bidsNow(S)[me],k=Math.min(14,Math.ceil(n/10)),c=col(me),dn=S.ph==='result'&&B()>=3?(S.res.won[me]||0)+(S.res.back[me]||0)-(S.tot[me]||0):null;let g='';
+ const n=shown(me),b=bidsNow(S)[me],k=Math.min(14,Math.ceil(n/10)),c=col(me),dn=S.ph==='result'&&B()>=3?(S.res.won[me]||0)-(S.tot[me]||0):null;let g='';
  for(let i=0;i<k;i++)for(let j=0;j<Math.min(10,n-i*10);j++)g+=`<g transform="translate(${13+i*25} ${49-j*4.4})"><path d="M-11 0v4a11 4 0 0 0 22 0V0z" fill="${c}"/><path d="M-11 0v4a11 4 0 0 0 22 0V0z" fill="#3a0711" opacity=".4"/><ellipse rx="11" ry="4" fill="${c}" stroke="#3a0711"/></g>`;
  return `<div class="me"><p><span>Dine jetoner</span><strong>${n}</strong></p><svg viewBox="0 0 ${Math.max(150,k*25+2)} 58" preserveAspectRatio="xMinYMax meet" aria-hidden="true">${g}</svg><p class="r">${dn!=null&&!S.sit.includes(me)?`<b>${dn>0?'+':dn<0?'−':''}${Math.abs(dn)}</b><span>i denne runde</span>`:b?`<b>${b}</b><span>i skålen</span>`:`<span>${status(me)}</span>`}</p></div>`;
 }
 let pile=[],shownId='';
 const spot=i=>{let row=0,c=8;while(i>=c){i-=c;row++;c=Math.min(8+row,12)}return[180+(i-(c-1)/2)*17+(row%2?2:-2),159-row*7]};
-const jeton=(p,i,d)=>{const [x,y]=spot(i),c=col(p);return `<g class="j${d==null?'':' drop'}" style="${d==null?'':`animation-delay:${d}ms`}"><g transform="translate(${x} ${y})"><path d="M-11 0v5a11 4.500 0 0 0 22 0V0z" fill="${c}"/><path d="M-11 0v5a11 4.500 0 0 0 22 0V0z" fill="#3a0711" opacity=".38"/><ellipse rx="11" ry="4.500" fill="${c}" stroke="#3a0711" stroke-width="1"/><ellipse rx="6" ry="2.200" fill="none" stroke="#3a0711" stroke-width="1" opacity=".55"/></g></g>`};
+const jeton=(p,i,d)=>{if(i>129)return '';const [x,y]=spot(i),c=col(p);return `<g class="j${d==null?'':' drop'}" style="${d==null?'':`animation-delay:${d}ms`}"><g transform="translate(${x} ${y})"><path d="M-11 0v5a11 4.500 0 0 0 22 0V0z" fill="${c}"/><path d="M-11 0v5a11 4.500 0 0 0 22 0V0z" fill="#3a0711" opacity=".38"/><ellipse rx="11" ry="4.500" fill="${c}" stroke="#3a0711" stroke-width="1"/><ellipse rx="6" ry="2.200" fill="none" stroke="#3a0711" stroke-width="1" opacity=".55"/></g></g>`};
 
 function bowl(){
- const want=bidsNow(S),sum=Object.values(want).reduce((a,b)=>a+b,0),id=S.gid+'-'+S.r,g=$('pile'),done=S.ph==='result'&&B()>=3;
- if(shownId!==id){shownId=id;pile=[];g.innerHTML='';const c=$('clock');c.style.animation='none';void c.offsetWidth;c.style.animation=`run ${SECS()}s linear ${bidOpen()}ms both`}
+ const done=S.ph==='result'&&B()>=3,old=S.ph==='result'?S.res.pre:S.carry,want=done?{_:S.res.left}:{_:old,...bidsNow(S)},sum=Object.values(want).reduce((a,b)=>a+b,0),id=S.gid+'-'+S.r,g=$('pile');
+ if(shownId!==id){shownId=id;pile=S.r?pile.filter(p=>p==='_'):[];g.innerHTML=pile.map((p,i)=>jeton(p,i)).join('');const c=$('clock');c.style.animation='none';void c.offsetWidth;c.style.animation=`run ${SECS()}s linear ${bidOpen()}ms both`}
  const have={};pile.forEach(p=>have[p]=(have[p]||0)+1);
- let less=false,add=[];S.order.forEach(p=>{let d=want[p]-(have[p]||0);if(d<0){less=true;pile=pile.filter(x=>x!==p||d++>=0)}for(;d>0;d--)add.push(p)});
+ let less=false,add=[];['_',...S.order].forEach(p=>{let d=(want[p]||0)-(have[p]||0);if(d<0){less=true;pile=pile.filter(x=>x!==p||d++>=0)}for(;d>0;d--)add.push(p)});
  if(less)g.innerHTML=pile.map((p,i)=>jeton(p,i)).join('');
- if(add.length){const n=pile.length,gap=Math.min(110,1400/add.length);pile.push(...add);if(!done)g.insertAdjacentHTML('beforeend',add.map((p,k)=>jeton(p,n+k,k*gap)).join(''));try{navigator.vibrate?.(30)}catch(e){}}
- $('bowl').classList.toggle('empty',done);$('bowl').classList.toggle('small',S.ph!=='bid');
- $('count').textContent=done?'':sum;$('potl').textContent=!done?(sum?'jetoner i skålen':'Skålen er tom'):S.res.none?'Alle får deres bud tilbage':Object.entries(S.res.won).map(([p,n])=>`${nm(p)} får ${n}`).join(' · ');
+ if(add.length){const n=pile.length,gap=done?0:Math.min(110,1400/add.length);pile.push(...add);g.insertAdjacentHTML('beforeend',add.map((p,k)=>jeton(p,n+k,done?null:k*gap)).join(''));if(!done)try{navigator.vibrate?.(30)}catch(e){}}
+ $('bowl').classList.toggle('empty',done&&!sum);$('bowl').classList.toggle('small',S.ph!=='bid'||B()>0);
+ $('count').textContent=sum||'';$('potl').textContent=!sum?'Skålen er tom':done?(S.last?'går til banken':'bliver i skålen til næste runde'):S.ph==='bid'&&old===sum?'fra sidste runde':'jetoner i skålen';
  $('clock').hidden=S.ph!=='bid'||B()<1;
 }
 function render(){
@@ -592,7 +615,7 @@ function render(){
  const d=beats().find(x=>Date.now()-t0<x);if(d)beat=setTimeout(render,d-(Date.now()-t0)+20);
  auto();
 }
-const HOW=`<ol class="how"><li><b>Byd</b> jetoner, når du ser emnet og et hint.</li><li><b>Løs opgaven.</b> Det kan være at gætte, mime, huske eller stå på ét ben.</li><li><b>Vind</b> jetonerne i skålen. Flest jetoner til sidst vinder spillet.</li></ol>`;
+const HOW=`<ol class="how"><li><b>Byd</b>, når du ser emnet. Jo højere bud, jo mere af skålen får du, hvis du vinder: 5 giver en kvart, 10 en halv og 20 det hele.</li><li><b>Løs opgaven.</b> Det kan være at gætte, mime, huske eller stå på ét ben.</li><li><b>Vind din del af skålen.</b> Resten bliver liggende til næste runde. Flest jetoner til sidst vinder.</li></ol>`;
 function lobbyHtml(){
  const pl=lobby(),on=P[me]?.on,own=P[me]?.own||[],c=cfg();
  if(conn==='home')return '<button class="go" data-a="create">Start et nyt spil</button><p class="mid">Skal du være med i et spil, der er i gang? Scan QR-koden på en af de andres telefon.</p>'+HOW+'<button class="txt" data-a="solo">Øv dig alene mod robotter</button>';
@@ -604,15 +627,15 @@ function lobbyHtml(){
  h+=`<h2>Ved bordet</h2>${pl.length?`<ul class="list">${pl.map(p=>`<li><b>${esc(p.name)}${p.id===me?' (dig)':''}</b><button class="txt" data-a="kick" data-p="${esc(p.id)}">${p.id===me?'Gå fra bordet':'Fjern'}</button></li>`).join('')}</ul>`:'<p>Der sidder ingen endnu. Vær den første.</p>'}`;
  if(!on)return h+HOW;
  h+=`<div class="order" style="display:grid;gap:10px"><b>Én af jer er quizmaster</b><span>Quizmasteren vælger opgaver og varighed og starter spillet. Lige nu: ${c.mins} minutter og ${c.types.length} slags opgaver.</span><button class="go" data-a="master">Jeg er quizmaster</button></div>`+HOW;
- return h+`<details id="more"><summary>Skriv et spørgsmål om dig selv</summary><div class="opts"><p>Svaret skal være et tal. Du sidder over i den runde og får ${FEE} jetoner.</p><input id="oq" maxlength="180" autocomplete="off" placeholder="Hvor mange …?" aria-label="Dit spørgsmål"><div class="row"><input id="oa" inputmode="decimal" autocomplete="off" placeholder="Svar" aria-label="Svar som tal"><button data-a="own">Gem</button></div>${own.length?`<ul class="list">${own.map((o,i)=>`<li><span>${esc(o.q)} <b>${esc(o.a)}</b></span><button class="txt" data-a="unown" data-i="${i}">Slet</button></li>`).join('')}</ul>`:''}</div></details>`;
+ return h+`<details id="more"><summary>Skriv et spørgsmål om dig selv</summary><div class="opts"><p>Svaret skal være et tal. Spørgsmålene kommer kun med, hvis alle ved bordet skriver ét. Så sidder alle over én gang.</p><input id="oq" maxlength="180" autocomplete="off" placeholder="Hvor mange …?" aria-label="Dit spørgsmål"><div class="row"><input id="oa" inputmode="decimal" autocomplete="off" placeholder="Svar" aria-label="Svar som tal"><button data-a="own">Gem</button></div>${own.length?`<ul class="list">${own.map((o,i)=>`<li><span>${esc(o.q)} <b>${esc(o.a)}</b></span><button class="txt" data-a="unown" data-i="${i}">Slet</button></li>`).join('')}</ul>`:''}</div></details>`;
 }
 function masterHtml(){
- const c=cfg(),pl=lobby(),n=pl.length-(c.play?0:1),seg=(k,o)=>`<div class="seg" style="grid-template-columns:repeat(${o.length},1fr)">${o.map(([v,t])=>`<button data-a="set" data-k="${k}" data-v="${v}" aria-pressed="${c[k]===v}">${t}</button>`).join('')}</div>`,rounds=Math.max(1,Math.round(c.mins/roundMin(c)));
+ const c=cfg(),pl=lobby(),n=pl.length-(c.play?0:1),seg=(k,o)=>`<div class="seg" style="grid-template-columns:repeat(${o.length},1fr)">${o.map(([v,t])=>`<button data-a="set" data-k="${k}" data-v="${v}" aria-pressed="${c[k]===v}">${t}</button>`).join('')}</div>`,rn=rounds(c),fl=c.types.filter(t=>FLOOR.includes(t)),ok=laps(c,Math.max(3,n)),tn=x=>x.map(t=>TYPES.find(y=>y.id===t).n).join(', ').replace(/, ([^,]*)$/,' eller $1');
  return `<div><button class="txt" data-a="unmaster" style="padding-left:0">Tilbage til bordet</button><h1 class="mt">Quizmaster</h1></div>
- <h2>Hvor længe?</h2>${seg('mins',[[20,'20'],[40,'40'],[60,'60'],[90,'90']])}<p>Minutter i alt. Det bliver til cirka ${rounds} runder, og appen siger selv til, når det er sidste runde.</p>
+ <h2>Hvor længe?</h2>${seg('mins',[[20,'20'],[40,'40'],[60,'60'],[90,'90']])}<p>Minutter i alt. Det bliver til cirka ${rn} runder, og appen siger selv til, når det er sidste runde.</p>
  <h2>Tempo</h2>${seg('pace',[[1,'Roligt<small>god tid til snak</small>'],[.65,'Kvikt<small>korte pauser</small>']])}
  <h2>Indhold</h2>${seg('theme',[[true,'Mest nytår og 2026'],[false,'Lidt af hvert']])}
- <h2>Opgaver</h2><div class="tog">${TYPES.map(t=>`<button data-a="tog" data-k="types" data-v="${t.id}" aria-pressed="${c.types.includes(t.id)}"><b>${t.n}</b><small>${t.d}</small></button>`).join('')}</div>
+ <h2>Opgaver</h2><div class="tog">${TYPES.map(t=>`<button data-a="tog" data-k="types" data-v="${t.id}" aria-pressed="${c.types.includes(t.id)}"><b>${t.n}</b><small>${t.d}</small></button>`).join('')}</div>${fl.length?`<p>I Prøven, Duellen og Mime skal nogen på gulvet. De kommer kun med, når der er tid til, at alle får samme tur. ${n<3?'':ok.length?`Med ${n} spillere og ${c.mins} minutter er der tid til ${ok.length>1?'en eller flere af dem: ':''}${tn(ok)}.`:'Det er der ikke med den her varighed.'}</p>`:''}
  ${c.types.includes('num')?`<h2>Kategorier i talquizzen</h2><div class="cats">${CATS.map((t,i)=>`<button data-a="tog" data-k="cats" data-v="${i}" aria-pressed="${c.cats.includes(i)}">${t}</button>`).join('')}</div>`:''}
  <h2>Spiller du selv med?</h2>${seg('play',[[true,'Ja'],[false,'Nej, jeg styrer']])}
  <h2>Ved bordet: ${pl.length}</h2><button data-a="bot" ${pl.length>=8?'disabled':''}>Tilføj en robot at øve mod</button>
@@ -620,16 +643,16 @@ function masterHtml(){
 }
 const names=(ps,du)=>{const x=(du&&ps.includes(me)?[me,...ps.filter(p=>p!==me)]:ps).map(p=>du&&p===me?'Du':esc(nm(p)));return x.length<2?x.join(''):x.slice(0,-1).join(', ')+' og '+x.at(-1)};
 const R=()=>S.plan[S.r],T=x=>fill(x,R()),type=()=>TYPES.find(t=>t.id===R().q.k);
-const hold=()=>`<div class="paper big"><p class="role">Buddene ligger</p><h2>${pot(S)} jetoner i skålen</h2><p class="hint">Læn jer frem. Nu kommer opgaven.</p></div>`;
+const hold=()=>`<div class="paper big"><p class="role">Buddene ligger</p><h2>${pot(S)+S.carry} jetoner i skålen</h2><p class="hint">Læn jer frem. Nu kommer opgaven.</p></div>`;
 const quest=()=>`<div class="paper"><p class="role">${T(R().q.e)}</p><h2>${T(R().q.q)}</h2></div>`;
 const val=v=>{const q=R().q;return v==null?'intet gæt':q.o?esc(q.o[v]):q.k==='who'||q.k==='duel'?esc(nm(v)):fmt(v,q)};
-const sitBox=()=>{const r=R();return `<div class="order"><b>Du får ${FEE} jetoner for det her</b>${r.q.by===me?'Du kender svaret, så du sidder over og holder masken.':'Det er dig, der skal på gulvet. Varm op.'}</div>`};
+const sitBox=()=>{const r=R();return `<div class="order"><b>${r.q.by===me?'Spørgsmålet handler om dig':'Det er din tur på gulvet'}</b>${r.q.by===me?'Du kender svaret, så hold masken.':'Varm op.'} Runden koster dig ingen jetoner, og alle får samme tur.</div>`};
 function bid(){
  const r=R(),q=r.q,my=inGame()?bidOf(S,me):null;
- if(B()<1)return `<div class="paper big"><p class="role">${S.last?'Sidste runde':'Runde '+(S.r+1)}</p><h2>${type().n}</h2><p class="hint">${type().d}</p></div>${S.lent.length?`<p class="mid">Banken har lånt ${names(S.lent)} ${LOAN} jetoner.</p>`:''}`;
+ if(B()<1)return `<div class="paper big"><p class="role">${S.last?'Sidste runde':'Runde '+(S.r+1)}</p><h2>${type().n}</h2><p class="hint">${type().d}</p></div>${S.last?'<p class="mid"><b>Sidste chance.</b> Det, vinderen ikke tager, går til banken.</p>':S.carry?`<p class="mid">Der ligger allerede <b>${S.carry} jetoner</b> i skålen.</p>`:''}${S.lent.length?`<p class="mid">Banken har lånt ${names(S.lent)} ${LOAN} jetoner.</p>`:''}`;
  const h=`<div class="paper"><p class="role">Emne</p><h2>${T(q.e)}</h2><p class="hint">${T(q.t2)}</p></div>`;
  if(!inGame())return h;if(S.sit.includes(me))return h+sitBox();
- return h+`<div class="mine"><p><b>${my==null?'Hvor mange jetoner tør du byde?':`Du har budt ${my}.`}</b> ${my==null?'Jo mere du byder, jo mere kan du vinde.':'Du kan ændre det, til alle har budt.'}</p><div class="bidrow">${BIDS.filter(n=>n<=S.chips[me]).map(n=>`<button data-a="bid" data-n="${n}" aria-pressed="${my===n}"><strong>${n}</strong>${n===MIN?'<small>min.</small>':''}</button>`).join('')}</div></div>`;
+ return h+`<div class="mine"><p><b>${my==null?'Hvor meget vil du spille om?':`Du har budt ${my}. Vinder du, får du ${part(my)}.`}</b> ${my==null?'Buddet ryger i skålen.':''}</p><div class="bidrow">${BIDS.map(n=>`<div><button data-a="bid" data-n="${n}" aria-pressed="${my===n}" ${n>S.chips[me]?'disabled':''} aria-label="Byd ${n}, og spil om ${part(n)}"><strong>${n}</strong></button><span>${part(n)}</span></div>`).join('')}</div></div>`;
 }
 function guess(){
  if(B()<1)return hold();
@@ -671,10 +694,10 @@ function result(){
  if(q.k==='tl'){if(b<2)return told();h=`<div class="paper big"><p class="role">Tilbage på tidslinjen</p><h2>${names(W)}</h2></div>${b>=4?`<ol class="tl">${S.tl.line.map(i=>card(i)).join('')}</ol>`:''}`}
  else{
   const lab={num:'Svaret er',live:'Resultatet er',word:'Det betyder',tf:'Sandheden er',who:'Flertallet peger på',duel:'Vinderen er',mime:'Først med det rigtige',all:'Vinderen er'}[q.k];
-  const a=q.k==='num'||q.k==='live'?`<p class="num">${fmt(x.ans,q)}</p>${q.u?`<b>${esc(q.u)}</b>`:''}`:`<h2 class="ans">${q.k==='who'?names(x.ans):q.o?esc(q.o[x.ans]):x.ans?esc(nm(x.ans)):'Ingen'}</h2>`;
+  const a=q.k==='num'||q.k==='live'?`<p class="num">${fmt(x.ans,q)}${q.u?.[0]==='.'?'.':''}</p>${q.u?`<b>${esc(q.u.replace(/^\. /,''))}</b>`:''}`:`<h2 class="ans">${q.k==='who'?names(x.ans):q.o?esc(q.o[x.ans]):x.ans?esc(nm(x.ans)):'Ingen'}</h2>`;
   h=`<div class="paper${b<2?' big':''}"><p>${T(q.k==='all'?q.e:q.q)}</p><p class="role" style="margin-top:12px">${lab}${b<1?'<span class="dots"></span>':''}</p>${b>=1?a+(q.k==='mime'?`<p class="hint">Det var: ${esc(q.w)}</p>`:q.n?`<p class="hint">${T(q.n)}</p>`:''):''}
   ${b>=2&&x.rows.some(y=>y.g!=null)?`<ul class="list" style="margin-top:14px">${x.rows.map(y=>`<li class="${x.won[y.p]?'win':''}"><span>${esc(nm(y.p))}</span><span>${val(y.g)}</span></li>`).join('')}</ul>`:''}</div>`;
-  if(b>=2)h+=`<p class="say">${x.none?'Ingen ramte. Alle får deres jetoner tilbage.':`<b>${names(W,1)} vandt!</b>${Object.keys(x.back).length&&b>=3?' De, der bød højere end vinderen, får resten tilbage.':''}`}</p>`;
+  if(b>=2)h+=`<p class="say">${x.none?`<b>Ingen ramte.</b> ${S.last?'Hele skålen går til banken.':'Hele skålen går videre til næste runde.'}`:W.map(p=>`<b>${p===me?'Du':esc(nm(p))}</b> bød ${S.tot[p]} og får ${W.length>1?'sin del af ':''}${part(S.tot[p])}: <b>${x.won[p]}</b>.`).join('<br>')}</p>`;
  }
  return h+(b>=4?lead(S.last?'Se vinderen':'Næste runde','next'):'');
 }
@@ -734,8 +757,8 @@ const A={
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b)});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const a={nick:'join',oq:'own',oa:'own',gi:'guess',mi:'measured'}[e.target.id];if(a)A[a]()});
 $('dno').onclick=()=>$('dlg').close();
-$('rules').onclick=()=>dlg('Sådan spiller I',HOW+`<p>Når du ikke at byde, lægger du automatisk minimum, som er ${MIN} jetoner.</p><p>Vinderen tager højst sit eget bud fra hver af de andre. Byder du 5, får du altså højst 5 fra hver. Resten går tilbage til dem, der bød det.</p><p>Skal du på gulvet i en runde, får du ${FEE} jetoner for det.</p>`);
-$('help').onclick=()=>dlg('Styr spillet',`${conn==='on'?'<p>Er en telefon faldet ud? Åbn linket igen på den, så er pladsen der stadig.</p><button data-a="share">Del linket</button>':''}${S.ph==='place'?`<button data-a="skip">Tag ${esc(nm(S.turn))} ud af runden</button>`:''}${S.ph!=='end'?`<button data-a="drop">Spring denne runde over</button>${S.last?'':'<button data-a="lastr">Gør det til sidste runde</button>'}`:''}<button data-a="stopall">Afslut spillet for alle</button><p>Springer I en runde over, får alle deres bud tilbage. Det gælder for hele bordet.</p>`);
+$('rules').onclick=()=>dlg('Sådan spiller I',HOW+`<p>Når du ikke at byde, lægger du automatisk minimum, som er ${MIN} jetoner.</p><p>Er der flere vindere, deler de skålen, og hver får sin del efter sit eget bud. Rammer ingen, går hele skålen videre. Efter sidste runde går resten til banken.</p><p>Skal nogen på gulvet, får alle samme slags tur lige mange gange.</p>`);
+$('help').onclick=()=>dlg('Styr spillet',`${conn==='on'?'<p>Er en telefon faldet ud? Åbn linket igen på den, så er pladsen der stadig.</p><button data-a="share">Del linket</button>':''}${S.ph==='place'?`<button data-a="skip">Tag ${esc(nm(S.turn))} ud af runden</button>`:''}${S.ph!=='end'?`<button data-a="drop">Spring denne runde over</button>${S.last?'':'<button data-a="lastr">Gør det til sidste runde</button>'}`:''}<button data-a="stopall">Afslut spillet for alle</button><p>Springer I en runde over, får alle deres bud tilbage, og det gamle i skålen bliver liggende. Det gælder for hele bordet.</p>`);
 
 /* ---------- Start ---------- */
 async function connect(){
@@ -749,7 +772,7 @@ async function connect(){
  const ok=()=>{if(a&&b){clearTimeout(slow);conn='on'}render()};
  const dead=()=>{clearTimeout(slow);err='Forbindelsen til bordet er væk. Luk siden, og åbn linket igen.';render()};
  db.doc('game/state').onSnapshot(s=>{
-  let d=s.exists?s.data():null;if(d&&d.order&&d.v!==4)d={seq:d.seq,ph:'lobby'};if(!s.metadata.fromCache)a=true;
+  let d=s.exists?s.data():null;if(d&&d.order&&d.v!==5)d={seq:d.seq,ph:'lobby'};if(!s.metadata.fromCache)a=true;
   if(d&&d.seq>=(a&&!s.metadata.hasPendingWrites?conf.seq:S.seq)){if(!s.metadata.hasPendingWrites)conf=d;if(d.seq>=S.seq)S=d}
   ok()},dead);
  db.collection('players').onSnapshot(s=>{if(!s.metadata.fromCache)b=true;const m={};s.docs.forEach(d=>m[d.id]=d.data());P=m;ok()},dead);
