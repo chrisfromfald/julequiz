@@ -346,6 +346,46 @@ FACTS.forEach(f=>{if(f.c===5||f.c===7)NY.add(f)});
 // Med nytårstema kommer to ting om nytår og 2026 for hver almindelig. Der trækkes fra enden.
 const tilt=(l,on)=>{if(!on)return mix(l);const a=mix(l.filter(x=>NY.has(x))),b=mix(l.filter(x=>!NY.has(x))),o=[];while(a.length||b.length){o.push(...a.splice(0,2),...b.splice(0,1))}return o.reverse()};
 
+/* ---------- Seneste nyt fra 2026, til og med 30. december ---------- */
+{const F=[
+[7,'Håndbolddamerne','December, og det gik næsten.','Hvilken placering fik Danmarks kvinder ved EM i håndbold i december 2026?','5','. plads','De slog Holland 29-28 i den sidste kamp.'],
+[7,'Håndbolddamerne','En norsk kanon.','Hvor mange mål scorede topscoreren Henny Reistad ved EM i håndbold for kvinder i 2026?','77','mål','Bedste dansker var Trine Østergaard med 43.'],
+[7,'Pokalfinalen','Mellem jul og nytår i håndbold.','Hvor mange mål scorede Odense, da de vandt pokalfinalen den 29. december 2026?','32','mål','Viborg scorede 28. Odense vandt også sidste år.'],
+[7,'Danske film','Tre mænd nægter at blive voksne.','Hvor mange biografbilletter havde Klassefesten 4 solgt midt i december 2026?','467.974','billetter','Årets mest sete danske film.'],
+[7,'Takeaway','Farvel til en gammel kending.','Hvor mange år nåede Just Eat at have i Danmark, før de lukkede i 2026?','25','år','Det begyndte i Kolding. Pizzaen er heldigvis stadig i live.'],
+[7,'Boksning','Vikingen kom tilbage.','Hvor mange år havde Mikkel Kessler holdt pause, før han boksede igen i november 2026?','13','år','Han var 47 år og vandt alle otte omgange.'],
+[7,'Computerspil','Folk tog fri fra arbejde for det.','Hvor mange priser vandt Grand Theft Auto VI ved Game Awards i 2026?','7','priser','Et dansk spil om James Bond gik tomhændet hjem.'],
+[7,'Musik','Han ligger der hvert år.','Hvor mange år i træk har Gilli nu været danskernes mest streamede navn på Spotify?','8','år','Årets sang blev Vil du noget? med Guldimund og Saveus.'],
+[7,'Høje kirker','Barcelona, og de bygger stadig.','Hvor mange meter høj blev Sagrada Família i 2026?','172,5','meter','De har kun været i gang siden 1882.'],
+[7,'Superligaen','Aarhus gik amok i maj.','Hvor mange år havde AGF ventet, da de blev danske mestre i 2026?','40','år','De smilede i Smilets By. Endelig med god grund.'],
+[7,'VM i fodbold','En hurtig franskmand.','Hvor mange mål scorede topscoreren Kylian Mbappé ved VM i 2026?','10','mål','To flere end Messi.'],
+[7,'Maraton','London i april og meget hurtige sko.','Hvor mange sekunder under to timer løb Sabastian Sawe London Marathon i 2026?','30','sekunder','1 time, 59 minutter og 30 sekunder.'],
+[7,'Eurovision','Før vi går hjem, men i tal.','Hvor mange point fik Danmark i Eurovision-finalen i 2026?','243','point','Og ingen af dem var medlidenhed.'],
+[7,'Jordskælv','Køge Bugt i maj.','Hvor kraftigt var jordskælvet i Køge Bugt i maj 2026, målt på Richterskalaen?','3,9','','Flere troede, at det var naboen.'],
+[7,'Betaling','Et farvel til noget, vi alle siger.','På hvilken dato i januar 2027 skifter MobilePay navn til Vipps?','12','. januar','Nu skal vi til at vippse. Det kommer til at tage tid.'],
+[7,'Jul','Næsten altid grøn og grå.','Hvor mange gange har der været hvid jul i hele Danmark siden 1900?','9','gange','I 2026 blev det heller ikke til noget.']
+].map(([c,e,t2,q,a,u,n])=>({c,e,t2,q,a,u,n}));FACTS.push(...F);F.forEach(f=>NY.add(f))}
+add(TF,[
+['MobilePay skifter navn til Vipps i januar 2027.',1,'Appen er den samme. Det er kun os, der skal lære et nyt ord.'],
+['Zelenskyj blev den første udenlandske leder, der talte i Folketingssalen.',1,'Det skete den 11. november.'],
+['Mikkel Kessler vandt sit comeback på knockout.',0,'Han vandt på point efter otte omgange. I en alder af 47.'],
+['Grand Theft Auto VI blev udskudt til 2027.',0,'Det kom i november og blev kåret som årets spil.'],
+['Et dansk James Bond-spil var med i kampen om at blive årets spil.',1,'007 First Light tabte til Grand Theft Auto VI.'],
+['Klassefesten 4 solgte flest billetter af alle film i de danske biografer.',0,'Den blev nummer tre, men den bedste af de danske.'],
+['Hele Danmark fik hvid jul i 2026.',0,'Den blev grå. Igen.'],
+['Der var supermåne juleaften.',1,'Fuldmånen stod ekstra tæt på Jorden. Julemanden kunne køre uden lygter.'],
+['En nordmand, der kalder sig Mr. Row Row, lærte publikum at ro i DR\'s koncertsal.',1,'Han er skolelærer og havde sin egen tromme med.'],
+['Danmarks kvinder vandt bronze ved EM i håndbold i december.',0,'De blev nummer fem. Bronzen gik til Ungarn.'],
+['AGF blev danske mestre i fodbold.',1,'For første gang i 40 år.'],
+['Der var jordskælv i Køge Bugt.',1,'I maj, og det blev målt til 3,9.'],
+['Det danske herrelandshold spillede VM i fodbold i sommer.',0,'De tabte til Tjekkiet på straffespark og så det hjemme fra sofaen.'],
+['Prinsesse Isabella blev værnepligtig.',1,'Hun begyndte ved Gardehusarregimentet i Slagelse i august.']
+]);
+add(WHO,['Hvem siger stadig MobilePay om ti år?','Hvem ville tage fri fra arbejde for et computerspil?','Hvem ville gøre comeback i en boksering?']);
+add(MIME,['En nordmand, der ror på tribunen','En supermåne juleaften','Mikkel Kesslers comeback']);
+DECKS.find(d=>d.c==='Danmark').e.push([323,'De første biler kører over den nye Storstrømsbro'],[430,'Just Eat lukker i Danmark'],[520,'Et jordskælv ryster Køge Bugt'],[803,'Prinsesse Isabella begynder som værnepligtig'],[1006,'MobilePay får nyt logo'],[1111,'Zelenskyj taler i Folketingssalen']);
+DECKS.find(d=>d.c==='Sport').e.push([510,'AGF bliver danske mestre i fodbold'],[1128,'Mikkel Kessler vinder sit comeback'],[1229,'Odense vinder pokalfinalen i håndbold for kvinder']);
+DECKS.push({c:'Årets sidste måneder',e:[[918,'Danmark, Grønland og USA offentliggør en sikkerhedsaftale'],[1006,'MobilePay får nyt logo'],[1008,'Anne Carson får Nobelprisen i litteratur'],[1101,'Kimi Antonelli bliver Formel 1\'s yngste verdensmester'],[1111,'Zelenskyj taler i Folketingssalen'],[1119,'Grand Theft Auto VI udkommer'],[1128,'Mikkel Kessler vinder sit comeback'],[1201,'DR\'s julekalender Den Store Julefortælling begynder'],[1211,'Grand Theft Auto VI kåres til årets spil'],[1214,'Menneskeskabt kåres som årets ord'],[1216,'Avengers: Doomsday får dansk premiere'],[1220,'Frankrig vinder EM i kvindehåndbold'],[1224,'Supermånen lyser juleaften'],[1226,'DR sender Året der gik'],[1229,'Odense vinder pokalfinalen i håndbold for kvinder']]});
 /* ---------- Kransekage ---------- */
 function cake(el,left,total,big){
  let g='';const N=total,H=big?170:165,base=big?236:214,rh=H/N;
@@ -392,6 +432,12 @@ const roundMin=c=>{const o=TYPES.filter(t=>c.types.includes(t.id)),q=o.find(t=>t
 // Lynspillet på 10 minutter: korte pauser og kun opgaver, man svarer på med det samme.
 const QUICK=['num','tf','who','word'],eff=c=>{if(c.mins>10)return c;const t=c.types.filter(x=>QUICK.includes(x));return{...c,pace:.5,types:t.length?t:QUICK}};
 
+/* ---------- Rotation: telefonen husker, hvad den har vist. Nyt kommer først, og ellers det, der er længst tid siden ---------- */
+let SEEN={};try{SEEN=JSON.parse(localStorage.getItem('kp-set')||'{}')}catch(e){}
+const idOf=q=>q.k+'|'+(q.k==='tl'?q.e:q.w||q.e+q.q),cardId=(c,i)=>'kort|'+DECKS[c].e[i][1];
+const rotate=l=>[...l].sort((a,b)=>(SEEN[idOf(b)]||0)-(SEEN[idOf(a)]||0));
+function markSeen(ids){const n=ids.filter(x=>!(Date.now()-SEEN[x]<36e5));if(!n.length)return;n.forEach(x=>SEEN[x]=Date.now());try{localStorage.setItem('kp-set',JSON.stringify(SEEN))}catch(e){}}
+
 /* ---------- Spillets regler. Rene funktioner på en kopi af tilstanden ---------- */
 const isBot=p=>p.startsWith('bot'),playing=s=>s.order.filter(p=>!s.sit.includes(p));
 const pot=s=>Object.values(s.tot||{}).reduce((a,b)=>a+b,0);
@@ -409,6 +455,7 @@ function startGame(old,all,host){
   mime:tilt(MIME,c.theme).map(w=>({k:'mime',e:'Noget dansk uden ord',t2:'{A} skal mime.',q:'Hvad mimer {A}?',w})),
   all:tilt(ALL,c.theme).map(a=>({k:'all',e:a[0],t2:'Alle skal i gang.',q:a[0],d:a[1]})),
   tl:mix(DECKS.map((_,i)=>i)).map(i=>({k:'tl',c:i,e:DECKS[i].c+' i 2026',t2:'Hvor godt husker du året?',q:DECKS[i].c+' i 2026'}))};
+ for(const k in pool)pool[k]=rotate(pool[k]);
  const team=pool.live.filter(q=>q.all),want=rounds(c),floor=[],ids=mix(order);let cy=0;pool.live=pool.live.filter(q=>!q.all);
  const round=(q,sit=[],A=null,B=null,cy=0)=>({q,sit,A,B,cy});
  const addLap=k=>{if(pool[k].length<lap(k,n))return false;cy++;
@@ -449,7 +496,7 @@ function closeBids(s,b){
 const closeGuess=s=>{s.ph=['live','duel'].includes(s.plan[s.r].q.k)?'measure':'drum';return s};
 const D=(s,i)=>DECKS[s.tl.c].e[i][0],inn=s=>playing(s).filter(p=>!s.tl.out.includes(p));
 function beginPlace(s){
- const c=s.plan[s.r].q.c,d=mix(DECKS[c].e.map((_,i)=>i));
+ const c=s.plan[s.r].q.c,d=mix(DECKS[c].e.map((_,i)=>i)).sort((a,b)=>(SEEN[cardId(c,a)]||0)-(SEEN[cardId(c,b)]||0));
  s.tl={c,line:[d[0]],deck:d.slice(1),out:[],msg:null};s.ph='place';s.turn=next(s,s.order[s.r%s.order.length],p=>inn(s).includes(p));return s;
 }
 // Forkert plads: du er ude. Kortet ender altid det rette sted. Den sidste vinder.
@@ -610,6 +657,7 @@ function render(){
  if(L){if(last.key!=='L'+master){last.key='L'+master;scrollTo(0,0)}html('stage',e+(master?masterHtml():lobbyHtml()));return}
  const key=[S.gid,S.r,S.ph,S.tl?.line.length].join();if(last.key!==key){last.key=key;t0=Date.now();clearInterval(tick);tick=null;sel=null;take=false;master=false;scrollTo(0,0);if(S.ph==='place'&&S.turn===me)try{navigator.vibrate?.(120)}catch(x){}}
  if(mid){
+  markSeen([idOf(S.plan[S.r].q),...(S.tl?[...S.tl.line,...S.tl.deck.slice(0,1)].map(i=>cardId(S.tl.c,i)):[])]);
   const k=S.plan[S.r].q.k,left=cfg().mins-(Date.now()-S.t0)/60000,st=k==='tl'?['Byd','Placér','Vinder']:k==='mime'||k==='all'?['Byd','I gang','Vinder']:['Byd','Gæt','Svar'],on={bid:0,guess:1,place:1,measure:1}[S.ph]??2;
   $('rt').textContent=S.last?'Sidste runde':`Runde ${S.r+1}`;$('rs').textContent=S.last?'':`cirka ${cfg().mins>10?Math.max(5,Math.round(left/5)*5):Math.max(1,Math.round(left))} min tilbage`;
   html('steps',st.map((x,i)=>`<li${i===on?' aria-current="step"':''}>${x}</li>`).join(''));bowl();html('mig',mine());html('seats',S.order.filter(p=>p!==me).map(seat).join(''));
@@ -637,7 +685,7 @@ function masterHtml(){
  return `<div><button class="txt" data-a="unmaster" style="padding-left:0">Tilbage til bordet</button><h1 class="mt">Quizmaster</h1></div>
  <h2>Hvor længe?</h2>${seg('mins',[[10,'10'],[20,'20'],[40,'40'],[60,'60'],[90,'90']])}<p>Minutter i alt. Det bliver til ${lyn?'6 til 10':'cirka '+rn} runder, og appen siger selv til, når det er sidste runde.</p>
  ${lyn?'<p><b>Lynspil.</b> Korte pauser og kun hurtige opgaver: Talquiz, 2026 eller fantasi, Hvem ved bordet og Sære ord. Alle er med i alle runder.</p>':`<h2>Tempo</h2>${seg('pace',[[1,'Roligt<small>god tid til snak</small>'],[.65,'Kvikt<small>korte pauser</small>']])}`}
- <h2>Indhold</h2>${seg('theme',[[true,'Mest nytår og 2026'],[false,'Lidt af hvert']])}
+ <h2>Indhold</h2>${seg('theme',[[true,'Mest nytår og 2026'],[false,'Lidt af hvert']])}<p>Appen husker, hvad du har spillet på denne telefon, og vælger nye opgaver først.</p>
  <h2>Opgaver</h2><div class="tog">${TYPES.filter(t=>!lyn||QUICK.includes(t.id)).map(t=>`<button data-a="tog" data-k="types" data-v="${t.id}" aria-pressed="${(lyn?eff(c):c).types.includes(t.id)}"><b>${t.n}</b><small>${t.d}</small></button>`).join('')}</div>${fl.length&&!lyn?`<p>I Prøven, Duellen og Mime skal nogen på gulvet. De kommer kun med, når der er tid til, at alle får samme tur. ${n<3?'':ok.length?`Med ${n} spillere og ${c.mins} minutter er der tid til ${ok.length>1?'en eller flere af dem: ':''}${tn(ok)}.`:'Det er der ikke med den her varighed.'}</p>`:''}
  ${c.types.includes('num')?`<h2>Kategorier i talquizzen</h2><div class="cats">${CATS.map((t,i)=>`<button data-a="tog" data-k="cats" data-v="${i}" aria-pressed="${c.cats.includes(i)}">${t}</button>`).join('')}</div>`:''}
  <h2>Spiller du selv med?</h2>${seg('play',[[true,'Ja'],[false,'Nej, jeg styrer']])}
