@@ -57,6 +57,7 @@ input::placeholder{color:#8d5a55;opacity:1}
 .seat.turn{background:var(--cake);color:var(--ink)}.seat.turn .bet{color:var(--ink)}
 .seat.out{background:none;box-shadow:inset 0 0 0 2px var(--deep)}
 #stage{display:grid;gap:12px;align-content:start;padding-bottom:22px}
+.paper p{overflow-wrap:anywhere}
 #stage h2{font-size:clamp(21px,5.9vw,30px);overflow-wrap:break-word}
 .role{font-size:16px;margin-bottom:10px}
 .hint{border-top:2px dashed var(--cake);margin-top:13px;padding-top:10px;font-weight:600}
@@ -387,14 +388,16 @@ const FLOOR=['live','mime','duel'],lap=(k,n)=>k==='duel'?(n<4?Infinity:n%2?n:n/2
 const rounds=c=>Math.max(1,Math.round(c.mins/roundMin(c)));
 const quietT=c=>c.types.filter(t=>!FLOOR.includes(t));
 const laps=(c,n)=>c.types.filter(t=>FLOOR.includes(t)&&lap(t,n)<=(quietT(c).length?rounds(c)*.6:99));
-const roundMin=c=>{const o=TYPES.filter(t=>c.types.includes(t.id)),q=o.find(t=>t.id==='num'),x=o.filter(t=>t!==q),a=x.reduce((n,t)=>n+t.m,0)/(x.length||1);return(q&&x.length?(q.m+a)/2:q?q.m:a)*(c.pace<1?.8:1)};
+const roundMin=c=>{const o=TYPES.filter(t=>c.types.includes(t.id)),q=o.find(t=>t.id==='num'),x=o.filter(t=>t!==q),a=x.reduce((n,t)=>n+t.m,0)/(x.length||1);return(q&&x.length?(q.m+a)/2:q?q.m:a)*(c.pace<.6?.5:c.pace<1?.8:1)};
+// Lynspillet på 10 minutter: korte pauser og kun opgaver, man svarer på med det samme.
+const QUICK=['num','tf','who','word'],eff=c=>{if(c.mins>10)return c;const t=c.types.filter(x=>QUICK.includes(x));return{...c,pace:.5,types:t.length?t:QUICK}};
 
 /* ---------- Spillets regler. Rene funktioner på en kopi af tilstanden ---------- */
 const isBot=p=>p.startsWith('bot'),playing=s=>s.order.filter(p=>!s.sit.includes(p));
 const pot=s=>Object.values(s.tot||{}).reduce((a,b)=>a+b,0);
 const next=(s,from,ok)=>{const i=s.order.indexOf(from);for(let k=1;k<=s.order.length;k++){const p=s.order[(i+k+s.order.length)%s.order.length];if(ok(p))return p}return null};
 function startGame(old,all,host){
- const c=cfg(old),pl=c.play?all:all.filter(p=>p.id!==host),order=mix(pl.map(p=>p.id)),s={seq:old.seq||0,v:5,carry:0,cfg:c,host,t0:Date.now(),order,names:{},chips:{},loans:{},r:0};
+ const c=eff(cfg(old)),pl=c.play?all:all.filter(p=>p.id!==host),order=mix(pl.map(p=>p.id)),s={seq:old.seq||0,v:5,carry:0,cfg:cfg(old),host,t0:Date.now(),order,names:{},chips:{},loans:{},r:0};
  all.forEach(p=>s.names[p.id]=p.name);order.forEach(p=>{s.chips[p]=START;s.loans[p]=0});
  const n=order.length,mk=(o,p)=>({k:'num',q:o.q,a:String(o.a),u:'',by:p.id,e:'Om '+p.name,t2:p.name+' har selv skrevet spørgsmålet.',n:'Det bliver ført til referat.'});
  const pool={num:[...tilt(FACTS.filter(f=>c.cats.includes(f.c)),c.theme).map(f=>({k:'num',q:f.q,a:f.a,u:f.u,e:f.e,t2:f.t2,n:f.n}))],
@@ -412,14 +415,14 @@ function startGame(old,all,host){
   if(k==='duel')for(let i=0;i<lap(k,n);i++){const [a,b]=n%2?[ids[i],ids[(i+1)%n]]:[ids[2*i],ids[2*i+1]];floor.push(round(pool[k].pop(),[a,b],a,b,cy))}
   else ids.forEach(p=>floor.push(round(pool[k].pop(),[p],p,null,cy)));return true};
  // Egne spørgsmål er kun med, når alle har skrevet et.
- if(pl.every(p=>p.own?.length)&&n<want){cy++;ids.forEach(id=>{const p=pl.find(x=>x.id===id);floor.push(round(mk(mix(p.own)[0],p),[id],null,null,cy))})}
+ if(pl.every(p=>p.own?.length)&&n<=want*.7){cy++;ids.forEach(id=>{const p=pl.find(x=>x.id===id);floor.push(round(mk(mix(p.own)[0],p),[id],null,null,cy))})}
  const quiet=quietT(c),kinds=mix(laps(c,n));s.strict=!quiet.length;
  if(s.strict){kinds.sort((a,b)=>lap(a,n)-lap(b,n));for(let i=0;kinds.length&&i<30;i++){const k=kinds[i%kinds.length];if(!i||floor.length+lap(k,n)<=want+1)addLap(k)}s.plan=floor}
  else{
   kinds.forEach(k=>{if(floor.length+lap(k,n)<=want*.6)addLap(k)});
   const fill=[],oth=quiet.filter(t=>t!=='num');if(c.types.includes('live')){pool.team=team;oth.push('team')}
   const quiz=c.types.includes('num');let bag=[];
-  while(fill.length<want*1.6+2){let t=null;
+  while(fill.length<want*2+2){let t=null;
    if(quiz&&pool.num.length&&(fill.length%2===0||!oth.some(x=>pool[x].length)))t='num';
    else{if(!bag.some(x=>pool[x].length))bag=mix(oth.filter(x=>pool[x].length));while(bag.length&&!t){const x=bag.pop();if(pool[x].length)t=x}}
    if(!t){if(quiz&&pool.num.length)t='num';else break}
@@ -548,7 +551,7 @@ const rk=s=>s.host+'-'+s.gid+'-'+s.r;
 const guessOf=(s,p)=>isBot(p)?s.bg[p]:P[p]?.g?.k===rk(s)?P[p].g.v:null;
 
 /* ---------- Tempo: hvert trin har pauser, som telefonen selv holder ---------- */
-const pc=()=>cfg().pace,SECS=()=>pc()<1?35:60;
+const pc=()=>eff(cfg()).pace,SECS=()=>pc()<.6?25:pc()<1?35:60;
 const beats=()=>({bid:[5000],guess:[3200],measure:[3200],place:S.tl?.msg?[2200,5600]:[3200],result:[2800,5200,7200,8800]}[S.ph]||[]).map(x=>x*pc());
 const B=()=>beats().filter(x=>Date.now()-t0>=x).length;
 const bidOpen=()=>5000*pc();
@@ -608,7 +611,7 @@ function render(){
  const key=[S.gid,S.r,S.ph,S.tl?.line.length].join();if(last.key!==key){last.key=key;t0=Date.now();clearInterval(tick);tick=null;sel=null;take=false;master=false;scrollTo(0,0);if(S.ph==='place'&&S.turn===me)try{navigator.vibrate?.(120)}catch(x){}}
  if(mid){
   const k=S.plan[S.r].q.k,left=cfg().mins-(Date.now()-S.t0)/60000,st=k==='tl'?['Byd','Placér','Vinder']:k==='mime'||k==='all'?['Byd','I gang','Vinder']:['Byd','Gæt','Svar'],on={bid:0,guess:1,place:1,measure:1}[S.ph]??2;
-  $('rt').textContent=S.last?'Sidste runde':`Runde ${S.r+1}`;$('rs').textContent=S.last?'':`cirka ${Math.max(5,Math.round(left/5)*5)} min tilbage`;
+  $('rt').textContent=S.last?'Sidste runde':`Runde ${S.r+1}`;$('rs').textContent=S.last?'':`cirka ${cfg().mins>10?Math.max(5,Math.round(left/5)*5):Math.max(1,Math.round(left))} min tilbage`;
   html('steps',st.map((x,i)=>`<li${i===on?' aria-current="step"':''}>${x}</li>`).join(''));bowl();html('mig',mine());html('seats',S.order.filter(p=>p!==me).map(seat).join(''));
  }else{$('rt').textContent='Finalen';$('rs').textContent=''}
  html('stage',e+(mid&&!inGame()&&S.host!==me?'<p class="order">Spillet er i gang. Du kigger med og kan være med næste gang.</p>':'')+({bid,guess,place:placing,drum,measure,result,end})[S.ph]());
@@ -626,16 +629,16 @@ function lobbyHtml(){
  if(on)h+=invite();
  h+=`<h2>Ved bordet</h2>${pl.length?`<ul class="list">${pl.map(p=>`<li><b>${esc(p.name)}${p.id===me?' (dig)':''}</b><button class="txt" data-a="kick" data-p="${esc(p.id)}">${p.id===me?'Gå fra bordet':'Fjern'}</button></li>`).join('')}</ul>`:'<p>Der sidder ingen endnu. Vær den første.</p>'}`;
  if(!on)return h+HOW;
- h+=`<div class="order" style="display:grid;gap:10px"><b>Én af jer er quizmaster</b><span>Quizmasteren vælger opgaver og varighed og starter spillet. Lige nu: ${c.mins} minutter og ${c.types.length} slags opgaver.</span><button class="go" data-a="master">Jeg er quizmaster</button></div>`+HOW;
+ h+=`<div class="order" style="display:grid;gap:10px"><b>Én af jer er quizmaster</b><span>Quizmasteren vælger opgaver og varighed og starter spillet. Lige nu: ${c.mins} minutter og ${eff(c).types.length} slags opgaver.</span><button class="go" data-a="master">Jeg er quizmaster</button></div>`+HOW;
  return h+`<details id="more"><summary>Skriv et spørgsmål om dig selv</summary><div class="opts"><p>Svaret skal være et tal. Spørgsmålene kommer kun med, hvis alle ved bordet skriver ét. Så sidder alle over én gang.</p><input id="oq" maxlength="180" autocomplete="off" placeholder="Hvor mange …?" aria-label="Dit spørgsmål"><div class="row"><input id="oa" inputmode="decimal" autocomplete="off" placeholder="Svar" aria-label="Svar som tal"><button data-a="own">Gem</button></div>${own.length?`<ul class="list">${own.map((o,i)=>`<li><span>${esc(o.q)} <b>${esc(o.a)}</b></span><button class="txt" data-a="unown" data-i="${i}">Slet</button></li>`).join('')}</ul>`:''}</div></details>`;
 }
 function masterHtml(){
- const c=cfg(),pl=lobby(),n=pl.length-(c.play?0:1),seg=(k,o)=>`<div class="seg" style="grid-template-columns:repeat(${o.length},1fr)">${o.map(([v,t])=>`<button data-a="set" data-k="${k}" data-v="${v}" aria-pressed="${c[k]===v}">${t}</button>`).join('')}</div>`,rn=rounds(c),fl=c.types.filter(t=>FLOOR.includes(t)),ok=laps(c,Math.max(3,n)),tn=x=>x.map(t=>TYPES.find(y=>y.id===t).n).join(', ').replace(/, ([^,]*)$/,' eller $1');
+ const c=cfg(),pl=lobby(),n=pl.length-(c.play?0:1),seg=(k,o)=>`<div class="seg" style="grid-template-columns:repeat(${o.length},1fr)">${o.map(([v,t])=>`<button data-a="set" data-k="${k}" data-v="${v}" aria-pressed="${c[k]===v}">${t}</button>`).join('')}</div>`,rn=rounds(eff(c)),lyn=c.mins===10,fl=c.types.filter(t=>FLOOR.includes(t)),ok=laps(c,Math.max(3,n)),tn=x=>x.map(t=>TYPES.find(y=>y.id===t).n).join(', ').replace(/, ([^,]*)$/,' eller $1');
  return `<div><button class="txt" data-a="unmaster" style="padding-left:0">Tilbage til bordet</button><h1 class="mt">Quizmaster</h1></div>
- <h2>Hvor længe?</h2>${seg('mins',[[20,'20'],[40,'40'],[60,'60'],[90,'90']])}<p>Minutter i alt. Det bliver til cirka ${rn} runder, og appen siger selv til, når det er sidste runde.</p>
- <h2>Tempo</h2>${seg('pace',[[1,'Roligt<small>god tid til snak</small>'],[.65,'Kvikt<small>korte pauser</small>']])}
+ <h2>Hvor længe?</h2>${seg('mins',[[10,'10'],[20,'20'],[40,'40'],[60,'60'],[90,'90']])}<p>Minutter i alt. Det bliver til ${lyn?'6 til 10':'cirka '+rn} runder, og appen siger selv til, når det er sidste runde.</p>
+ ${lyn?'<p><b>Lynspil.</b> Korte pauser og kun hurtige opgaver: Talquiz, 2026 eller fantasi, Hvem ved bordet og Sære ord. Alle er med i alle runder.</p>':`<h2>Tempo</h2>${seg('pace',[[1,'Roligt<small>god tid til snak</small>'],[.65,'Kvikt<small>korte pauser</small>']])}`}
  <h2>Indhold</h2>${seg('theme',[[true,'Mest nytår og 2026'],[false,'Lidt af hvert']])}
- <h2>Opgaver</h2><div class="tog">${TYPES.map(t=>`<button data-a="tog" data-k="types" data-v="${t.id}" aria-pressed="${c.types.includes(t.id)}"><b>${t.n}</b><small>${t.d}</small></button>`).join('')}</div>${fl.length?`<p>I Prøven, Duellen og Mime skal nogen på gulvet. De kommer kun med, når der er tid til, at alle får samme tur. ${n<3?'':ok.length?`Med ${n} spillere og ${c.mins} minutter er der tid til ${ok.length>1?'en eller flere af dem: ':''}${tn(ok)}.`:'Det er der ikke med den her varighed.'}</p>`:''}
+ <h2>Opgaver</h2><div class="tog">${TYPES.filter(t=>!lyn||QUICK.includes(t.id)).map(t=>`<button data-a="tog" data-k="types" data-v="${t.id}" aria-pressed="${(lyn?eff(c):c).types.includes(t.id)}"><b>${t.n}</b><small>${t.d}</small></button>`).join('')}</div>${fl.length&&!lyn?`<p>I Prøven, Duellen og Mime skal nogen på gulvet. De kommer kun med, når der er tid til, at alle får samme tur. ${n<3?'':ok.length?`Med ${n} spillere og ${c.mins} minutter er der tid til ${ok.length>1?'en eller flere af dem: ':''}${tn(ok)}.`:'Det er der ikke med den her varighed.'}</p>`:''}
  ${c.types.includes('num')?`<h2>Kategorier i talquizzen</h2><div class="cats">${CATS.map((t,i)=>`<button data-a="tog" data-k="cats" data-v="${i}" aria-pressed="${c.cats.includes(i)}">${t}</button>`).join('')}</div>`:''}
  <h2>Spiller du selv med?</h2>${seg('play',[[true,'Ja'],[false,'Nej, jeg styrer']])}
  <h2>Ved bordet: ${pl.length}</h2><button data-a="bot" ${pl.length>=8?'disabled':''}>Tilføj en robot at øve mod</button>
